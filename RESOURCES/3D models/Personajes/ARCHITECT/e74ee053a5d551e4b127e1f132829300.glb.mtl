@@ -1,0 +1,11 @@
+newmtl node_0_material
+Kd 1.000000000 1.000000000 1.000000000
+d 1.000000000
+illum 2
+map_Kd e74ee053a5d551e4b127e1f132829300.glb_basecolor.jpg
+Pr 1.000000000
+Pm 1.000000000
+map_Pr e74ee053a5d551e4b127e1f132829300.glb_roughness.png
+map_Pm e74ee053a5d551e4b127e1f132829300.glb_metallic.png
+norm e74ee053a5d551e4b127e1f132829300.glb_normal.jpg
+
