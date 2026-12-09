@@ -1,0 +1,17 @@
+{
+    "name": "Bodycam.Gameplay",
+    "rootNamespace": "Bodycam.Gameplay",
+    "references": [
+        "Bodycam.Player",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

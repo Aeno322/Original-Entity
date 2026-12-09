@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b250bec5fdd45ed1fbd7a8e318ceb9f8, type: 3}
+  m_Name: flashlight
+  m_EditorClassIdentifier: Bodycam.Gameplay::Bodycam.Gameplay.ItemDefinition
+  itemId: flashlight
+  displayName: Linterna
+  description: "Dispositivo port\xE1til con bater\xEDa."
+  icon: {fileID: 0}
+  category: 3
+  weight: 0.5
+  size: 1
+  stackable: 0
+  maxStack: 1
+  canPickUp: 1
+  canDrop: 1
+  canExamine: 1
+  canUse: 1
+  canCombine: 1
+  worldPrefab: {fileID: 0}
+  equippedPrefab: {fileID: 1128906079470126578, guid: 3d8924ced9a476e6fa16b1548eb6e6b1, type: 3}
+  pickupVerb: Recoger
+  examineVerb: Examinar

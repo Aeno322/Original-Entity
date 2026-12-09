@@ -16,6 +16,7 @@ namespace Bodycam.Player
         [SerializeField] private Transform cameraPivot;
         [SerializeField] private PlayerPhysics physics;
         [SerializeField] private PlayerCrouch crouch;
+        [SerializeField] private PlayerStamina stamina;
 
         [Header("Ground Speeds (m/s)")]
         [SerializeField, Min(0f)] private float walkSpeed = 2.2f;
@@ -89,9 +90,12 @@ namespace Bodycam.Player
             // When standing, blend between walk/run and crouch speed according to the
             // current crouch transition. This avoids a hard speed pop when standing up.
             float crouchFactor = crouch != null ? crouch.CrouchFactor01 : 0f;
-            bool wantsRun = input.SprintHeld && crouchFactor < 0.05f;
+            bool wantsRun = input.SprintHeld && crouchFactor < 0.05f &&
+                            (stamina == null || stamina.CanSprint);
             float standingSpeed = wantsRun ? runSpeed : walkSpeed;
             float targetSpeed = Mathf.Lerp(standingSpeed, crouchSpeed, crouchFactor) * wishMagnitude;
+            if (stamina != null)
+                targetSpeed *= stamina.SpeedMultiplier;
 
             Vector3 targetVelocity = wishDirection * targetSpeed;
 
@@ -159,6 +163,8 @@ namespace Bodycam.Player
                 physics = GetComponent<PlayerPhysics>();
             if (crouch == null)
                 crouch = GetComponent<PlayerCrouch>();
+            if (stamina == null)
+                stamina = GetComponent<PlayerStamina>();
             if (cameraPivot == null)
             {
                 PlayerCamera playerCamera = GetComponentInChildren<PlayerCamera>();

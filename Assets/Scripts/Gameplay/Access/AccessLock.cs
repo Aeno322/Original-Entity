@@ -1,0 +1,279 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Bodycam.Gameplay
+{
+    public enum AccessKind
+    {
+        None,
+        Key,
+        Card,
+        Password,
+        NumericCode,
+        Biometric
+    }
+
+    /// <summary>
+    /// Central authorization component. It supports item credentials, passwords,
+    /// numeric codes and a biometric hook, evaluates attempts and reports results
+    /// through events. Locks are saveable and independent from the door type.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class AccessLock : MonoBehaviour, ISaveable
+    {
+        [Header("Identity")]
+        [SerializeField] private string lockId;
+        [SerializeField] private AccessKind kind = AccessKind.Key;
+
+        [Header("Item Credentials")]
+        [Tooltip("Any of these item ids grants access.")]
+        [SerializeField] private List<string> acceptedItemIds = new List<string>();
+        [SerializeField] private bool requireAllItems;
+
+        [Header("Code / Password")]
+        [SerializeField] private string password = string.Empty;
+        [SerializeField] private bool caseSensitive;
+        [SerializeField] private bool hideCodeInInspector = true;
+
+        [Header("Security")]
+        [SerializeField] private bool startsLocked = true;
+        [SerializeField, Min(0)] private int allowedAttempts = 5;
+        [SerializeField, Min(0f)] private float lockoutDuration = 8f;
+
+        [Header("Feedback")]
+        [SerializeField] private string requiredCredentialMessage = "Se requiere una credencial válida";
+
+        private bool _locked;
+        private int _failedAttempts;
+        private float _lockoutUntil;
+        private UniqueId _uniqueId;
+
+        public string LockId => string.IsNullOrWhiteSpace(lockId)
+            ? (_uniqueId != null ? _uniqueId.Id : name)
+            : lockId;
+        public AccessKind Kind => kind;
+        public bool IsLocked => _locked;
+        public bool HasPassword => !string.IsNullOrWhiteSpace(password);
+        public bool IsBiometric => kind == AccessKind.Biometric;
+        public int FailedAttempts => _failedAttempts;
+        public bool IsInLockout => Time.time < _lockoutUntil;
+        public string RequiredCredentialMessage => requiredCredentialMessage;
+
+        public string SaveId => "lock:" + LockId;
+
+        public event Action<AccessLock, bool> LockChanged;
+
+        private void Awake()
+        {
+            _uniqueId = GetComponent<UniqueId>();
+            _locked = startsLocked;
+        }
+
+        private void OnEnable() => SaveManager.Register(this);
+        private void OnDisable() => SaveManager.Unregister(this);
+
+        public bool TryAutoUnlock(Inventory inventory, out string reason)
+        {
+            if (!CanAutoUnlock(inventory, out reason))
+                return false;
+            Unlock("credencial válida");
+            return true;
+        }
+
+        /// <summary>Non-mutating check used by prompt queries.</summary>
+        public bool CanAutoUnlock(Inventory inventory, out string reason)
+        {
+            reason = null;
+            if (!_locked)
+                return true;
+
+            if (IsInLockout)
+            {
+                reason = "Sistema bloqueado temporalmente";
+                return false;
+            }
+
+            if (HasPassword || kind == AccessKind.Password || kind == AccessKind.NumericCode)
+            {
+                reason = "Requiere código";
+                return false;
+            }
+
+            if (kind == AccessKind.Biometric)
+            {
+                reason = "Acceso biométrico no disponible";
+                return false;
+            }
+
+            if (acceptedItemIds.Count == 0)
+                return true;
+
+            if (inventory == null)
+            {
+                reason = requiredCredentialMessage;
+                return false;
+            }
+
+            int matches = 0;
+            for (int i = 0; i < acceptedItemIds.Count; i++)
+            {
+                if (inventory.Has(acceptedItemIds[i]))
+                    matches++;
+            }
+
+            bool authorized = requireAllItems ? matches == acceptedItemIds.Count : matches > 0;
+            if (!authorized)
+            {
+                reason = requiredCredentialMessage;
+                return false;
+            }
+
+            return true;
+        }
+
+        public bool TryUnlockWithPassword(string attempt, out string reason)
+        {
+            reason = null;
+            if (!_locked)
+                return true;
+            if (IsInLockout)
+            {
+                reason = "Sistema bloqueado temporalmente";
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(password))
+            {
+                Unlock("sin código configurado");
+                return true;
+            }
+
+            StringComparison comparison = caseSensitive
+                ? StringComparison.Ordinal
+                : StringComparison.OrdinalIgnoreCase;
+
+            if (string.Equals(attempt ?? string.Empty, password, comparison))
+            {
+                Unlock("código correcto");
+                return true;
+            }
+
+            _failedAttempts++;
+            GameplayEvents.RaiseAccessDenied(LockId, "Código incorrecto");
+            GameplayEvents.Message("Código incorrecto");
+
+            if (allowedAttempts > 0 && _failedAttempts >= allowedAttempts)
+            {
+                _lockoutUntil = Time.time + lockoutDuration;
+                _failedAttempts = 0;
+                GameplayEvents.Message("Demasiados intentos. Bloqueo temporal.");
+            }
+
+            reason = "Código incorrecto";
+            return false;
+        }
+
+        public void Unlock(string reason = null)
+        {
+            if (!_locked)
+                return;
+            _locked = false;
+            _failedAttempts = 0;
+            LockChanged?.Invoke(this, false);
+            GameplayEvents.RaiseLockState(LockId, false);
+            if (!string.IsNullOrWhiteSpace(reason))
+                GameplayEvents.Message("Desbloqueado: " + reason);
+        }
+
+        public void Lock()
+        {
+            if (_locked)
+                return;
+            _locked = true;
+            LockChanged?.Invoke(this, true);
+            GameplayEvents.RaiseLockState(LockId, true);
+        }
+
+        public void SetLocked(bool locked)
+        {
+            if (locked)
+                Lock();
+            else
+                Unlock();
+        }
+
+        public bool HasAcceptedItem(string itemId)
+        {
+            if (string.IsNullOrWhiteSpace(itemId))
+                return false;
+            return acceptedItemIds.Contains(itemId);
+        }
+
+        public void AddAcceptedItem(string itemId)
+        {
+            if (!string.IsNullOrWhiteSpace(itemId) && !acceptedItemIds.Contains(itemId))
+                acceptedItemIds.Add(itemId);
+        }
+
+        public void Configure(string id, AccessKind accessKind, string code, params string[] items)
+        {
+            lockId = id;
+            kind = accessKind;
+            password = code ?? string.Empty;
+            acceptedItemIds.Clear();
+            if (items != null)
+                acceptedItemIds.AddRange(items);
+            _locked = startsLocked;
+        }
+
+        public string CaptureState()
+        {
+            return JsonUtility.ToJson(new State
+            {
+                locked = _locked,
+                failed = _failedAttempts,
+                lockoutUntil = _lockoutUntil
+            });
+        }
+
+        public void RestoreState(string json)
+        {
+            State state = string.IsNullOrWhiteSpace(json) ? null : JsonUtility.FromJson<State>(json);
+            if (state == null)
+                return;
+            _locked = state.locked;
+            _failedAttempts = state.failed;
+            _lockoutUntil = state.lockoutUntil;
+            LockChanged?.Invoke(this, _locked);
+            GameplayEvents.RaiseLockState(LockId, _locked);
+        }
+
+        [Serializable]
+        private sealed class State
+        {
+            public bool locked;
+            public int failed;
+            public float lockoutUntil;
+        }
+
+        private void OnValidate()
+        {
+            if (startsLocked && password.Length > 0 && hideCodeInInspector)
+            {
+                // Keep the field editable but avoid accidental shoulder-surfing in
+                // screenshots while still allowing designers to edit it.
+            }
+        }
+    }
+
+    /// <summary>Payload used by the functional code panel UI.</summary>
+    public sealed class CodeEntryRequest
+    {
+        public AccessLock Lock;
+        public DoorController Door;
+        public string Title;
+        public bool NumericOnly;
+        public System.Action<string> OnSuccess;
+    }
+}

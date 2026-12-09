@@ -41,6 +41,8 @@ namespace Bodycam.Player
         private CharacterController _controller;
         private Vector3 _verticalMotion;
         private bool _grounded;
+        private bool _externalMotionActive;
+        private Vector3 _externalMotionVelocity;
         private float _lastGroundedTime = -100f;
         private float _lastWallImpactTime = -100f;
         private float _groundAngle;
@@ -100,6 +102,15 @@ namespace Bodycam.Player
 
             UpdateGroundProbe();
 
+            if (_externalMotionActive)
+            {
+                // Ladders, scripted movement and hiding use this path. Horizontal
+                // movement and gravity are bypassed while the override is active.
+                _controller.Move(_externalMotionVelocity * deltaTime);
+                UpdateGroundProbe();
+                return;
+            }
+
             // Gravity and ground sticking.
             if (!_grounded || _verticalMotion.y > 0f)
                 _verticalMotion.y -= gravity * deltaTime;
@@ -143,10 +154,41 @@ namespace Bodycam.Player
             if (crouch != null && crouch.IsCrouching)
                 return false;
 
+            _externalMotionActive = false;
+            _externalMotionVelocity = Vector3.zero;
             _verticalMotion.y = Mathf.Sqrt(2f * gravity * jumpHeight);
             _grounded = false;
             Jumped?.Invoke();
             return true;
+        }
+
+        /// <summary>Starts an external motion override (ladder, hiding, scripted).</summary>
+        public void SetExternalMotion(Vector3 velocity)
+        {
+            _externalMotionActive = true;
+            _externalMotionVelocity = velocity;
+        }
+
+        public void ClearExternalMotion() => ClearExternalMotion(Vector3.zero);
+
+        /// <summary>Ends the override and optionally keeps residual vertical speed.</summary>
+        public void ClearExternalMotion(Vector3 residualVelocity)
+        {
+            _externalMotionActive = false;
+            _externalMotionVelocity = Vector3.zero;
+            _verticalMotion = new Vector3(0f, residualVelocity.y, 0f);
+        }
+
+        public bool IsExternalMotionActive => _externalMotionActive;
+
+        /// <summary>Moves the controller safely to a new position (checkpoints/hiding).</summary>
+        public void Teleport(Vector3 position)
+        {
+            _controller.enabled = false;
+            transform.position = position;
+            _controller.enabled = true;
+            _verticalMotion = Vector3.zero;
+            _externalMotionActive = false;
         }
 
         private void UpdateGroundProbe()
