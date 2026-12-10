@@ -1,14 +1,27 @@
-# Original Entity - Optimized Prop PBR Material
+# Original Entity - Hand-Crafted PBR Material Library
 
-newmtl Mat_EParedPiedra
+newmtl Mat_PiedraHumeda
 Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 379.00
-Pr 0.480
+Ns 511.00
+Pr 0.380
+Pm 0.040
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_EPiedraBloque_Albedo.png
+map_Pr ../Texturas/Props/T_EPiedraBloque_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_EPiedraBloque_Normal.png
+
+newmtl Mat_MorteroOscuro
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 135.00
+Pr 0.850
 Pm 0.000
 d 1.000
 illum 2
-map_Kd ../Texturas/Props/T_EParedPiedra_Albedo.png
-map_Pr ../Texturas/Props/T_EParedPiedra_Roughness.png
-map_Bump -bm 1.000 ../Texturas/Props/T_EParedPiedra_Normal.png
+map_Kd ../Texturas/Materiales/T_2HormigonReforzado_Albedo.png
+map_Pr ../Texturas/Materiales/T_2HormigonReforzado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2HormigonReforzado_Normal.png

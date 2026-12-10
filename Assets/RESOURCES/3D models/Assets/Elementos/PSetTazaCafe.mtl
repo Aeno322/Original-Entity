@@ -1,0 +1,62 @@
+# Original Entity - Hand-Crafted PBR Material Library
+
+newmtl Mat_CeramicaTaza
+Kd 0.8200 0.8100 0.7700
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 639.00
+Pr 0.220
+Pm 0.020
+d 1.000
+illum 2
+
+newmtl Mat_CafeResto
+Kd 0.1400 0.0800 0.0500
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 671.00
+Pr 0.180
+Pm 0.000
+d 1.000
+illum 2
+
+newmtl Mat_CucharaAcero
+Kd 0.8000 0.8300 0.8500
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 687.00
+Pr 0.160
+Pm 0.920
+d 1.000
+illum 2
+
+newmtl Mat_AzucarBote
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 559.00
+Pr 0.320
+Pm 0.020
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_Azucar_Label.png
+
+newmtl Mat_TapaMetal
+Kd 0.6600 0.6900 0.7100
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 623.00
+Pr 0.240
+Pm 0.840
+d 1.000
+illum 2
+
+newmtl Mat_TazaOscura
+Kd 0.2400 0.3100 0.3400
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 615.00
+Pr 0.250
+Pm 0.020
+d 1.000
+illum 2

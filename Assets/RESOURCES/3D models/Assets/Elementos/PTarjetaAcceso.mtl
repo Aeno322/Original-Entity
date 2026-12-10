@@ -1,15 +1,35 @@
-# Original Entity - Optimized Prop PBR Material
+# Original Entity - Hand-Crafted PBR Material Library
 
-newmtl Mat_PTarjetaAcceso
+newmtl Mat_TarjetaFrente
 Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 421.00
-Pr 0.420
-Pm 0.500
+Ns 543.00
+Pr 0.340
+Pm 0.050
 d 1.000
 illum 2
-map_Kd ../Texturas/Props/T_PTarjetaAcceso_Albedo.png
-map_Pr ../Texturas/Props/T_PTarjetaAcceso_Roughness.png
-map_Pm ../Texturas/Props/T_PTarjetaAcceso_Metallic.png
-map_Bump -bm 1.000 ../Texturas/Props/T_PTarjetaAcceso_Normal.png
+map_Kd ../Texturas/Props/T_PTarjetaAcceso_Face.png
+
+newmtl Mat_TarjetaBorde
+Kd 0.7600 0.7800 0.7800
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 479.00
+Pr 0.420
+Pm 0.000
+d 1.000
+illum 2
+
+newmtl Mat_TarjetaOscuro
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 375.00
+Pr 0.550
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png

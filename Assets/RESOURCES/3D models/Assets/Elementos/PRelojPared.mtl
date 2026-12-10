@@ -1,15 +1,45 @@
-# Original Entity - Optimized Prop PBR Material
+# Original Entity - Hand-Crafted PBR Material Library
 
-newmtl Mat_PRelojPared
+newmtl Mat_RelojMarco
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 527.00
+Pr 0.360
+Pm 0.650
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_RelojDial
 Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 333.50
-Pr 0.545
-Pm 0.500
+Ns 463.00
+Pr 0.440
+Pm 0.000
 d 1.000
 illum 2
-map_Kd ../Texturas/Props/T_PRelojPared_Albedo.png
-map_Pr ../Texturas/Props/T_PRelojPared_Roughness.png
-map_Pm ../Texturas/Props/T_PRelojPared_Metallic.png
-map_Bump -bm 1.000 ../Texturas/Props/T_PRelojPared_Normal.png
+map_Kd ../Texturas/Props/T_PRelojPared_Dial.png
+
+newmtl Mat_RelojAguja
+Kd 0.1000 0.1200 0.1300
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 535.00
+Pr 0.350
+Pm 0.250
+d 1.000
+illum 2
+
+newmtl Mat_RelojSeg
+Kd 0.6800 0.2200 0.2000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 535.00
+Pr 0.350
+Pm 0.150
+d 1.000
+illum 2

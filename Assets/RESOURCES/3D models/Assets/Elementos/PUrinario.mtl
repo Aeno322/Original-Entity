@@ -1,0 +1,31 @@
+# Original Entity - Hand-Crafted PBR Material Library
+
+newmtl Mat_Porcelana
+Kd 0.8600 0.8700 0.8500
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 703.00
+Pr 0.140
+Pm 0.020
+d 1.000
+illum 2
+
+newmtl Mat_PorcelanaSuc
+Kd 0.6600 0.6500 0.5900
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 511.00
+Pr 0.380
+Pm 0.020
+d 1.000
+illum 2
+
+newmtl Mat_CromoBano
+Kd 0.8200 0.8500 0.8700
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 719.00
+Pr 0.120
+Pm 0.940
+d 1.000
+illum 2

@@ -1,14 +1,61 @@
-# Original Entity - Optimized Prop PBR Material
+# Original Entity - Hand-Crafted PBR Material Library
 
-newmtl Mat_PCamaraSeguridad
+newmtl Mat_CamCarcasa
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 495.00
+Pr 0.400
+Pm 0.550
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PAceroPintado_Albedo.png
+map_Pr ../Texturas/Props/T_PAceroPintado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PAceroPintado_Normal.png
+
+newmtl Mat_CamOscuro
 Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 344.00
-Pr 0.530
+Ns 415.00
+Pr 0.500
+Pm 0.100
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_CamAcero
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 591.00
+Pr 0.280
+Pm 0.850
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_CamLente
+Kd 0.0800 0.1200 0.1400
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 775.00
+Pr 0.050
+Pm 0.150
+d 1.000
+illum 2
+
+newmtl Mat_CamIR
+Kd 0.4500 0.1400 0.1400
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.1575 0.0490 0.0490
+Ns 615.00
+Pr 0.250
 Pm 0.000
 d 1.000
 illum 2
-map_Kd ../Texturas/Props/T_PCamaraSeguridad_Albedo.png
-map_Pr ../Texturas/Props/T_PCamaraSeguridad_Roughness.png
-map_Bump -bm 1.000 ../Texturas/Props/T_PCamaraSeguridad_Normal.png

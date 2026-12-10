@@ -1,0 +1,2747 @@
+{
+  "meta": {
+    "level": "Level 0 - Sector A: Administration (v2 Redesigned)",
+    "dimensions_m": [
+      39.2,
+      3.2,
+      23.6
+    ],
+    "ceiling_height_m": 3.2,
+    "player_spawn": {
+      "pos": [
+        1.8,
+        0.05,
+        12.8
+      ],
+      "rotY": 90.0
+    }
+  },
+  "zones": [
+    {
+      "mesh": "Zone_01_SecurityCheckpoint",
+      "surface": "Tiles"
+    },
+    {
+      "mesh": "Zone_02_UtilityHVAC",
+      "surface": "Concrete"
+    },
+    {
+      "mesh": "Zone_03_ReceptionLobby",
+      "surface": "Tiles"
+    },
+    {
+      "mesh": "Zone_04_CoreRestroomsStorage",
+      "surface": "Concrete"
+    },
+    {
+      "mesh": "Zone_05_Workstations",
+      "surface": "Tiles"
+    },
+    {
+      "mesh": "Zone_06_ExecutiveAndIT",
+      "surface": "Tiles"
+    },
+    {
+      "mesh": "Zone_07_ConferenceRoom",
+      "surface": "Tiles"
+    },
+    {
+      "mesh": "Zone_08_BreakRoom",
+      "surface": "Tiles"
+    },
+    {
+      "mesh": "Zone_09_RecordsArchives",
+      "surface": "Tiles"
+    }
+  ],
+  "props": [
+    {
+      "id": "CCTV_Checkpoint",
+      "asset": "Elementos/PCamaraSeguridad.obj",
+      "pos": [
+        9.75,
+        2.75,
+        14.9
+      ],
+      "rotY": 245,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Reader_AirlockEntry",
+      "asset": "Elementos/PLectorTarjeta.obj",
+      "pos": [
+        0.22,
+        1.32,
+        14.1
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "Interactive_CardReader"
+    },
+    {
+      "id": "Reader_UtilityDoor",
+      "asset": "Elementos/PLectorTarjeta.obj",
+      "pos": [
+        8.65,
+        1.32,
+        15.46
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "Interactive_CardReader"
+    },
+    {
+      "id": "Generator_Main",
+      "asset": "Elementos/PGenerador.obj",
+      "pos": [
+        7.25,
+        0.0,
+        19.35
+      ],
+      "rotY": 180,
+      "scale": [
+        2.05,
+        2.05,
+        2.05
+      ],
+      "tag": "Interactive_Generator"
+    },
+    {
+      "id": "Shelf_Utility_1",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        5.95,
+        0.0,
+        17.2
+      ],
+      "rotY": 90,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Utility_2",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        5.95,
+        0.0,
+        19.5
+      ],
+      "rotY": 90,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Cab_Utility",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        9.5,
+        0.0,
+        20.6
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_Reception",
+      "asset": "Muebles/PRecepcion.obj",
+      "pos": [
+        11.35,
+        0.0,
+        9.65
+      ],
+      "rotY": 90,
+      "scale": [
+        1.1,
+        1.0,
+        1.1
+      ]
+    },
+    {
+      "id": "Chair_Reception",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        10.75,
+        0.0,
+        9.55
+      ],
+      "rotY": 75,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PC_Reception",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        11.45,
+        0.75,
+        9.65
+      ],
+      "rotY": 270,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "tag": "Interactive_Terminal"
+    },
+    {
+      "id": "Printer_Reception",
+      "asset": "Elementos/PImpresora.obj",
+      "pos": [
+        10.7,
+        0.75,
+        8.65
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Keycard_Reception",
+      "asset": "Elementos/PTarjetaAcceso.obj",
+      "pos": [
+        11.88,
+        1.12,
+        9.95
+      ],
+      "rotY": 25,
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "tag": "Pickup_Keycard_Level0"
+    },
+    {
+      "id": "Clock_Reception",
+      "asset": "Elementos/PRelojPared.obj",
+      "pos": [
+        12.8,
+        2.38,
+        7.72
+      ],
+      "rotY": 0,
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "id": "CCTV_Reception",
+      "asset": "Elementos/PCamaraSeguridad.obj",
+      "pos": [
+        15.72,
+        2.75,
+        20.6
+      ],
+      "rotY": 225,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Reader_MainElevator",
+      "asset": "Elementos/PLectorTarjeta.obj",
+      "pos": [
+        15.82,
+        1.32,
+        12.55
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "Objective_ElevatorLock"
+    },
+    {
+      "id": "Shelf_Store_1",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        16.55,
+        0.0,
+        4.6
+      ],
+      "rotY": 90,
+      "scale": [
+        1.05,
+        1.0,
+        1.05
+      ]
+    },
+    {
+      "id": "Shelf_Store_2",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        21.35,
+        0.0,
+        4.6
+      ],
+      "rotY": 270,
+      "scale": [
+        1.05,
+        1.0,
+        1.05
+      ]
+    },
+    {
+      "id": "Shelf_Store_3",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        19.0,
+        0.0,
+        2.05
+      ],
+      "rotY": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Cab_Store_1",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        21.45,
+        0.0,
+        6.75
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Cab_Store_2",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        21.45,
+        0.0,
+        6.15
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_Store",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        18.9,
+        0.0,
+        4.7
+      ],
+      "rotY": 180,
+      "scale": [
+        1.02,
+        1.0,
+        0.96
+      ]
+    },
+    {
+      "id": "PC_Store",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        19.16,
+        0.75,
+        4.68
+      ],
+      "rotY": 180,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "id": "Chair_Store",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        19.12,
+        0.0,
+        3.96
+      ],
+      "rotY": 14,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Printer_Store",
+      "asset": "Elementos/PImpresora.obj",
+      "pos": [
+        18.42,
+        0.75,
+        4.72
+      ],
+      "rotY": 180,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "CoffeeSet_Store",
+      "asset": "Elementos/PSetTazaCafe.obj",
+      "pos": [
+        19.48,
+        0.75,
+        4.46
+      ],
+      "rotY": 210,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Toilet_Men",
+      "asset": "Elementos/PInodoro.obj",
+      "pos": [
+        16.88,
+        0.0,
+        23.12
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Urinal_Men_1",
+      "asset": "Elementos/PUrinario.obj",
+      "pos": [
+        18.76,
+        0.0,
+        22.92
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Urinal_Men_2",
+      "asset": "Elementos/PUrinario.obj",
+      "pos": [
+        18.76,
+        0.0,
+        22.15
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Sink_Men",
+      "asset": "Elementos/PLavabo.obj",
+      "pos": [
+        18.68,
+        0.0,
+        20.85
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Mirror_Men",
+      "asset": "Elementos/PEspejoBano.obj",
+      "pos": [
+        18.9,
+        0.0,
+        20.85
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Toilet_Women_1",
+      "asset": "Elementos/PInodoro.obj",
+      "pos": [
+        19.8,
+        0.0,
+        23.12
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Toilet_Women_2",
+      "asset": "Elementos/PInodoro.obj",
+      "pos": [
+        21.2,
+        0.0,
+        23.12
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Sink_Women",
+      "asset": "Elementos/PLavabo.obj",
+      "pos": [
+        19.32,
+        0.0,
+        20.85
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Mirror_Women",
+      "asset": "Elementos/PEspejoBano.obj",
+      "pos": [
+        19.1,
+        0.0,
+        20.85
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "WaterCooler_Break",
+      "asset": "Elementos/PDispensadorAgua.obj",
+      "pos": [
+        34.18,
+        0.0,
+        3.12
+      ],
+      "rotY": 45,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Microwave_Break",
+      "asset": "Elementos/PMicroondas.obj",
+      "pos": [
+        37.25,
+        0.93,
+        9.52
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "CoffeeMaker_Break",
+      "asset": "Elementos/PCafetera.obj",
+      "pos": [
+        37.98,
+        0.93,
+        9.54
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "CoffeeSet_Counter",
+      "asset": "Elementos/PSetTazaCafe.obj",
+      "pos": [
+        38.64,
+        0.93,
+        8.35
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "CoffeeSet_Table1",
+      "asset": "Elementos/PSetTazaCafe.obj",
+      "pos": [
+        35.92,
+        0.76,
+        4.92
+      ],
+      "rotY": 35,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "CoffeeSet_Table2",
+      "asset": "Elementos/PSetTazaCafe.obj",
+      "pos": [
+        35.68,
+        0.76,
+        7.26
+      ],
+      "rotY": 165,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "CoffeeSet_Mercer",
+      "asset": "Elementos/PSetTazaCafe.obj",
+      "pos": [
+        30.05,
+        0.75,
+        21.52
+      ],
+      "rotY": 25,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "CoffeeSet_Conf",
+      "asset": "Elementos/PSetTazaCafe.obj",
+      "pos": [
+        36.92,
+        0.76,
+        13.05
+      ],
+      "rotY": 280,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "id": "CoffeeSet_IT",
+      "asset": "Elementos/PSetTazaCafe.obj",
+      "pos": [
+        38.52,
+        0.75,
+        21.65
+      ],
+      "rotY": 260,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Desk_WS_1_NE",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        24.54,
+        0.0,
+        12.19
+      ],
+      "rotY": 0,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "PC_WS_1_NE",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        24.58,
+        0.75,
+        11.89
+      ],
+      "rotY": 0,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Chair_WS_1_NE",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        24.62,
+        0.0,
+        12.53
+      ],
+      "rotY": 177,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_1_SW",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        23.06,
+        0.0,
+        10.91
+      ],
+      "rotY": 180,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "PC_WS_1_SW",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        23.02,
+        0.75,
+        11.21
+      ],
+      "rotY": 180,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Chair_WS_1_SW",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        22.98,
+        0.0,
+        10.57
+      ],
+      "rotY": 354,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_2_NE",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        24.54,
+        0.0,
+        16.09
+      ],
+      "rotY": 0,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "PC_WS_2_NE",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        24.58,
+        0.75,
+        15.79
+      ],
+      "rotY": 0,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Chair_WS_2_NE",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        24.62,
+        0.0,
+        16.43
+      ],
+      "rotY": 164,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_2_SW",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        23.06,
+        0.0,
+        14.81
+      ],
+      "rotY": 180,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "Chair_WS_2_SW",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        22.98,
+        0.0,
+        14.47
+      ],
+      "rotY": 8,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_3_NE",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        27.74,
+        0.0,
+        12.19
+      ],
+      "rotY": 0,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "Chair_WS_3_NE",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        27.82,
+        0.0,
+        12.53
+      ],
+      "rotY": 163,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "rotX": 78
+    },
+    {
+      "id": "Desk_WS_3_SW",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        26.26,
+        0.0,
+        10.91
+      ],
+      "rotY": 180,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "PC_WS_3_SW",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        26.22,
+        0.75,
+        11.21
+      ],
+      "rotY": 180,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Chair_WS_3_SW",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        26.18,
+        0.0,
+        10.57
+      ],
+      "rotY": 344,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_4_NE",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        27.74,
+        0.0,
+        16.09
+      ],
+      "rotY": 0,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "PC_WS_4_NE",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        27.78,
+        0.75,
+        15.79
+      ],
+      "rotY": 0,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Chair_WS_4_NE",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        27.82,
+        0.0,
+        16.43
+      ],
+      "rotY": 167,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_4_SW",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        26.26,
+        0.0,
+        14.81
+      ],
+      "rotY": 180,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "PC_WS_4_SW",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        26.22,
+        0.75,
+        15.11
+      ],
+      "rotY": 180,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Chair_WS_4_SW",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        26.18,
+        0.0,
+        14.47
+      ],
+      "rotY": 338,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_5_NE",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        30.94,
+        0.0,
+        12.19
+      ],
+      "rotY": 0,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "PC_WS_5_NE",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        30.98,
+        0.75,
+        11.89
+      ],
+      "rotY": 0,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Chair_WS_5_NE",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        31.02,
+        0.0,
+        12.53
+      ],
+      "rotY": 200,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_5_SW",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        29.46,
+        0.0,
+        10.91
+      ],
+      "rotY": 180,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "Chair_WS_5_SW",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        29.38,
+        0.0,
+        10.57
+      ],
+      "rotY": 335,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_6_NE",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        30.94,
+        0.0,
+        16.09
+      ],
+      "rotY": 0,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "PC_WS_6_NE",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        30.98,
+        0.75,
+        15.79
+      ],
+      "rotY": 0,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Chair_WS_6_NE",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        31.02,
+        0.0,
+        16.43
+      ],
+      "rotY": 168,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_WS_6_SW",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        29.46,
+        0.0,
+        14.81
+      ],
+      "rotY": 180,
+      "scale": [
+        0.84,
+        1.0,
+        0.84
+      ]
+    },
+    {
+      "id": "PC_WS_6_SW",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        29.42,
+        0.75,
+        15.11
+      ],
+      "rotY": 180,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Chair_WS_6_SW",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        29.38,
+        0.0,
+        14.47
+      ],
+      "rotY": 16,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "CCTV_Corridor",
+      "asset": "Elementos/PCamaraSeguridad.obj",
+      "pos": [
+        22.25,
+        2.78,
+        18.8
+      ],
+      "rotY": 110,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Clock_Bullpen",
+      "asset": "Elementos/PRelojPared.obj",
+      "pos": [
+        22.15,
+        2.38,
+        13.5
+      ],
+      "rotY": 90,
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "id": "Printer_Bullpen",
+      "asset": "Elementos/PImpresora.obj",
+      "pos": [
+        22.55,
+        0.75,
+        13.5
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_BullpenPrint",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        22.55,
+        0.0,
+        13.5
+      ],
+      "rotY": 90,
+      "scale": [
+        0.85,
+        1.0,
+        0.85
+      ]
+    },
+    {
+      "id": "Desk_Exec1",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        24.6,
+        0.0,
+        21.75
+      ],
+      "rotY": 0,
+      "scale": [
+        0.95,
+        1.0,
+        0.95
+      ]
+    },
+    {
+      "id": "Chair_Exec1",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        24.8,
+        0.0,
+        22.35
+      ],
+      "rotY": 195,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PC_Exec1",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        24.65,
+        0.75,
+        21.45
+      ],
+      "rotY": 0,
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    {
+      "id": "Chair_Exec1_Vis",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        24.65,
+        0.0,
+        20.55
+      ],
+      "rotY": 15,
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "id": "Cab_Exec1",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        26.55,
+        0.0,
+        22.4
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_Mercer",
+      "asset": "Muebles/PMesaEscritorio.obj",
+      "pos": [
+        29.6,
+        0.0,
+        21.75
+      ],
+      "rotY": 0,
+      "scale": [
+        0.95,
+        1.0,
+        0.95
+      ]
+    },
+    {
+      "id": "Chair_Mercer",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        29.85,
+        0.0,
+        22.45
+      ],
+      "rotY": 162,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PC_Mercer",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        29.65,
+        0.75,
+        21.45
+      ],
+      "rotY": 0,
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "tag": "Interactive_Terminal_Mercer"
+    },
+    {
+      "id": "Key_Security",
+      "asset": "Elementos/PLlave.obj",
+      "pos": [
+        29.15,
+        0.755,
+        21.55
+      ],
+      "rotY": 42,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "tag": "Pickup_SecurityKey"
+    },
+    {
+      "id": "Chair_Mercer_Vis",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        29.6,
+        0.0,
+        20.55
+      ],
+      "rotY": 345,
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "id": "Cab_Mercer",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        31.5,
+        0.0,
+        22.75
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Rack_IT_1",
+      "asset": "Elementos/PRackServidor.obj",
+      "pos": [
+        34.1,
+        0.0,
+        21.4
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Rack_IT_2",
+      "asset": "Elementos/PRackServidor.obj",
+      "pos": [
+        34.1,
+        0.0,
+        20.65
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Rack_IT_3",
+      "asset": "Elementos/PRackServidor.obj",
+      "pos": [
+        35.65,
+        0.0,
+        21.4
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Rack_IT_4",
+      "asset": "Elementos/PRackServidor.obj",
+      "pos": [
+        35.65,
+        0.0,
+        20.65
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_IT_North",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        35.0,
+        0.0,
+        23.0
+      ],
+      "rotY": 0,
+      "scale": [
+        1.15,
+        1.0,
+        0.95
+      ]
+    },
+    {
+      "id": "PC_IT_North1",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        34.55,
+        0.75,
+        22.95
+      ],
+      "rotY": 180,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "tag": "Climax_SecurityMonitor"
+    },
+    {
+      "id": "PC_IT_North2",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        35.45,
+        0.75,
+        22.95
+      ],
+      "rotY": 180,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "tag": "Climax_SecurityMonitor"
+    },
+    {
+      "id": "Chair_IT_North",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        35.0,
+        0.0,
+        22.25
+      ],
+      "rotY": 12,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_IT_East1",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        38.55,
+        0.0,
+        22.15
+      ],
+      "rotY": 90,
+      "scale": [
+        1.05,
+        1.0,
+        0.95
+      ]
+    },
+    {
+      "id": "PC_IT_East1",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        38.55,
+        0.75,
+        22.15
+      ],
+      "rotY": 270,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "id": "Chair_IT_East1",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        37.8,
+        0.0,
+        22.15
+      ],
+      "rotY": 85,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_IT_East2",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        38.55,
+        0.0,
+        20.55
+      ],
+      "rotY": 90,
+      "scale": [
+        1.05,
+        1.0,
+        0.95
+      ]
+    },
+    {
+      "id": "PC_IT_East2",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        38.55,
+        0.75,
+        20.55
+      ],
+      "rotY": 270,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "id": "Chair_IT_East2",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        37.75,
+        0.0,
+        20.45
+      ],
+      "rotY": 115,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Reader_ITRoom",
+      "asset": "Elementos/PLectorTarjeta.obj",
+      "pos": [
+        32.45,
+        1.32,
+        19.26
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "Interactive_SecurityLock"
+    },
+    {
+      "id": "Chair_Conf_W1",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        35.42,
+        0.0,
+        12.6
+      ],
+      "rotY": 90,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "id": "Chair_Conf_W2",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        35.38,
+        0.0,
+        13.7
+      ],
+      "rotY": 78,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "id": "Chair_Conf_W3",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        35.44,
+        0.0,
+        14.8
+      ],
+      "rotY": 98,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "id": "Chair_Conf_E1",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        37.78,
+        0.0,
+        12.6
+      ],
+      "rotY": 270,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "id": "Chair_Conf_E2",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        37.82,
+        0.0,
+        13.7
+      ],
+      "rotY": 255,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "id": "Chair_Conf_E3",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        37.76,
+        0.0,
+        14.8
+      ],
+      "rotY": 282,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "id": "Chair_Conf_S",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        36.6,
+        0.0,
+        11.35
+      ],
+      "rotY": 0,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "id": "Chair_Conf_N",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        36.6,
+        0.0,
+        16.05
+      ],
+      "rotY": 180,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "id": "Clock_Conf",
+      "asset": "Elementos/PRelojPared.obj",
+      "pos": [
+        36.6,
+        2.38,
+        10.12
+      ],
+      "rotY": 0,
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "id": "Shelf_Rec_1A",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        25.1,
+        0.0,
+        4.15
+      ],
+      "rotY": 90,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Rec_1B",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        25.1,
+        0.0,
+        5.75
+      ],
+      "rotY": 90,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Rec_2A",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        26.65,
+        0.0,
+        4.15
+      ],
+      "rotY": 270,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Rec_2B",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        26.65,
+        0.0,
+        5.75
+      ],
+      "rotY": 270,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Rec_3A",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        28.2,
+        0.0,
+        4.15
+      ],
+      "rotY": 90,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Rec_3B",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        28.2,
+        0.0,
+        5.75
+      ],
+      "rotY": 90,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Rec_4A",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        29.75,
+        0.0,
+        4.15
+      ],
+      "rotY": 270,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Rec_4B",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        29.75,
+        0.0,
+        5.75
+      ],
+      "rotY": 270,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Rec_5A",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        31.35,
+        0.0,
+        4.2
+      ],
+      "rotY": 90,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Shelf_Rec_East",
+      "asset": "Elementos/PEstanteriaCajas.obj",
+      "pos": [
+        33.1,
+        0.0,
+        5.6
+      ],
+      "rotY": 270,
+      "scale": [
+        1.0,
+        1.05,
+        1.0
+      ]
+    },
+    {
+      "id": "Cab_Rec_1",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        22.45,
+        0.0,
+        6.65
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Cab_Rec_2",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        22.45,
+        0.0,
+        6.08
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Cab_Rec_3",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        22.45,
+        0.0,
+        5.51
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Cab_Rec_4",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        22.45,
+        0.0,
+        4.94
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Cab_Rec_5",
+      "asset": "Elementos/PArchivador.obj",
+      "pos": [
+        22.45,
+        0.0,
+        4.37
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_Records",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        23.65,
+        0.0,
+        3.25
+      ],
+      "rotY": 180,
+      "scale": [
+        0.95,
+        1.0,
+        0.95
+      ]
+    },
+    {
+      "id": "Printer_Rec",
+      "asset": "Elementos/PImpresora.obj",
+      "pos": [
+        23.25,
+        0.75,
+        3.25
+      ],
+      "rotY": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Chair_Rec",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        23.85,
+        0.0,
+        3.95
+      ],
+      "rotY": 195,
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    {
+      "id": "CCTV_Records",
+      "asset": "Elementos/PCamaraSeguridad.obj",
+      "pos": [
+        33.25,
+        2.78,
+        7.25
+      ],
+      "rotY": 225,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "Door_Airlock_Entry",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        0.0,
+        0.0,
+        11.86
+      ],
+      "rotY": 90,
+      "scale": [
+        1.8,
+        1.04,
+        1.0
+      ],
+      "locked": true,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Utility_HVAC",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        8.31,
+        0.0,
+        15.6
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Lobby_DoubleS",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        10.0,
+        0.0,
+        11.76
+      ],
+      "rotY": 90,
+      "scale": [
+        1.0,
+        1.02,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 32,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Lobby_DoubleN",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        10.0,
+        0.0,
+        13.84
+      ],
+      "rotY": 270,
+      "scale": [
+        1.0,
+        1.02,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Restroom_W",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        17.71,
+        0.0,
+        19.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 18,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Restroom_E",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        21.31,
+        0.0,
+        19.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_CentralStair",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        20.86,
+        0.0,
+        17.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": true,
+      "openAngle": 0,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Storage",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        19.36,
+        0.0,
+        7.6
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 15,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Exec1",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        23.86,
+        0.0,
+        19.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 25,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Exec2_Mercer",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        28.86,
+        0.0,
+        19.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 12,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_IT_ServerRoom",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        33.86,
+        0.0,
+        19.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Conference",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        34.0,
+        0.0,
+        15.44
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 38,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_BreakRoom",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        33.6,
+        0.0,
+        8.19
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 22,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Records_W",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        24.06,
+        0.0,
+        7.6
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 28,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Records_E",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        32.26,
+        0.0,
+        7.6
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Stall_Men",
+      "asset": "Puertas/PPuertaCubiculo.obj",
+      "pos": [
+        17.61,
+        0.22,
+        22.05
+      ],
+      "rotY": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 22,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Stall_Women_1",
+      "asset": "Puertas/PPuertaCubiculo.obj",
+      "pos": [
+        20.43,
+        0.22,
+        22.05
+      ],
+      "rotY": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 18,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Stall_Women_2",
+      "asset": "Puertas/PPuertaCubiculo.obj",
+      "pos": [
+        21.35,
+        0.22,
+        22.05
+      ],
+      "rotY": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": -1
+    }
+  ],
+  "lights": [
+    {
+      "name": "L_Checkpoint_Entry",
+      "pos": [
+        2.4,
+        2.95,
+        12.8
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 3.0,
+      "range": 9.5,
+      "shadows": true
+    },
+    {
+      "name": "L_Checkpoint_Exit",
+      "pos": [
+        8.6,
+        2.95,
+        12.8
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.3,
+      "range": 8.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Utility_HVAC",
+      "pos": [
+        7.5,
+        2.95,
+        18.0
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.2,
+      "range": 8.5,
+      "shadows": true
+    },
+    {
+      "name": "L_Reception_Center",
+      "pos": [
+        13.2,
+        2.95,
+        14.2
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 4.0,
+      "range": 13.0,
+      "shadows": true
+    },
+    {
+      "name": "L_Reception_North",
+      "pos": [
+        13.2,
+        2.95,
+        18.6
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.6,
+      "range": 9.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Waiting_Lounge",
+      "pos": [
+        12.8,
+        2.95,
+        5.1
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.4,
+      "range": 8.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Restroom_Men",
+      "pos": [
+        17.5,
+        2.95,
+        21.1
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.3,
+      "range": 6.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Restroom_Women",
+      "pos": [
+        20.5,
+        2.95,
+        21.1
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.3,
+      "range": 6.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Storage",
+      "pos": [
+        19.0,
+        2.95,
+        4.5
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.2,
+      "range": 8.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Corridor_North",
+      "pos": [
+        18.8,
+        2.95,
+        18.4
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.4,
+      "range": 9.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Corridor_South",
+      "pos": [
+        18.8,
+        2.95,
+        8.8
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.4,
+      "range": 9.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Bullpen_West",
+      "pos": [
+        24.2,
+        2.95,
+        13.5
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 3.4,
+      "range": 11.5,
+      "shadows": true
+    },
+    {
+      "name": "L_Bullpen_East",
+      "pos": [
+        30.8,
+        2.95,
+        13.5
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 3.0,
+      "range": 11.5,
+      "shadows": true
+    },
+    {
+      "name": "L_Exec1",
+      "pos": [
+        24.5,
+        2.95,
+        21.5
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.2,
+      "range": 7.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Exec2_Mercer",
+      "pos": [
+        29.5,
+        2.95,
+        21.5
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.6,
+      "range": 8.0,
+      "shadows": true
+    },
+    {
+      "name": "L_IT_ServerRoom",
+      "pos": [
+        35.6,
+        2.95,
+        21.5
+      ],
+      "hex": "#9BAFB7",
+      "intensity": 2.8,
+      "range": 9.5,
+      "shadows": true
+    },
+    {
+      "name": "L_Conference",
+      "pos": [
+        36.6,
+        2.95,
+        13.7
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.6,
+      "range": 9.5,
+      "shadows": false
+    },
+    {
+      "name": "L_BreakRoom",
+      "pos": [
+        36.2,
+        2.95,
+        6.2
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.5,
+      "range": 9.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Records_Main",
+      "pos": [
+        27.5,
+        2.95,
+        5.1
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.4,
+      "range": 10.5,
+      "shadows": true
+    },
+    {
+      "name": "L_Accent_ElevRed",
+      "pos": [
+        15.5,
+        2.3,
+        13.7
+      ],
+      "hex": "#B43D32",
+      "intensity": 0.9,
+      "range": 3.2,
+      "shadows": false
+    },
+    {
+      "name": "L_Accent_ITGreen",
+      "pos": [
+        32.4,
+        1.45,
+        19.0
+      ],
+      "hex": "#77A58B",
+      "intensity": 0.6,
+      "range": 2.4,
+      "shadows": false
+    }
+  ],
+  "triggers": [
+    {
+      "name": "Trigger_01_IntroWelcomeDoctor",
+      "pos": [
+        2.2,
+        1.2,
+        12.8
+      ],
+      "size": [
+        3.0,
+        2.4,
+        4.5
+      ],
+      "note": "AI voice: Bienvenido de nuevo, doctor."
+    },
+    {
+      "name": "Trigger_02_RadioArchitectTrap",
+      "pos": [
+        13.2,
+        1.2,
+        13.5
+      ],
+      "size": [
+        4.5,
+        2.4,
+        5.0
+      ],
+      "note": "Radio echo of Elias warns not to look down corridors."
+    },
+    {
+      "name": "Trigger_03_ArchitectLightGuide",
+      "pos": [
+        22.5,
+        1.2,
+        18.4
+      ],
+      "size": [
+        3.0,
+        2.4,
+        2.2
+      ],
+      "note": "Flickering tube guides Daniel toward Offices / Records."
+    },
+    {
+      "name": "Trigger_04_Flashback01_Mercer",
+      "pos": [
+        29.5,
+        1.2,
+        21.5
+      ],
+      "size": [
+        3.8,
+        2.4,
+        3.4
+      ],
+      "note": "Flashback #1 (Home Office): photos with scratched eyes."
+    },
+    {
+      "name": "Trigger_05_ITWatcherClimax",
+      "pos": [
+        35.2,
+        1.2,
+        21.5
+      ],
+      "size": [
+        5.5,
+        2.4,
+        3.4
+      ],
+      "note": "Chapter 1 Climax: Watcher smiles on IT CCTV monitors -> Containment Alert!"
+    },
+    {
+      "name": "Trigger_06_ElevatorLevelMinus1",
+      "pos": [
+        15.1,
+        1.2,
+        13.7
+      ],
+      "size": [
+        1.8,
+        2.4,
+        5.5
+      ],
+      "note": "Transition objective to Level -1 (Sector B: Laboratories)."
+    }
+  ]
+}

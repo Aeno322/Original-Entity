@@ -1,15 +1,40 @@
-# Original Entity - Optimized Prop PBR Material
+# Original Entity - Hand-Crafted PBR Material Library
 
-newmtl Mat_PRecepcion
+newmtl Mat_RecepMarco
 Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 253.00
-Pr 0.660
-Pm 0.500
+Ns 399.00
+Pr 0.520
+Pm 0.150
 d 1.000
 illum 2
-map_Kd ../Texturas/Props/T_PRecepcion_Albedo.png
-map_Pr ../Texturas/Props/T_PRecepcion_Roughness.png
-map_Pm ../Texturas/Props/T_PRecepcion_Metallic.png
-map_Bump -bm 1.000 ../Texturas/Props/T_PRecepcion_Normal.png
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_RecepCubierta
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 431.00
+Pr 0.480
+Pm 0.100
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PAceroPizarra_Albedo.png
+map_Pr ../Texturas/Props/T_PAceroPizarra_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PAceroPizarra_Normal.png
+
+newmtl Mat_RecepPanel
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 367.00
+Pr 0.560
+Pm 0.120
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PAceroPintado_Albedo.png
+map_Pr ../Texturas/Props/T_PAceroPintado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PAceroPintado_Normal.png

@@ -1,11 +1,11 @@
-# Original Entity - Optimized PBR Material Library
+# Original Entity - Hand-Crafted PBR Material Library
 
 newmtl Mat_PMaderaPuerta
-Kd 0.2800 0.2400 0.2200
+Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 334.00
-Pr 0.640
+Ns 319.00
+Pr 0.620
 Pm 0.000
 d 1.000
 illum 2
@@ -14,14 +14,27 @@ map_Pr ../Texturas/Materiales/T_PMaderaPuerta_Roughness.png
 map_Bump -bm 1.000 ../Texturas/Materiales/T_PMaderaPuerta_Normal.png
 
 newmtl Mat_PMetalManija
-Kd 0.3800 0.4000 0.4200
+Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
-Ks 0.7000 0.7000 0.7000
-Ns 622.00
-Pr 0.320
-Pm 0.850
+Ks 0.6500 0.6500 0.6500
+Ns 591.00
+Pr 0.280
+Pm 0.880
 d 1.000
 illum 2
 map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
 map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
 map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_PCerraduraOsc
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 455.00
+Pr 0.450
+Pm 0.400
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png

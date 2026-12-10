@@ -1,14 +1,40 @@
-# Original Entity - Optimized Prop PBR Material
+# Original Entity - Hand-Crafted PBR Material Library
 
-newmtl Mat_PMesaEscritorio
+newmtl Mat_PMaderaOscura
 Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 260.00
-Pr 0.650
+Ns 351.00
+Pr 0.580
 Pm 0.000
 d 1.000
 illum 2
-map_Kd ../Texturas/Props/T_PMesaEscritorio_Albedo.png
-map_Pr ../Texturas/Props/T_PMesaEscritorio_Roughness.png
-map_Bump -bm 1.000 ../Texturas/Props/T_PMesaEscritorio_Normal.png
+map_Kd ../Texturas/Materiales/T_PMaderaPuerta_Albedo.png
+map_Pr ../Texturas/Materiales/T_PMaderaPuerta_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_PMaderaPuerta_Normal.png
+
+newmtl Mat_PAceroMarco
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 543.00
+Pr 0.340
+Pm 0.820
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_PPlastico
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 375.00
+Pr 0.550
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png

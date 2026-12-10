@@ -1,14 +1,50 @@
-# Original Entity - Optimized Prop PBR Material
+# Original Entity - Hand-Crafted PBR Material Library
 
-newmtl Mat_PEstanteriaCajas
+newmtl Mat_EstantAcero
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 463.00
+Pr 0.440
+Pm 0.720
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_CajaCarton
 Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 204.00
-Pr 0.730
+Ns 143.00
+Pr 0.840
 Pm 0.000
 d 1.000
 illum 2
-map_Kd ../Texturas/Props/T_PEstanteriaCajas_Albedo.png
-map_Pr ../Texturas/Props/T_PEstanteriaCajas_Roughness.png
-map_Bump -bm 1.000 ../Texturas/Props/T_PEstanteriaCajas_Normal.png
+map_Kd ../Texturas/Props/T_PCajaCarton_Albedo.png
+map_Pr ../Texturas/Props/T_PCajaCarton_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PCajaCarton_Normal.png
+
+newmtl Mat_EstantGoma
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 239.00
+Pr 0.720
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_CintaCaja
+Kd 0.5800 0.5400 0.4700
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 399.00
+Pr 0.520
+Pm 0.000
+d 1.000
+illum 2

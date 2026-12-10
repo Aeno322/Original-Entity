@@ -1,15 +1,14 @@
-# Original Entity - Optimized Prop PBR Material
+# Original Entity - Hand-Crafted PBR Material Library
 
-newmtl Mat_PLlave
+newmtl Mat_LlaveBronce
 Kd 1.0000 1.0000 1.0000
 Ka 0.0000 0.0000 0.0000
-Ks 0.2500 0.2500 0.2500
-Ns 421.00
-Pr 0.420
-Pm 0.500
+Ks 0.6500 0.6500 0.6500
+Ns 543.00
+Pr 0.340
+Pm 0.900
 d 1.000
 illum 2
-map_Kd ../Texturas/Props/T_PLlave_Albedo.png
-map_Pr ../Texturas/Props/T_PLlave_Roughness.png
-map_Pm ../Texturas/Props/T_PLlave_Metallic.png
-map_Bump -bm 1.000 ../Texturas/Props/T_PLlave_Normal.png
+map_Kd ../Texturas/Props/T_PMetalBronce_Albedo.png
+map_Pr ../Texturas/Props/T_PMetalBronce_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PMetalBronce_Normal.png

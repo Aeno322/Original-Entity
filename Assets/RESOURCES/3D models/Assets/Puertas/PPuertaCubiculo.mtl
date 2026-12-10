@@ -1,0 +1,34 @@
+# Original Entity - Hand-Crafted PBR Material Library
+
+newmtl Mat_CubiculoLaminado
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 351.00
+Pr 0.580
+Pm 0.120
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PAceroPintado_Albedo.png
+map_Pr ../Texturas/Props/T_PAceroPintado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PAceroPintado_Normal.png
+
+newmtl Mat_CubiculoCromo
+Kd 0.7600 0.8000 0.8200
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 639.00
+Pr 0.220
+Pm 0.880
+d 1.000
+illum 2
+
+newmtl Mat_CubiculoDial
+Kd 0.2400 0.5600 0.3800
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 535.00
+Pr 0.350
+Pm 0.100
+d 1.000
+illum 2
