@@ -967,18 +967,19 @@ namespace Bodycam.EditorTools
             GameObject root = new GameObject("Gameplay_Flashlight");
             GameObject lightObject = new GameObject("SpotLight");
             lightObject.transform.SetParent(root.transform, false);
-            lightObject.transform.localPosition = new Vector3(0f, 0f, 0.15f);
+            lightObject.transform.localPosition = new Vector3(0f, -0.08f, 0.3f);
             Light spot = lightObject.AddComponent<Light>();
             spot.type = LightType.Spot;
-            spot.range = 22f;
-            spot.spotAngle = 55f;
-            spot.intensity = 3.2f;
+            spot.range = 30f;
+            spot.spotAngle = 75f;
+            spot.intensity = 8f;
             spot.color = new Color(1f, 0.96f, 0.88f);
             spot.shadows = LightShadows.Soft;
 
             Flashlight flashlight = root.AddComponent<Flashlight>();
             Set(flashlight, "deviceName", "Linterna");
             Set(flashlight, "spotLight", spot);
+            Set(flashlight, "lightIntensity", 8f);
             Set(flashlight, "maxBattery", 100f);
             Set(flashlight, "battery", 100f);
             Set(flashlight, "drainPerSecond", 0.8f);

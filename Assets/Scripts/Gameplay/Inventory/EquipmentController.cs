@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Bodycam.Player;
 
 namespace Bodycam.Gameplay
@@ -26,11 +27,14 @@ namespace Bodycam.Gameplay
         private GameObject _spawned;
         private IUsableItem _usable;
         private IReloadableDevice _reloadable;
+        private GameObject _ownedFlashlightObject;
+        private IUsableItem _ownedFlashlight;
+        private IReloadableDevice _ownedFlashlightReloadable;
         private UniqueId _uniqueId;
 
         public ItemInstance Equipped => _equipped;
         public ItemDefinition EquippedDefinition => _equipped?.Definition;
-        public GameObject SpawnedObject => _spawned;
+        public GameObject SpawnedObject => _spawned != null ? _spawned : _ownedFlashlightObject;
         public Transform HandAnchor => handAnchor;
 
         public event System.Action<ItemInstance> EquippedChanged;
@@ -49,6 +53,7 @@ namespace Bodycam.Gameplay
         private void Update()
         {
             Resolve();
+            ResolveOwnedFlashlight();
             if (input == null || !input.InputEnabled)
                 return;
 
@@ -59,11 +64,27 @@ namespace Bodycam.Gameplay
             if (slot > 0 && allowHotbar)
                 EquipInventoryIndex(slot - 1);
 
-            if (input.ConsumeUsePressed())
-                UseEquipped();
+            bool usePressed = input.ConsumeUsePressed();
+            if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+                usePressed = true;
+            if (usePressed)
+            {
+                if (_ownedFlashlight != null)
+                    _ownedFlashlight.UseItem(ResolvePlayer());
+                else
+                    UseEquipped();
+            }
 
-            if (input.ConsumeReloadPressed())
-                ReloadEquipped();
+            bool reloadPressed = input.ConsumeReloadPressed();
+            if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+                reloadPressed = true;
+            if (reloadPressed)
+            {
+                if (_ownedFlashlightReloadable != null)
+                    _ownedFlashlightReloadable.Reload(ResolvePlayer());
+                else
+                    ReloadEquipped();
+            }
 
             if (input.ConsumeDropPressed())
                 DropEquipped();
@@ -170,7 +191,7 @@ namespace Bodycam.Gameplay
 
         private void SpawnEquippedPrefab(ItemDefinition definition)
         {
-            if (definition.EquippedPrefab == null)
+            if (definition.EquippedPrefab == null || definition.ItemId == "flashlight")
                 return;
 
             Transform anchor = handAnchor != null ? handAnchor :
@@ -181,6 +202,31 @@ namespace Bodycam.Gameplay
             _spawned.transform.localRotation = Quaternion.identity;
             _usable = _spawned.GetComponentInChildren<IUsableItem>();
             _reloadable = _spawned.GetComponentInChildren<IReloadableDevice>();
+        }
+
+        private void ResolveOwnedFlashlight()
+        {
+            ItemInstance flashlightItem = inventory != null ? inventory.Find("flashlight") : null;
+            if (flashlightItem == null || flashlightItem.Definition == null || flashlightItem.Definition.EquippedPrefab == null)
+            {
+                if (_ownedFlashlightObject != null)
+                    Destroy(_ownedFlashlightObject);
+                _ownedFlashlightObject = null;
+                _ownedFlashlight = null;
+                _ownedFlashlightReloadable = null;
+                return;
+            }
+
+            if (_ownedFlashlightObject != null)
+                return;
+
+            Transform anchor = handAnchor != null ? handAnchor :
+                (ResolvePlayer() != null && ResolvePlayer().Camera != null ? ResolvePlayer().Camera.transform : transform);
+            _ownedFlashlightObject = Instantiate(flashlightItem.Definition.EquippedPrefab, anchor, false);
+            _ownedFlashlightObject.transform.localPosition = Vector3.zero;
+            _ownedFlashlightObject.transform.localRotation = Quaternion.identity;
+            _ownedFlashlight = _ownedFlashlightObject.GetComponentInChildren<IUsableItem>();
+            _ownedFlashlightReloadable = _ownedFlashlightObject.GetComponentInChildren<IReloadableDevice>();
         }
 
         private int IndexOf(ItemInstance instance)

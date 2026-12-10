@@ -199,7 +199,7 @@ namespace Bodycam.Gameplay
                 {
                     PortableDevice device = player.Equipment.SpawnedObject.GetComponentInChildren<PortableDevice>();
                     if (device != null)
-                        battery = $"{device.DeviceName.ToUpperInvariant()} {device.Battery:F0}%";
+                        battery = $"{device.DeviceName.ToUpperInvariant()} {device.BatteryNormalized * 100f:F0}%";
                 }
                 _batteryText.text = battery;
             }
