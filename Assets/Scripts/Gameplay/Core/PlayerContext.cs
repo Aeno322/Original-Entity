@@ -41,12 +41,16 @@ namespace Bodycam.Gameplay
             // small bridge is wired here, in the module that owns the event bus.
             PlayerStamina.GameplayEventsBridge.Message = GameplayEvents.Message;
             PlayerStamina.GameplayEventsBridge.LowStaminaShake = GameplayEvents.RequestShake;
+            FootstepSystem.GameplayEventsBridge.EmitNoise = GameplayEvents.RaiseNoise;
         }
 
         private void OnDestroy()
         {
             if (Instance == this)
+            {
                 Instance = null;
+                FootstepSystem.GameplayEventsBridge.EmitNoise = null;
+            }
         }
 
         public void Resolve()

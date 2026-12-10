@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eddae4c52c8cee11ab888efffecb7233, type: 3}
+  m_Name: WatcherProfile
+  m_EditorClassIdentifier: Bodycam.Gameplay::Bodycam.Gameplay.WatcherProfile
+  entityId: watcher_01
+  observationSpeed: 0.8
+  stalkingSpeed: 1.2
+  approachingSpeed: 1
+  chasingSpeed: 3.8
+  retreatSpeed: 2.4
+  detectionRange: 18
+  visionRange: 14
+  chaseRange: 22
+  searchRadius: 10
+  stalkingDistance: 7
+  approachingDistance: 4.5
+  minimumDistance: 1.6
+  repositionDistance: 9
+  captureRange: 1.4
+  visionAngle: 100
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  perceptionScanInterval: 0.12
+  attentionScanInterval: 0.05
+  aggressionGainPerSecond: 4
+  aggressionDecayPerSecond: 2
+  aggressionMax: 100
+  aggressionChaseThreshold: 65
+  observeDuration: 5
+  stalkDuration: 8
+  approachDuration: 6
+  exposedDuration: 3
+  aggressiveDuration: 4
+  chaseDuration: 15
+  lostTargetDuration: 6
+  searchDuration: 12
+  retreatingDuration: 8
+  cooldownDuration: 10
+  repositionInterval: 6
+  chaseRepathInterval: 0.25
+  useNavMesh: 1
+  navMeshSampleRadius: 2
+  repositionAttempts: 8
+  brightEnvironmentThreshold: 0.35
+  lightVisibilityMultiplier: 1.2
+  darknessVisibilityMultiplier: 0.8
+  noiseInvestigationRadius: 12
+  minimumObservationDistance: 1.25
+  maximumObservationDistance: 24
+  attentionIncreaseRate: 0.12
+  attentionDecreaseRate: 0.055
+  attentionLowThreshold: 0.15
+  attentionMediumThreshold: 0.4
+  attentionHighThreshold: 0.7
+  attentionCriticalThreshold: 0.9
+  acceleration: 8
+  stoppingDistance: 0.5
+  captureCooldown: 2
+  activationRange: 20
+  minimumNoiseLoudness: 0.15
+  animatorMovingParameter: IsMoving
+  animatorSpeedParameter: MovementSpeed
+  animatorChasingParameter: IsChasing
+  animatorAggressiveParameter: IsAggressive
+  animatorObservingParameter: IsObserving
+  debug: 0

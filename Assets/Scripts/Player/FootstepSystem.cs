@@ -40,6 +40,11 @@ namespace Bodycam.Player
         [SerializeField, Range(0f, 1f)] private float crouchVolume = 0.22f;
         [SerializeField, Range(0f, 0.5f)] private float pitchVariation = 0.06f;
 
+        [Header("AI hearing")]
+        [SerializeField, Range(0f, 2f)] private float walkNoiseLoudness = 0.45f;
+        [SerializeField, Range(0f, 2f)] private float runNoiseLoudness = 1f;
+        [SerializeField, Range(0f, 2f)] private float crouchNoiseLoudness = 0.2f;
+
         [Header("Surface Detection")]
         [SerializeField] private LayerMask surfaceMask = ~0;
         [SerializeField, Min(0.1f)] private float surfaceRayLength = 1.5f;
@@ -56,6 +61,12 @@ namespace Bodycam.Player
 
         /// <summary>Raised whenever a footstep is played, with the detected surface.</summary>
         public event Action<SurfaceType> FootstepPlayed;
+
+        /// <summary>Gameplay assembly wires this bridge to its shared noise event bus.</summary>
+        public static class GameplayEventsBridge
+        {
+            public static Action<Vector3, float, GameObject> EmitNoise;
+        }
 
         private void Awake()
         {
@@ -153,8 +164,15 @@ namespace Bodycam.Player
             }
 
             AudioClip clip = PickClip(clips);
+            float loudness = crouchFactor > 0.5f
+                ? crouchNoiseLoudness
+                : Mathf.Lerp(walkNoiseLoudness, runNoiseLoudness, runBlend);
+            GameplayEventsBridge.EmitNoise?.Invoke(transform.position, loudness * Mathf.Clamp01(volumeScale), gameObject);
             if (clip == null)
+            {
+                FootstepPlayed?.Invoke(surface);
                 return;
+            }
 
             audioSource.pitch = 1f + UnityEngine.Random.Range(-pitchVariation, pitchVariation);
             audioSource.PlayOneShot(clip, Mathf.Clamp01(volume * setVolume * volumeScale));
