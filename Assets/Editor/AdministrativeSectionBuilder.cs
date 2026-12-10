@@ -10,13 +10,13 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Builds the administrative section architecture from the modular OBJ kit located at
-/// Assets/RESOURCES/3D models/Assets/paredes/administracion.
+/// Assets/RESOURCES/3D models/Assets/Paredes/Administracion.
 /// The builder only creates architecture (walls/floors) and scene references. It never
 /// edits the original models, materials or textures.
 /// </summary>
 public static class AdministrativeSectionBuilder
 {
-    const string AssetRoot = "Assets/RESOURCES/3D models/Assets/paredes/administracion";
+    const string AssetRoot = "Assets/RESOURCES/3D models/Assets/Paredes/Administracion";
     const string ScenePath = "Assets/Scenes/Administrative_Section.unity";
     const string GeneratedMaterialFolder = "Assets/Generated/AdministrativeSection/Materials";
     const float TargetWallHeight = 3.0f;
@@ -102,10 +102,10 @@ public static class AdministrativeSectionBuilder
 
     static void LoadKit()
     {
-        W01 = LoadWall("pared de yeso gris", "W01_GypsumGrey");
-        W02 = LoadWall("pared de yeso deteriorada", "W02_GypsumDamaged");
-        W03 = LoadWall("pared acustica", "W03_Acoustic");
-        W04 = LoadWall("pared corporativa", "W04_Corporate");
+        W01 = LoadWall("0ParedYesoGris.obj", "W01_GypsumGrey");
+        W02 = LoadWall("0ParedYesoDeteriorada.obj", "W02_GypsumDamaged");
+        W03 = LoadWall("0ParedAcustica.obj", "W03_Acoustic");
+        W04 = LoadWall("0ParedDecoracion.obj", "W04_Corporate");
 
         // The source wall meshes are single-sided architectural panels. A scene
         // material variant with backface culling disabled is used so the panels
@@ -116,9 +116,9 @@ public static class AdministrativeSectionBuilder
         W03.Material = EnsureDoubleSidedMaterial(W03.Material, "W03_Acoustic");
         W04.Material = EnsureDoubleSidedMaterial(W04.Material, "W04_Corporate");
 
-        F01 = LoadFloor("suelo vinilo gris claro", "F01_LightVinyl");
-        F02 = LoadFloor("vinilo gris oscuro", "F02_DarkVinyl");
-        F03 = LoadFloor("alfombra gris", "F03_Carpet");
+        F01 = LoadFloor("0SueloViniloClaro.obj", "F01_LightVinyl");
+        F02 = LoadFloor("0SueloViniloOscuro.obj", "F02_DarkVinyl");
+        F03 = LoadFloor("0SueloAlfombraGris.obj", "F03_Carpet");
 
         buildLog.Add($"W01 step={W01.Step:F3} h={W01.PanelHeight:F3} t={W01.Thickness:F3}");
         buildLog.Add($"W02 step={W02.Step:F3} h={W02.PanelHeight:F3} t={W02.Thickness:F3}");
@@ -129,22 +129,22 @@ public static class AdministrativeSectionBuilder
         buildLog.Add($"F03 step=({F03.StepX:F3},{F03.StepZ:F3})");
     }
 
-    static GameObject LoadSource(string folder)
+    static GameObject LoadSource(string fileName)
     {
-        var path = $"{AssetRoot}/{folder}/Untitled.obj";
+        var path = $"{AssetRoot}/{fileName}";
         var go = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (go == null)
             throw new FileNotFoundException("Could not load modular asset: " + path);
         return go;
     }
 
-    static WallDef LoadWall(string folder, string displayName)
+    static WallDef LoadWall(string fileName, string displayName)
     {
-        var src = LoadSource(folder);
+        var src = LoadSource(fileName);
         var mf = src.GetComponentInChildren<MeshFilter>();
         var mr = src.GetComponentInChildren<MeshRenderer>();
         if (mf == null || mf.sharedMesh == null || mr == null || mr.sharedMaterial == null)
-            throw new InvalidOperationException("Invalid wall asset: " + folder);
+            throw new InvalidOperationException("Invalid wall asset: " + fileName);
 
         var mesh = mf.sharedMesh;
         var b = mesh.bounds;
@@ -162,13 +162,13 @@ public static class AdministrativeSectionBuilder
         };
     }
 
-    static FloorDef LoadFloor(string folder, string displayName)
+    static FloorDef LoadFloor(string fileName, string displayName)
     {
-        var src = LoadSource(folder);
+        var src = LoadSource(fileName);
         var mf = src.GetComponentInChildren<MeshFilter>();
         var mr = src.GetComponentInChildren<MeshRenderer>();
         if (mf == null || mf.sharedMesh == null || mr == null || mr.sharedMaterial == null)
-            throw new InvalidOperationException("Invalid floor asset: " + folder);
+            throw new InvalidOperationException("Invalid floor asset: " + fileName);
 
         var mesh = mf.sharedMesh;
         var b = mesh.bounds;

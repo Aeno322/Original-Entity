@@ -20,9 +20,9 @@ RenderSettings:
   m_FogDensity: 0.016
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.11372549, g: 0.14901961, b: 0.16862746, a: 1}
-  m_AmbientEquatorColor: {r: 0.08627451, g: 0.10980392, b: 0.12156863, a: 1}
-  m_AmbientGroundColor: {r: 0.0627451, g: 0.07450981, b: 0.08235294, a: 1}
+  m_AmbientSkyColor: {r: 0.145, g: 0.18, b: 0.2, a: 1}
+  m_AmbientEquatorColor: {r: 0.105, g: 0.13, b: 0.145, a: 1}
+  m_AmbientGroundColor: {r: 0.078, g: 0.09, b: 0.1, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}

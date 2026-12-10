@@ -6,13 +6,13 @@ using UnityEngine;
 
 public static class AdminAssetInspector
 {
-    const string BaseDir = "Assets/RESOURCES/3D models/Assets/paredes/administracion";
+    const string BaseDir = "Assets/RESOURCES/3D models/Assets/Paredes/Administracion";
 
     public static void Inspect()
     {
-        foreach (var dir in Directory.GetDirectories(BaseDir).OrderBy(d => d))
+        foreach (var file in Directory.GetFiles(BaseDir, "*.obj").OrderBy(f => f))
         {
-            var path = Path.Combine(dir, "Untitled.obj").Replace('\\', '/');
+            var path = file.Replace('\\', '/');
             var go = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             Debug.Log($"[ADMIN] PATH={path}");
             if (go == null)
@@ -29,7 +29,7 @@ public static class AdminAssetInspector
             }
             var mesh = mf.sharedMesh;
             var b = mesh.bounds;
-            Debug.Log($"[ADMIN] {Path.GetFileName(dir)} verts={mesh.vertexCount} tris={mesh.triangles.Length / 3} boundsCenter={b.center} boundsSize={b.size} localScale={go.transform.localScale} materials={(mr != null && mr.sharedMaterials != null ? string.Join(",", mr.sharedMaterials.Select(m => m != null ? m.name : "NULL")) : "NONE")}");
+            Debug.Log($"[ADMIN] {Path.GetFileName(file)} verts={mesh.vertexCount} tris={mesh.triangles.Length / 3} boundsCenter={b.center} boundsSize={b.size} localScale={go.transform.localScale} materials={(mr != null && mr.sharedMaterials != null ? string.Join(",", mr.sharedMaterials.Select(m => m != null ? m.name : "NULL")) : "NONE")}");
             if (mr != null && mr.sharedMaterials != null)
             {
                 foreach (var m in mr.sharedMaterials)
