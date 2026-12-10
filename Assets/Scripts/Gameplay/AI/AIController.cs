@@ -53,6 +53,7 @@ namespace Bodycam.Gameplay
         private float _nextDoorAttempt;
         private Vector3 _guardPosition;
         private Quaternion _guardRotation;
+        private bool _heldByPlayerView;
 
         public NavMeshAgent Agent => agent;
         public AIPerception Perception => perception;
@@ -141,6 +142,27 @@ namespace Bodycam.Gameplay
             if (agent == null)
                 return;
 
+            bool held = perception != null && (perception.IsInPlayerViewNow || perception.IsLitByFlashlight);
+            if (held)
+            {
+                _heldByPlayerView = true;
+                Stop();
+                return;
+            }
+
+            if (_heldByPlayerView)
+            {
+                _heldByPlayerView = false;
+                if (agent.isOnNavMesh)
+                    agent.isStopped = false;
+                if (_state is AIPatrolState)
+                    BeginPatrol();
+                else if (_state is AIChaseState && PlayerVisible)
+                    BeginChase();
+                else if (_state is AIChaseState && HasMemory)
+                    BeginChase();
+            }
+
             if (perception != null)
             {
                 if (perception.TargetVisible &&
@@ -164,6 +186,17 @@ namespace Bodycam.Gameplay
 
             _state?.Tick();
             DetectStuckAndOpenDoor();
+        }
+
+        private void LateUpdate()
+        {
+            // PlayerCamera rotates in LateUpdate. Check again afterward so the
+            // agent is stopped in the same rendered frame the player looks back.
+            if (perception == null || !perception.IsInPlayerViewNow)
+                return;
+
+            _heldByPlayerView = true;
+            Stop();
         }
 
         public void SetState(AIStateBase next)

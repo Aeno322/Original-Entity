@@ -23,6 +23,10 @@ namespace Bodycam.Gameplay
         [SerializeField, Min(0.1f)] private float memoryDuration = 6f;
         [SerializeField] private bool debugVision;
 
+        [Header("Player stealth")]
+        [SerializeField, Range(0f, 2f)] private float brightEnvironmentThreshold = 0.35f;
+        [SerializeField, Range(1f, 180f)] private float flashlightAimAngle = 18f;
+
         private float _nextScan;
         private float _lastSeenTime = -1000f;
         private bool _targetVisible;
@@ -30,6 +34,9 @@ namespace Bodycam.Gameplay
         private bool _hasMemory;
         private bool _heardNoise;
         private Vector3 _noisePosition;
+        private float _nextExposureScan;
+        private bool _inPlayerView;
+        private bool _litByFlashlight;
 
         public bool TargetVisible => _targetVisible;
         public bool HasMemory => _hasMemory;
@@ -40,6 +47,16 @@ namespace Bodycam.Gameplay
         public float VisionRange => profile != null ? profile.VisionRange : visionRange;
         public float HearingRange => profile != null ? profile.HearingRange : hearingRange;
         public float MemoryDuration => profile != null ? profile.MemoryDuration : memoryDuration;
+
+        /// <summary>True whenever the enemy is on screen, even in darkness.</summary>
+        public bool IsInPlayerViewNow
+        {
+            get { return IsInPlayerView(); }
+        }
+        public bool IsLitByFlashlight
+        {
+            get { UpdateExposure(); return _litByFlashlight; }
+        }
 
         public void SetProfile(AIProfile newProfile) => profile = newProfile;
 
@@ -108,6 +125,95 @@ namespace Bodycam.Gameplay
             }
 
             return true;
+        }
+
+        private bool IsInPlayerView()
+        {
+            PlayerContext player = PlayerContext.Instance;
+            Camera camera = player != null ? player.Camera : null;
+            if (camera == null)
+                return false;
+
+            Vector3 point = eye != null ? eye.position : transform.position + Vector3.up;
+            Vector3 viewport = camera.WorldToViewportPoint(point);
+            if (viewport.z <= 0f || viewport.x < 0f || viewport.x > 1f || viewport.y < 0f || viewport.y > 1f)
+                return false;
+
+            Vector3 ray = point - camera.transform.position;
+            RaycastHit[] hits = Physics.RaycastAll(camera.transform.position, ray.normalized, ray.magnitude,
+                ~0, QueryTriggerInteraction.Collide);
+            Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+            for (int i = 0; i < hits.Length; i++)
+            {
+                Transform hitTransform = hits[i].transform;
+                if (hitTransform == player.transform || hitTransform.IsChildOf(player.transform))
+                    continue;
+                if (hitTransform == transform || hitTransform.IsChildOf(transform))
+                    return true;
+                return false;
+            }
+            return false;
+        }
+
+        private void UpdateExposure()
+        {
+            if (Time.time < _nextExposureScan)
+                return;
+            _nextExposureScan = Time.time + (profile != null ? profile.VisionScanInterval : scanInterval);
+            _inPlayerView = IsInPlayerView();
+            _litByFlashlight = IsHitByPlayerFlashlight();
+        }
+
+        private bool IsInDarkness()
+        {
+            if (RenderSettings.ambientIntensity > brightEnvironmentThreshold)
+                return false;
+
+            Vector3 point = eye != null ? eye.position : transform.position + Vector3.up;
+            Light[] lights = FindObjectsByType<Light>(FindObjectsSortMode.None);
+            for (int i = 0; i < lights.Length; i++)
+            {
+                Light light = lights[i];
+                if (light == null || !light.enabled || !light.gameObject.activeInHierarchy ||
+                    light.type == LightType.Directional)
+                    continue;
+                Vector3 toPoint = point - light.transform.position;
+                float distance = toPoint.magnitude;
+                if (distance > light.range)
+                    continue;
+                if (light.type == LightType.Spot && Vector3.Angle(light.transform.forward, toPoint) > light.spotAngle * 0.5f)
+                    continue;
+                float attenuation = 1f - distance / Mathf.Max(0.01f, light.range);
+                if (light.intensity * attenuation > brightEnvironmentThreshold)
+                    return false;
+            }
+            return true;
+        }
+
+        private bool IsHitByPlayerFlashlight()
+        {
+            PlayerContext player = PlayerContext.Instance;
+            if (player == null)
+                return false;
+
+            Light[] lights = player.GetComponentsInChildren<Light>(true);
+            Vector3 point = eye != null ? eye.position : transform.position + Vector3.up;
+            for (int i = 0; i < lights.Length; i++)
+            {
+                Light light = lights[i];
+                if (light == null || !light.enabled || !light.gameObject.activeInHierarchy || light.type != LightType.Spot)
+                    continue;
+                Vector3 toEnemy = point - light.transform.position;
+                if (toEnemy.magnitude > light.range || Vector3.Angle(light.transform.forward, toEnemy) >
+                    Mathf.Min(flashlightAimAngle, light.spotAngle * 0.5f))
+                    continue;
+                if (Physics.Raycast(light.transform.position, toEnemy.normalized, out RaycastHit hit,
+                        toEnemy.magnitude, ~0, QueryTriggerInteraction.Ignore) &&
+                    !hit.transform.IsChildOf(transform) && hit.transform != transform)
+                    continue;
+                return true;
+            }
+            return false;
         }
 
         private void OnNoise(NoiseEvent noise)

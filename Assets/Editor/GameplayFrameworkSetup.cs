@@ -699,14 +699,9 @@ namespace Bodycam.EditorTools
             Set(controller, "profile", profile);
             Set(controller, "eye", eye.transform);
 
-            Transform[] route =
-            {
-                CreateWaypoint(parent, "LAB_Waypoint_0", new Vector3(14f, 0f, -12f)).transform,
-                CreateWaypoint(parent, "LAB_Waypoint_1", new Vector3(14f, 0f, -2f)).transform,
-                CreateWaypoint(parent, "LAB_Waypoint_2", new Vector3(4f, 0f, -2f)).transform,
-                CreateWaypoint(parent, "LAB_Waypoint_3", new Vector3(4f, 0f, -12f)).transform
-            };
-            Set(controller, "patrolPoints", new List<Transform>(route));
+            // With no authored route, the patrol state picks random destinations
+            // across the runtime-baked NavMesh and explores the whole level.
+            Set(controller, "patrolPoints", new List<Transform>());
         }
 
         private static GameObject CreateWaypoint(Transform parent, string name, Vector3 position)
