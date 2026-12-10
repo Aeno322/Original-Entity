@@ -6,7 +6,7 @@ namespace Bodycam.Gameplay
     /// Reusable powered handheld device: battery, drain, low-battery behaviour and
     /// on/off state. Flashlight and radio share it without duplicating logic.
     /// </summary>
-    public abstract class PortableDevice : MonoBehaviour, IUsableItem
+    public abstract class PortableDevice : MonoBehaviour, IUsableItem, IReloadableDevice
     {
         [Header("Device")]
         [SerializeField] protected string deviceName = "Dispositivo";
@@ -68,19 +68,26 @@ namespace Bodycam.Gameplay
                 return;
             }
             SetOn(!_on);
+            GameplayEvents.Message(deviceName + (_on ? ": encendida" : ": apagada"));
         }
 
         public virtual bool Reload(PlayerContext player)
         {
             if (player == null || player.Inventory == null)
                 return false;
+            if (battery >= maxBattery - 0.01f)
+            {
+                GameplayEvents.Message(deviceName + ": batería completa");
+                return false;
+            }
             if (!player.Inventory.Has(batteryItemId))
             {
                 GameplayEvents.Message("No hay batería compatible");
                 return false;
             }
 
-            player.Inventory.Remove(batteryItemId);
+            if (!player.Inventory.Remove(batteryItemId))
+                return false;
             battery = maxBattery;
             GameplayEvents.Message(deviceName + ": batería sustituida");
             return true;

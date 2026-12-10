@@ -9978,11 +9978,7 @@ MonoBehaviour:
   profile: {fileID: 11400000, guid: 6c1805fc177f374d89becb6f09f4e1e3, type: 2}
   eye: {fileID: 221959987}
   guardPoint: {fileID: 0}
-  patrolPoints:
-  - {fileID: 1279066501}
-  - {fileID: 1494838592}
-  - {fileID: 260867605}
-  - {fileID: 1066387769}
+  patrolPoints: []
   idleDuration: 3
   patrolWait: 2
   investigateDuration: 5

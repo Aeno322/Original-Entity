@@ -59,7 +59,12 @@ namespace Bodycam.Gameplay
         {
             if (Controller.PatrolPoints.Count == 0)
             {
-                Controller.BeginIdle();
+                if (Controller.ReachedDestination() && Time.time >= _waitUntil)
+                {
+                    _waitUntil = Time.time + Controller.PatrolWait;
+                    if (Controller.TryGetRandomPointNear(Controller.transform.position, 18f, out Vector3 point))
+                        Controller.MoveTo(point);
+                }
                 return;
             }
 

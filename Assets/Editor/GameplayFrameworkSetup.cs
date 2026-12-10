@@ -699,14 +699,9 @@ namespace Bodycam.EditorTools
             Set(controller, "profile", profile);
             Set(controller, "eye", eye.transform);
 
-            Transform[] route =
-            {
-                CreateWaypoint(parent, "LAB_Waypoint_0", new Vector3(14f, 0f, -12f)).transform,
-                CreateWaypoint(parent, "LAB_Waypoint_1", new Vector3(14f, 0f, -2f)).transform,
-                CreateWaypoint(parent, "LAB_Waypoint_2", new Vector3(4f, 0f, -2f)).transform,
-                CreateWaypoint(parent, "LAB_Waypoint_3", new Vector3(4f, 0f, -12f)).transform
-            };
-            Set(controller, "patrolPoints", new List<Transform>(route));
+            // With no authored route, the patrol state picks random destinations
+            // across the runtime-baked NavMesh and explores the whole level.
+            Set(controller, "patrolPoints", new List<Transform>());
         }
 
         private static GameObject CreateWaypoint(Transform parent, string name, Vector3 position)
@@ -967,18 +962,19 @@ namespace Bodycam.EditorTools
             GameObject root = new GameObject("Gameplay_Flashlight");
             GameObject lightObject = new GameObject("SpotLight");
             lightObject.transform.SetParent(root.transform, false);
-            lightObject.transform.localPosition = new Vector3(0f, 0f, 0.15f);
+            lightObject.transform.localPosition = new Vector3(0f, -0.08f, 0.3f);
             Light spot = lightObject.AddComponent<Light>();
             spot.type = LightType.Spot;
-            spot.range = 22f;
-            spot.spotAngle = 55f;
-            spot.intensity = 3.2f;
+            spot.range = 30f;
+            spot.spotAngle = 75f;
+            spot.intensity = 8f;
             spot.color = new Color(1f, 0.96f, 0.88f);
             spot.shadows = LightShadows.Soft;
 
             Flashlight flashlight = root.AddComponent<Flashlight>();
             Set(flashlight, "deviceName", "Linterna");
             Set(flashlight, "spotLight", spot);
+            Set(flashlight, "lightIntensity", 8f);
             Set(flashlight, "maxBattery", 100f);
             Set(flashlight, "battery", 100f);
             Set(flashlight, "drainPerSecond", 0.8f);
