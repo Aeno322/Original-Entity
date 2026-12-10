@@ -1,0 +1,53 @@
+# Original Entity - Optimized PBR Material Library
+
+newmtl Mat_0YesoPanel
+Kd 0.5500 0.5600 0.5600
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 208.00
+Pr 0.780
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_0YesoGris_Albedo.png
+map_Pr ../../Texturas/Materiales/T_0YesoGris_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_0YesoGris_Normal.png
+
+newmtl Mat_0MarcoMetalico
+Kd 0.3300 0.3600 0.3700
+Ka 0.0000 0.0000 0.0000
+Ks 0.7000 0.7000 0.7000
+Ns 568.00
+Pr 0.380
+Pm 0.800
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_0FondoAcustico
+Kd 0.2500 0.2900 0.3000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 100.00
+Pr 0.900
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_0PanelAcustico_Albedo.png
+map_Pr ../../Texturas/Materiales/T_0PanelAcustico_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_0PanelAcustico_Normal.png
+
+newmtl Mat_0MaderaListon
+Kd 0.3600 0.2900 0.2400
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 334.00
+Pr 0.640
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_0MaderaListones_Albedo.png
+map_Pr ../../Texturas/Materiales/T_0MaderaListones_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_0MaderaListones_Normal.png

@@ -1,0 +1,15 @@
+# Original Entity - Optimized Prop PBR Material
+
+newmtl Mat_PPuertaMetal
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 372.00
+Pr 0.490
+Pm 0.500
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPuertaMetal_Albedo.png
+map_Pr ../Texturas/Props/T_PPuertaMetal_Roughness.png
+map_Pm ../Texturas/Props/T_PPuertaMetal_Metallic.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPuertaMetal_Normal.png

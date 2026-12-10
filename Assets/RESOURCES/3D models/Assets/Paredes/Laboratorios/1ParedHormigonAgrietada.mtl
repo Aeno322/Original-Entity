@@ -1,0 +1,14 @@
+# Original Entity - Optimized PBR Material Library
+
+newmtl Mat_1HormigonAgrietado
+Kd 0.2900 0.3100 0.3100
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 244.00
+Pr 0.740
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_1HormigonAgrietado_Albedo.png
+map_Pr ../../Texturas/Materiales/T_1HormigonAgrietado_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_1HormigonAgrietado_Normal.png

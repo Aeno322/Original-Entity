@@ -1,0 +1,14 @@
+# Original Entity - Optimized PBR Material Library
+
+newmtl Mat_2HormigonReforzado
+Kd 0.2600 0.2900 0.3000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 352.00
+Pr 0.620
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_2HormigonReforzado_Albedo.png
+map_Pr ../../Texturas/Materiales/T_2HormigonReforzado_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_2HormigonReforzado_Normal.png

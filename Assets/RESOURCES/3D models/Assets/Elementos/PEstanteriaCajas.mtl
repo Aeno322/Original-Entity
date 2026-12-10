@@ -1,0 +1,14 @@
+# Original Entity - Optimized Prop PBR Material
+
+newmtl Mat_PEstanteriaCajas
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 204.00
+Pr 0.730
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PEstanteriaCajas_Albedo.png
+map_Pr ../Texturas/Props/T_PEstanteriaCajas_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PEstanteriaCajas_Normal.png

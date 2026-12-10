@@ -1,0 +1,15 @@
+# Original Entity - Optimized Prop PBR Material
+
+newmtl Mat_PComputadora
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 375.50
+Pr 0.485
+Pm 0.500
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PComputadora_Albedo.png
+map_Pr ../Texturas/Props/T_PComputadora_Roughness.png
+map_Pm ../Texturas/Props/T_PComputadora_Metallic.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PComputadora_Normal.png

@@ -1,0 +1,14 @@
+# Original Entity - Optimized PBR Material Library
+
+newmtl Mat_ESueloMojado
+Kd 0.1500 0.1800 0.1900
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 748.00
+Pr 0.180
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_ESueloMojado_Albedo.png
+map_Pr ../Texturas/Materiales/T_ESueloMojado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_ESueloMojado_Normal.png

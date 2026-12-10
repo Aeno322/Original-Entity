@@ -1,0 +1,14 @@
+# Original Entity - Optimized PBR Material Library
+
+newmtl Mat_1SueloHormigon
+Kd 0.3300 0.3600 0.3600
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 316.00
+Pr 0.660
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_1SueloHormigon_Albedo.png
+map_Pr ../../Texturas/Materiales/T_1SueloHormigon_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_1SueloHormigon_Normal.png

@@ -1,0 +1,27 @@
+# Original Entity - Optimized PBR Material Library
+
+newmtl Mat_1PanelLabBlanco
+Kd 0.8100 0.8300 0.8200
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 514.00
+Pr 0.440
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_1PanelLabBlanco_Albedo.png
+map_Pr ../../Texturas/Materiales/T_1PanelLabBlanco_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_1PanelLabBlanco_Normal.png
+
+newmtl Mat_1MetalTecnico
+Kd 0.2000 0.2300 0.2400
+Ka 0.0000 0.0000 0.0000
+Ks 0.7000 0.7000 0.7000
+Ns 532.00
+Pr 0.420
+Pm 0.750
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_2MuroMetal_Normal.png

@@ -1,0 +1,14 @@
+# Original Entity - Optimized PBR Material Library
+
+newmtl Mat_1HormigonLiso
+Kd 0.3800 0.4100 0.4200
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 262.00
+Pr 0.720
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_1HormigonLiso_Albedo.png
+map_Pr ../../Texturas/Materiales/T_1HormigonLiso_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_1HormigonLiso_Normal.png

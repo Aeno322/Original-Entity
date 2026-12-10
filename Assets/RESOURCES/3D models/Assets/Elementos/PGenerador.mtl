@@ -1,0 +1,14 @@
+# Original Entity - Optimized Prop PBR Material
+
+newmtl Mat_PGenerador
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 330.00
+Pr 0.550
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PGenerador_Albedo.png
+map_Pr ../Texturas/Props/T_PGenerador_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PGenerador_Normal.png

@@ -1,0 +1,27 @@
+# Original Entity - Optimized PBR Material Library
+
+newmtl Mat_0YesoGris
+Kd 0.5500 0.5600 0.5600
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 190.00
+Pr 0.800
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_0YesoGris_Albedo.png
+map_Pr ../../Texturas/Materiales/T_0YesoGris_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_0YesoGris_Normal.png
+
+newmtl Mat_0ZocaloMetal
+Kd 0.3200 0.3500 0.3600
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 460.00
+Pr 0.500
+Pm 0.400
+d 1.000
+illum 2
+map_Kd ../../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../../Texturas/Materiales/T_0MarcoMetalico_Normal.png
