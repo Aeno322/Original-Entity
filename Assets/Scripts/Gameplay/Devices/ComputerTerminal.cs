@@ -8,7 +8,8 @@ namespace Bodycam.Gameplay
     /// <summary>
     /// Interactive computer/terminal. Owns credentials, power dependency, a virtual
     /// file system and configurable commands; the UI only forwards text and renders
-    /// the resulting lines.
+    /// the resulting lines. Commands are resolved by <see cref="CommandProcessor"/>
+    /// so new commands can be registered without touching this class.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ComputerTerminal : MonoBehaviour, IInteractable, ISaveable
@@ -36,9 +37,15 @@ namespace Bodycam.Gameplay
         [SerializeField] private List<TerminalCustomCommand> customCommands = new List<TerminalCustomCommand>();
 
         private readonly StringBuilder _screen = new StringBuilder(1024);
+        private readonly List<string> _history = new List<string>(32);
+        private readonly List<string> _eventLog = new List<string>(64);
+        private CommandProcessor _commands;
+        private RecordsManager _records;
+        private DocumentManager _documents;
         private UniqueId _uniqueId;
         private bool _sessionOpen;
         private PlayerContext _currentPlayer;
+        private int _historyCursor;
 
         public string DisplayName => displayName;
         public TerminalKind Kind => kind;
@@ -49,6 +56,7 @@ namespace Bodycam.Gameplay
         public VirtualFileSystem FileSystem => fileSystem;
         public string ScreenText => _screen.ToString();
         public int PermissionLevel => permissionLevel;
+        public IReadOnlyList<string> History => _history;
         public string TerminalId => string.IsNullOrWhiteSpace(terminalId)
             ? (_uniqueId != null ? _uniqueId.Id : name)
             : terminalId;
@@ -59,8 +67,12 @@ namespace Bodycam.Gameplay
             _uniqueId = GetComponent<UniqueId>();
             if (fileSystem == null)
                 fileSystem = new VirtualFileSystem();
+            _records = new RecordsManager(fileSystem);
+            _documents = new DocumentManager(fileSystem);
             fileSystem.SetAccessLevel(locked ? 0 : permissionLevel);
+            BuildCommands();
             WriteLine("Sistema iniciado. Escribe 'help' para ver los comandos.");
+            Log("Inicio de terminal");
         }
 
         private void OnEnable()
@@ -129,6 +141,7 @@ namespace Bodycam.Gameplay
                 _currentPlayer.SetCursorLocked(false);
             }
 
+            Log("Sesión abierta");
             GameplayEvents.RequestUi(GameplayPanel.Computer, displayName, BuildHeader(), this);
         }
 
@@ -143,6 +156,7 @@ namespace Bodycam.Gameplay
                 _currentPlayer.SetCursorLocked(true);
                 _currentPlayer = null;
             }
+            Log("Sesión cerrada");
             GameplayEvents.RequestUi(GameplayPanel.None);
         }
 
@@ -151,55 +165,179 @@ namespace Bodycam.Gameplay
             _screen.Clear();
         }
 
+        /// <summary>
+        /// Executes one command line. Input is trimmed and matched case-insensitively;
+        /// unknown verbs return a visible error instead of failing silently.
+        /// </summary>
         public string SubmitCommand(string raw)
         {
             if (!_sessionOpen)
-                return string.Empty;
+                return _screen.ToString();
 
             string command = (raw ?? string.Empty).Trim();
-            WriteLine(prompt + command);
             if (command.Length == 0)
-                return command;
+                return _screen.ToString();
+
+            WriteLine(prompt + command);
+            _history.Add(command);
+            if (_history.Count > 60)
+                _history.RemoveAt(0);
+            _historyCursor = _history.Count;
 
             string[] parts = command.Split(new[] { ' ' }, 2, StringSplitOptions.RemoveEmptyEntries);
             string verb = parts[0].ToLowerInvariant();
             string argument = parts.Length > 1 ? parts[1].Trim() : string.Empty;
 
-            switch (verb)
+            if (!_commands.TryExecute(this, verb, argument, out TerminalCommandResult result))
             {
-                case "help":
-                    WriteHelp();
-                    break;
-                case "clear":
-                    _screen.Clear();
-                    break;
-                case "login":
-                case "unlock":
-                    TryLogin(argument);
-                    break;
-                case "ls":
-                case "dir":
-                    ListFiles(argument);
-                    break;
-                case "cat":
-                case "open":
-                    ReadFile(argument);
-                    break;
-                case "delete":
-                case "rm":
-                    DeleteFile(argument);
-                    break;
-                case "status":
-                    WriteLine(fileSystem.CanRead(null) ? "Permisos insuficientes" : "Permisos: " + fileSystem.AccessLevel);
-                    WriteLine("Energía: " + (powered ? "OK" : "SIN SUMINISTRO"));
-                    break;
-                default:
-                    if (!TryCustomCommand(verb, argument))
-                        WriteLine("Comando desconocido: " + verb);
-                    break;
+                WriteLine("Comando desconocido: " + verb + ". Escribe 'help'.");
+                Log("Comando desconocido: " + verb);
+                return _screen.ToString();
             }
 
+            if (result.ClearScreen)
+                _screen.Clear();
+            if (!string.IsNullOrEmpty(result.Output))
+                WriteLine(result.Output.TrimEnd());
+            if (result.CloseSession)
+                CloseSession();
+
             return _screen.ToString();
+        }
+
+        public string PreviousHistory()
+        {
+            if (_history.Count == 0)
+                return string.Empty;
+            _historyCursor = Mathf.Max(0, _historyCursor - 1);
+            return _history[_historyCursor];
+        }
+
+        public string NextHistory()
+        {
+            if (_history.Count == 0)
+                return string.Empty;
+            _historyCursor = Mathf.Min(_history.Count, _historyCursor + 1);
+            return _historyCursor >= _history.Count ? string.Empty : _history[_historyCursor];
+        }
+
+        private void BuildCommands()
+        {
+            _commands = new CommandProcessor();
+            _commands.Register("help", "Muestra la lista de comandos", "HELP",
+                (t, a) => TerminalCommandResult.Text(BuildHelpText()));
+            _commands.Register("status", "Estado del sistema y de la sesión", "STATUS",
+                (t, a) => TerminalCommandResult.Text(BuildStatusText()));
+            _commands.Register("records", "Lista los registros disponibles", "RECORDS",
+                (t, a) => TerminalCommandResult.Text(BuildRecordsText()));
+            _commands.Register("logs", "Historial de actividad de la terminal", "LOGS",
+                (t, a) => TerminalCommandResult.Text(BuildLogsText()));
+            _commands.Register("date", "Fecha y hora del sistema", "DATE",
+                (t, a) => TerminalCommandResult.Text(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+            _commands.Register("clear", "Limpia la pantalla", "CLEAR",
+                (t, a) => TerminalCommandResult.Clear);
+            _commands.Register("exit", "Cierra la sesión de la terminal", "EXIT",
+                (t, a) => TerminalCommandResult.Close);
+
+            _commands.Register("ls", "Lista archivos del directorio actual", "LS [ruta]",
+                (t, a) => { ListFiles(a); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("dir", "Alias de LS", "DIR [ruta]",
+                (t, a) => { ListFiles(a); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("files", "Muestra el índice de archivos", "FILES",
+                (t, a) => { ListFiles(a); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("cat", "Lee un archivo o registro", "CAT <id|nombre>",
+                (t, a) => { ReadFile(a, false); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("open", "Alias de CAT", "OPEN <id|nombre>",
+                (t, a) => { ReadFile(a, false); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("read", "Lee un registro con formato de ficha", "READ <id>",
+                (t, a) => { ReadFile(a, true); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("login", "Desbloquea la sesión", "LOGIN <clave>",
+                (t, a) => { TryLogin(a); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("unlock", "Alias de LOGIN", "UNLOCK <clave>",
+                (t, a) => { TryLogin(a); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("delete", "Elimina un archivo desbloqueado", "DELETE <archivo>",
+                (t, a) => { DeleteFile(a); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("rm", "Alias de DELETE", "RM <archivo>",
+                (t, a) => { DeleteFile(a); return TerminalCommandResult.Text(string.Empty); });
+            _commands.Register("history", "Comandos ejecutados en esta sesión", "HISTORY",
+                (t, a) => TerminalCommandResult.Text(BuildHistoryText()));
+            _commands.Register("whoami", "Nivel de acceso de la sesión", "WHOAMI",
+                (t, a) => TerminalCommandResult.Text("Usuario de sesión. Nivel de acceso: " + fileSystem.AccessLevel));
+            _commands.Register("pwd", "Directorio actual", "PWD",
+                (t, a) => TerminalCommandResult.Text("/"));
+            _commands.Register("main", "Pantalla principal de la terminal", "MAIN",
+                (t, a) => { ClearScreen(); return TerminalCommandResult.Text(BuildHeader() + "\n\n" + BuildStatusText()); });
+
+            for (int i = 0; i < customCommands.Count; i++)
+            {
+                TerminalCustomCommand custom = customCommands[i];
+                if (custom == null || string.IsNullOrWhiteSpace(custom.name))
+                    continue;
+                TerminalCustomCommand captured = custom;
+                _commands.Register(captured.name, captured.description, captured.name, (t, a) =>
+                {
+                    if (captured.requiresUnlocked && locked)
+                        return TerminalCommandResult.Text("Acceso denegado.");
+                    string line = string.IsNullOrWhiteSpace(a) ? captured.output : captured.output + " " + a;
+                    return TerminalCommandResult.Text(line);
+                });
+            }
+        }
+
+        private string BuildHelpText()
+        {
+            StringBuilder builder = new StringBuilder(_commands.BuildHelp());
+            builder.AppendLine();
+            builder.AppendLine("La entrada no distingue mayúsculas y acepta espacios sobrantes.");
+            builder.AppendLine("Usa RECORDS y READ <id> para consultar registros; EXIT para salir.");
+            return builder.ToString();
+        }
+
+        private string BuildStatusText()
+        {
+            int records = _records != null ? _records.Records.Count : 0;
+            int documents = _documents != null ? _documents.Documents.Count : 0;
+            return "ESTADO DEL SISTEMA\n" +
+                   "Equipo: " + displayName + "\n" +
+                   "ID: " + TerminalId + "\n" +
+                   "Energía: " + (powered ? "OK" : "SIN SUMINISTRO") + "\n" +
+                   "Sesión: " + (_sessionOpen ? "ABIERTA" : "CERRADA") + "\n" +
+                   "Bloqueo: " + (locked ? "ACTIVO" : "LIBRE") + "\n" +
+                   "Nivel de acceso: " + fileSystem.AccessLevel + "/5\n" +
+                   "Registros: " + records + " · Documentos: " + documents + "\n" +
+                   "Fecha: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+        }
+
+        private string BuildRecordsText()
+        {
+            return _records != null ? _records.BuildCatalog() : "(sin registros)";
+        }
+
+        private string BuildLogsText()
+        {
+            StringBuilder builder = new StringBuilder();
+            builder.AppendLine("REGISTRO DE ACTIVIDAD");
+            if (_eventLog.Count == 0)
+                builder.AppendLine("(sin eventos)");
+            for (int i = _eventLog.Count - 1; i >= 0; i--)
+                builder.AppendLine("• " + _eventLog[i]);
+            builder.AppendLine();
+            builder.AppendLine("HISTORIAL DE COMANDOS");
+            if (_history.Count == 0)
+                builder.AppendLine("(sin comandos)");
+            for (int i = 0; i < _history.Count; i++)
+                builder.AppendLine("  " + (i + 1) + ". " + _history[i]);
+            return builder.ToString();
+        }
+
+        private string BuildHistoryText()
+        {
+            if (_history.Count == 0)
+                return "(sin comandos)";
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < _history.Count; i++)
+                builder.AppendLine((i + 1) + ". " + _history[i]);
+            return builder.ToString();
         }
 
         private void TryLogin(string attempt)
@@ -215,11 +353,13 @@ namespace Bodycam.Gameplay
                 locked = false;
                 fileSystem.SetAccessLevel(permissionLevel);
                 WriteLine("Acceso concedido. Nivel " + permissionLevel + ".");
+                Log("Sesión desbloqueada");
                 GameplayEvents.RaiseLockState(TerminalId, false);
             }
             else
             {
                 WriteLine("Acceso denegado.");
+                Log("Intento de acceso fallido");
                 GameplayEvents.RaiseAccessDenied(TerminalId, "Credenciales incorrectas");
             }
         }
@@ -242,11 +382,13 @@ namespace Bodycam.Gameplay
             for (int i = 0; i < files.Count; i++)
             {
                 VirtualFile file = files[i];
-                WriteLine((file.isFolder ? "[DIR] " : "[FILE] ") + file.name + (file.locked ? " [BLOQUEADO]" : ""));
+                string status = file.locked ? " [BLOQUEADO]" : file.isAvailable ? string.Empty : " [NO DISPONIBLE]";
+                WriteLine((file.isFolder ? "[DIR] " : "[FILE] ") + file.name +
+                          (string.IsNullOrWhiteSpace(file.date) ? string.Empty : "  " + file.date) + status);
             }
         }
 
-        private void ReadFile(string name)
+        private void ReadFile(string name, bool formatted)
         {
             if (locked)
             {
@@ -255,11 +397,32 @@ namespace Bodycam.Gameplay
             }
             if (string.IsNullOrWhiteSpace(name))
             {
-                WriteLine("Uso: cat <archivo>");
+                WriteLine("Uso: read <id|nombre>");
                 return;
             }
 
-            fileSystem.TryRead(name, out string content);
+            VirtualFile file = fileSystem.Find(name);
+            if (file == null || file.isFolder)
+            {
+                WriteLine("Archivo no encontrado: " + name);
+                return;
+            }
+            if (!file.isAvailable)
+            {
+                WriteLine("Registro no disponible: " + file.DisplayTitle);
+                return;
+            }
+
+            if (formatted)
+            {
+                WriteLine("╔════════════════════════════════════════");
+                WriteLine("║ " + file.DisplayTitle);
+                WriteLine("║ Categoría: " + file.category + " · Fecha: " + file.date);
+                WriteLine("║ ID: " + (string.IsNullOrWhiteSpace(file.id) ? file.name : file.id));
+                WriteLine("╚════════════════════════════════════════");
+            }
+
+            fileSystem.TryRead(file.name, out string content);
             WriteLine(content);
         }
 
@@ -273,47 +436,26 @@ namespace Bodycam.Gameplay
             WriteLine(fileSystem.Delete(name) ? "Archivo eliminado." : "No se pudo eliminar.");
         }
 
-        private bool TryCustomCommand(string verb, string argument)
+        private void Log(string entry)
         {
-            for (int i = 0; i < customCommands.Count; i++)
-            {
-                TerminalCustomCommand custom = customCommands[i];
-                if (custom == null || !string.Equals(custom.name, verb, StringComparison.OrdinalIgnoreCase))
-                    continue;
-                if (custom.requiresUnlocked && locked)
-                {
-                    WriteLine("Acceso denegado.");
-                    return true;
-                }
-                WriteLine(string.IsNullOrWhiteSpace(argument) ? custom.output : custom.output + " " + argument);
-                return true;
-            }
-            return false;
-        }
-
-        private void WriteHelp()
-        {
-            WriteLine("Comandos: help, ls, cat <archivo>, login <clave>, delete <archivo>, status, clear");
-            for (int i = 0; i < customCommands.Count; i++)
-            {
-                if (customCommands[i] != null)
-                    WriteLine("  " + customCommands[i].name + " - " + customCommands[i].description);
-            }
+            if (string.IsNullOrWhiteSpace(entry))
+                return;
+            _eventLog.Add(DateTime.Now.ToString("HH:mm:ss") + "  " + entry);
+            if (_eventLog.Count > 80)
+                _eventLog.RemoveAt(0);
         }
 
         private string BuildHeader()
         {
-            return locked ? "SESIÓN BLOQUEADA" : "SESIÓN ACTIVA";
+            return (locked ? "SESIÓN BLOQUEADA" : "SESIÓN ACTIVA") +
+                   " · " + displayName + " · Nivel " + fileSystem.AccessLevel;
         }
 
         private void WriteLine(string line)
         {
-            if (string.IsNullOrEmpty(line))
-                _screen.AppendLine();
-            else
-                _screen.AppendLine(line);
-            if (_screen.Length > 8000)
-                _screen.Remove(0, _screen.Length - 6000);
+            _screen.AppendLine(line ?? string.Empty);
+            if (_screen.Length > 10000)
+                _screen.Remove(0, _screen.Length - 8000);
         }
 
         private void OnCircuitPowerChanged(string changedCircuit, bool hasPower)
@@ -327,6 +469,7 @@ namespace Bodycam.Gameplay
             if (powered == value)
                 return;
             powered = value;
+            Log(powered ? "Suministro restablecido" : "Pérdida de suministro");
             if (!powered && _sessionOpen)
             {
                 WriteLine("--- PÉRDIDA DE SUMINISTRO ---");
@@ -335,13 +478,29 @@ namespace Bodycam.Gameplay
             GameplayEvents.RaiseDevicePower(TerminalId, powered);
         }
 
+        /// <summary>Allows scenes without a PowerManager to use the terminal.</summary>
+        public void SetRequiresPower(bool value) => requiresPower = value;
+
         public void Configure(VirtualFileSystem system, string id, bool startLocked, string pass)
         {
             fileSystem = system ?? new VirtualFileSystem();
             terminalId = id;
             locked = startLocked;
             password = pass ?? string.Empty;
+            _records = new RecordsManager(fileSystem);
+            _documents = new DocumentManager(fileSystem);
             fileSystem.SetAccessLevel(startLocked ? 0 : permissionLevel);
+            BuildCommands();
+        }
+
+        /// <summary>Runtime wiring used by the level bootstrapper.</summary>
+        public void ConfigureForLevel(string id, VirtualFileSystem system,
+            bool startLocked = false, string pass = null, string label = null)
+        {
+            Configure(system, id, startLocked, pass);
+            if (!string.IsNullOrWhiteSpace(label))
+                displayName = label;
+            Log("Terminal configurada");
         }
 
         public string CaptureState()
@@ -378,5 +537,4 @@ namespace Bodycam.Gameplay
         Terminal,
         Server
     }
-
 }

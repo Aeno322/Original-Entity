@@ -1,14 +1,22 @@
+using System.Collections.Generic;
 using UnityEngine;
+using Bodycam.Gameplay;
 
 namespace OriginalEntity.Interaction
 {
     /// <summary>
-    /// Hinged interactive door controlled by the player with the 'F' key.
+    /// Hinged interactive door controlled by the player with the interaction key.
     /// Expects this component on the door pivot GameObject whose local Y axis is the hinge.
+    /// It is access-aware: keys, electronic cards and free access are resolved through
+    /// the shared <see cref="AccessLock"/> component so the rest of the framework can
+    /// query and persist the same authorization state.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class InteractableDoor : MonoBehaviour
+    public sealed class InteractableDoor : MonoBehaviour, IInteractable
     {
+        [Header("Identity")]
+        [SerializeField] private string displayName = "Puerta";
+
         [Header("Door State")]
         [SerializeField] private bool isLocked;
         [SerializeField] private bool isOpen;
@@ -17,24 +25,47 @@ namespace OriginalEntity.Interaction
         [SerializeField] private float swingSpeed = 4.5f;
         [SerializeField] private float initialAngle;
 
+        [Header("Access")]
+        [SerializeField] private AccessLock accessLock;
+        [SerializeField] private string requiredItemId;
+
         [Header("Audio (Optional)")]
         [SerializeField] private AudioClip openClip;
         [SerializeField] private AudioClip closeClip;
         [SerializeField] private AudioClip lockedClip;
+        [SerializeField] private AudioClip unlockClip;
 
+        private readonly List<InteractionAction> _actions = new List<InteractionAction>(2);
         private Quaternion _closedRotation;
         private float _currentAngle;
         private float _targetAngle;
         private float _rattleTimer;
         private AudioSource _audio;
 
-        public bool IsLocked => isLocked;
+        public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
+        public bool IsLocked => accessLock != null ? accessLock.IsLocked : isLocked;
         public bool IsOpen => isOpen;
+        public AccessLock Lock => accessLock;
 
         public string GetPromptText()
         {
-            if (isLocked) return "[F] Bloqueada";
-            return isOpen ? "[F] Cerrar" : "[F] Abrir";
+            if (IsLocked)
+            {
+                PlayerContext player = PlayerContext.Instance;
+                Inventory inventory = player != null ? player.Inventory : null;
+                bool canUnlock;
+                if (accessLock != null)
+                {
+                    canUnlock = accessLock.CanAutoUnlock(inventory, out _);
+                }
+                else
+                {
+                    canUnlock = !string.IsNullOrWhiteSpace(requiredItemId) && inventory != null &&
+                                inventory.Has(requiredItemId);
+                }
+                return canUnlock ? "[E] Desbloquear" : "[E] Bloqueada";
+            }
+            return isOpen ? "[E] Cerrar" : "[E] Abrir";
         }
 
         public void Configure(bool locked, float startAngle, float direction)
@@ -57,6 +88,7 @@ namespace OriginalEntity.Interaction
             _targetAngle = initialAngle;
             isOpen = Mathf.Abs(initialAngle) > 45f;
             _audio = GetComponent<AudioSource>();
+            accessLock ??= GetComponent<AccessLock>();
         }
 
         private void Update()
@@ -76,28 +108,224 @@ namespace OriginalEntity.Interaction
             }
         }
 
-        public void Interact()
+        // ------------------------------------------------------------------
+        // IInteractable (central InteractionScanner)
+        // ------------------------------------------------------------------
+        public bool CanInteract(InteractionContext context) => true;
+
+        public IReadOnlyList<InteractionAction> GetActions(InteractionContext context)
         {
-            if (isLocked)
+            _actions.Clear();
+
+            if (isOpen)
             {
-                _rattleTimer = 0.28f;
-                PlayClip(lockedClip);
-                return;
+                _actions.Add(new InteractionAction(InteractionType.Close, "Cerrar", "E"));
+                return _actions;
             }
 
-            isOpen = !isOpen;
-            _targetAngle = isOpen ? openAngle * swingDirection : 0f;
-            PlayClip(isOpen ? openClip : closeClip);
+            if (IsLocked)
+            {
+                bool canOpen = CanOpen(context?.Inventory, out string reason);
+                _actions.Add(new InteractionAction(InteractionType.Open, "Abrir", "E", canOpen,
+                    canOpen ? null : reason ?? "Bloqueada"));
+                return _actions;
+            }
+
+            _actions.Add(new InteractionAction(InteractionType.Open, "Abrir", "E"));
+            return _actions;
+        }
+
+        public bool Interact(InteractionContext context, InteractionType type)
+        {
+            switch (type)
+            {
+                case InteractionType.Open:
+                    return TryOpen(context?.Inventory);
+                case InteractionType.Close:
+                    return Close();
+                default:
+                    return false;
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // Legacy direct interaction (kept for authored/editor references)
+        // ------------------------------------------------------------------
+        public void Interact()
+        {
+            PlayerContext player = PlayerContext.Instance;
+            TryOpen(player != null ? player.Inventory : null);
+        }
+
+        public void Toggle()
+        {
+            if (isOpen)
+                Close();
+            else
+                Interact();
+        }
+
+        public bool TryOpen(Inventory inventory)
+        {
+            if (isOpen)
+                return true;
+
+            if (IsLocked)
+            {
+                if (accessLock != null)
+                {
+                    if (accessLock.IsInLockout)
+                    {
+                        Deny("Sistema bloqueado temporalmente");
+                        return false;
+                    }
+
+                    if (!accessLock.TryAutoUnlock(inventory, out string reason))
+                    {
+                        Deny(string.IsNullOrWhiteSpace(reason) ? "Acceso denegado" : reason);
+                        return false;
+                    }
+                }
+                else if (!string.IsNullOrWhiteSpace(requiredItemId) && inventory != null &&
+                         inventory.Has(requiredItemId))
+                {
+                    Unlock();
+                }
+                else
+                {
+                    Deny(string.IsNullOrWhiteSpace(requiredItemId)
+                        ? "Puerta bloqueada"
+                        : "Se requiere la credencial correspondiente");
+                    return false;
+                }
+
+                Unlock();
+                GameplayEvents.Message("Acceso autorizado: " + DisplayName);
+            }
+
+            isOpen = true;
+            _targetAngle = openAngle * swingDirection;
+            PlayClip(openClip);
+            GameplayEvents.RaiseDoorState(name, true, IsLocked);
+            GameplayEvents.RaiseNoise(transform.position, 0.8f, gameObject);
+            return true;
+        }
+
+        public bool Close()
+        {
+            if (!isOpen)
+                return false;
+            isOpen = false;
+            _targetAngle = 0f;
+            PlayClip(closeClip);
+            GameplayEvents.RaiseDoorState(name, false, IsLocked);
+            GameplayEvents.RaiseNoise(transform.position, 0.6f, gameObject);
+            return true;
+        }
+
+        private bool CanOpen(Inventory inventory, out string reason)
+        {
+            reason = null;
+            if (!IsLocked)
+                return true;
+
+            if (accessLock != null)
+                return accessLock.CanAutoUnlock(inventory, out reason);
+
+            if (!string.IsNullOrWhiteSpace(requiredItemId))
+            {
+                if (inventory != null && inventory.Has(requiredItemId))
+                    return true;
+                reason = "Se requiere la credencial correspondiente";
+                return false;
+            }
+
+            reason = "Puerta bloqueada";
+            return false;
         }
 
         public void SetLocked(bool locked)
         {
             isLocked = locked;
+            if (accessLock != null)
+                accessLock.SetLocked(locked);
         }
 
         public void Unlock()
         {
+            bool wasLocked = IsLocked;
             isLocked = false;
+            if (accessLock != null)
+                accessLock.Unlock();
+            if (wasLocked)
+                PlayClip(unlockClip);
+            GameplayEvents.RaiseLockState(name, false);
+            GameplayEvents.RaiseDoorState(name, isOpen, false);
+        }
+
+        public void ConfigureAccessItem(string itemId) => requiredItemId = itemId;
+
+        /// <summary>Configures key access (one specific physical key).</summary>
+        public void ConfigureKey(string label, string keyItemId)
+        {
+            displayName = label;
+            EnsureAccessLock().Configure(name, AccessKind.Key, string.Empty, 0, keyItemId);
+            accessLock.SetLocked(true);
+            isLocked = true;
+        }
+
+        /// <summary>Configures electronic card access by minimum authorization level.</summary>
+        public void ConfigureCard(string label, int requiredLevel)
+        {
+            displayName = label;
+            EnsureAccessLock().Configure(name, AccessKind.Card, string.Empty, requiredLevel);
+            accessLock.SetLocked(true);
+            isLocked = true;
+        }
+
+        /// <summary>Configures free access. No access lock is kept on the door.</summary>
+        public void ConfigureFree(string label)
+        {
+            displayName = label;
+            isLocked = false;
+            if (accessLock != null)
+            {
+                accessLock.SetLocked(false);
+                accessLock.enabled = false;
+            }
+        }
+
+        private AccessLock EnsureAccessLock()
+        {
+            if (accessLock == null)
+                accessLock = GetComponent<AccessLock>();
+            if (accessLock == null)
+                accessLock = gameObject.AddComponent<AccessLock>();
+            accessLock.enabled = true;
+            return accessLock;
+        }
+
+        public void ConfigureAudio(AudioClip open, AudioClip close, AudioClip locked, AudioClip unlock)
+        {
+            openClip = open;
+            closeClip = close;
+            lockedClip = locked;
+            unlockClip = unlock;
+            _audio = GetComponent<AudioSource>();
+            if (_audio == null)
+                _audio = gameObject.AddComponent<AudioSource>();
+            _audio.spatialBlend = 1f;
+            _audio.minDistance = 1f;
+            _audio.maxDistance = 12f;
+            _audio.playOnAwake = false;
+        }
+
+        private void Deny(string message)
+        {
+            _rattleTimer = 0.28f;
+            PlayClip(lockedClip);
+            GameplayEvents.Message(message);
+            GameplayEvents.RaiseAccessDenied(name, message);
         }
 
         private void PlayClip(AudioClip clip)

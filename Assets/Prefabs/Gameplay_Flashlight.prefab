@@ -151,4 +151,11 @@ MonoBehaviour:
   lowBatteryThreshold: 20
   spotLight: {fileID: 2421603358285557232}
   lightIntensity: 8
+  lightRange: 14
+  lightAngle: 55
+  innerSpotAngle: 30
   lowBatteryFlicker: 0.6
+  transitionDuration: 0.18
+  castShadows: 1
+  alignLightToView: 1
+  toggleClip: {fileID: 8300000, guid: 83bb456a9f157933094fa2c9298cc974, type: 3}

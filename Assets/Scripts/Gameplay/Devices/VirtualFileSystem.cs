@@ -7,13 +7,23 @@ namespace Bodycam.Gameplay
     [Serializable]
     public sealed class VirtualFile
     {
+        [Tooltip("Stable identifier used by terminal commands and save data.")]
+        public string id = string.Empty;
         public string name = "file.txt";
+        public string title = string.Empty;
+        public string category = "General";
+        [Tooltip("Provisional in-world date/time label.")]
+        public string date = string.Empty;
+        [Tooltip("False when the record exists but cannot be consulted yet.")]
+        public bool isAvailable = true;
         public string path = "/";
-        public string content = string.Empty;
+        [TextArea(3, 20)] public string content = string.Empty;
         public bool isFolder;
         public bool locked;
         [Range(0, 5)] public int requiredPermission;
         [Range(0, 5)] public int permission;
+
+        public string DisplayTitle => string.IsNullOrWhiteSpace(title) ? name : title;
 
         public string FullPath => (string.IsNullOrEmpty(path) || path == "/")
             ? "/" + name
@@ -62,6 +72,8 @@ namespace Bodycam.Gameplay
                 if (files[i] == null)
                     continue;
                 if (string.Equals(files[i].name, nameOrPath, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(files[i].id, nameOrPath, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(files[i].title, nameOrPath, StringComparison.OrdinalIgnoreCase) ||
                     string.Equals(files[i].FullPath, nameOrPath, StringComparison.OrdinalIgnoreCase))
                     return files[i];
             }
@@ -89,6 +101,11 @@ namespace Bodycam.Gameplay
             if (file == null)
             {
                 content = "Archivo no encontrado";
+                return false;
+            }
+            if (!file.isAvailable)
+            {
+                content = "Registro no disponible";
                 return false;
             }
             if (!CanRead(file))

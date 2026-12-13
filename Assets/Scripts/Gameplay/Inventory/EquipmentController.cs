@@ -225,7 +225,8 @@ namespace Bodycam.Gameplay
             _ownedFlashlightObject = Instantiate(flashlightItem.Definition.EquippedPrefab, anchor, false);
             _ownedFlashlightObject.transform.localPosition = Vector3.zero;
             _ownedFlashlightObject.transform.localRotation = Quaternion.identity;
-            _ownedFlashlight = _ownedFlashlightObject.GetComponentInChildren<IUsableItem>();
+            _ownedFlashlightObject.SetActive(true);
+            _ownedFlashlight = _ownedFlashlightObject.GetComponentInChildren<IUsableItem>(true);
             _ownedFlashlightReloadable = _ownedFlashlightObject.GetComponentInChildren<IReloadableDevice>();
         }
 

@@ -165,6 +165,11 @@ namespace Bodycam.Player
             if (!lockCursorOnStart)
                 return;
 
+            // While a modal interface owns the cursor (computer, inventory, etc.)
+            // click-to-relock must not steal the pointer from the UI.
+            if (input != null && (input.HasControlLock("UI") || input.HasControlLock("Paused")))
+                return;
+
             if (allowEscapeToUnlock && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 SetCursorLocked(false);
 

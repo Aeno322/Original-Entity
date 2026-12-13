@@ -32,6 +32,13 @@ namespace Bodycam.Gameplay
             id = Guid.NewGuid().ToString("N");
         }
 
+        /// <summary>Assigns a stable, authored identifier (used by runtime wiring).</summary>
+        public void SetId(string value)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+                id = value;
+        }
+
         private void OnValidate()
         {
             if (string.IsNullOrWhiteSpace(id))

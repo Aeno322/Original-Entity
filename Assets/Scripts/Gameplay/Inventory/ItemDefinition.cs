@@ -34,6 +34,8 @@ namespace Bodycam.Gameplay
 
         [Header("Classification")]
         [SerializeField] private ItemCategory category = ItemCategory.Special;
+        [Tooltip("Minimum electronic access level granted by this credential.")]
+        [SerializeField, Range(0, 5)] private int authorizationLevel;
         [SerializeField, Min(0f)] private float weight = 0.5f;
         [SerializeField, Min(0f)] private float size = 1f;
 
@@ -63,6 +65,7 @@ namespace Bodycam.Gameplay
         public string Description => description;
         public Sprite Icon => icon;
         public ItemCategory Category => category;
+        public int AuthorizationLevel => Mathf.Clamp(authorizationLevel, 0, 5);
         public float Weight => weight;
         public float Size => size;
         public bool Stackable => stackable;
@@ -77,16 +80,27 @@ namespace Bodycam.Gameplay
         public string PickupVerb => pickupVerb;
         public string ExamineVerb => examineVerb;
 
-        private void OnEnable()
+        private void OnEnable() => Register();
+
+        private void OnDisable() => Unregister();
+
+        private void Register()
         {
             if (!string.IsNullOrWhiteSpace(ItemId))
                 Registry[ItemId] = this;
         }
 
-        private void OnDisable()
+        private void Unregister()
         {
             if (Registry.TryGetValue(ItemId, out ItemDefinition value) && value == this)
                 Registry.Remove(ItemId);
+        }
+
+        /// <summary>Re-registers the asset after its id was changed at runtime.</summary>
+        public void RefreshRegistration()
+        {
+            Unregister();
+            Register();
         }
 
         public static ItemDefinition Find(string id)
@@ -113,9 +127,37 @@ namespace Bodycam.Gameplay
 
         public void Configure(string id, string label)
         {
+            Unregister();
             itemId = id;
             displayName = label;
+            Register();
         }
+
+        /// <summary>
+        /// Full runtime configuration used by the level bootstrapper so new
+        /// keys/cards/tools can be added without authoring assets in the editor.
+        /// </summary>
+        public void Configure(string id, string label, string itemDescription, ItemCategory itemCategory,
+            int authorization, Sprite itemIcon, float itemWeight = 0.5f, bool usable = false,
+            GameObject equipmentPrefab = null)
+        {
+            Unregister();
+            itemId = id;
+            displayName = label;
+            description = itemDescription ?? string.Empty;
+            category = itemCategory;
+            authorizationLevel = Mathf.Clamp(authorization, 0, 5);
+            icon = itemIcon;
+            weight = Mathf.Max(0f, itemWeight);
+            canUse = usable;
+            canPickUp = true;
+            canDrop = true;
+            canExamine = true;
+            equippedPrefab = equipmentPrefab;
+            Register();
+        }
+
+        public void ConfigureIcon(Sprite value) => icon = value;
     }
 
     [Serializable]

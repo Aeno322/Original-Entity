@@ -30,6 +30,8 @@ namespace Bodycam.Gameplay
         [Tooltip("Any of these item ids grants access.")]
         [SerializeField] private List<string> acceptedItemIds = new List<string>();
         [SerializeField] private bool requireAllItems;
+        [Tooltip("Minimum authorization level required for Card credentials.")]
+        [SerializeField, Range(0, 5)] private int requiredAuthorizationLevel = 1;
 
         [Header("Code / Password")]
         [SerializeField] private string password = string.Empty;
@@ -59,6 +61,8 @@ namespace Bodycam.Gameplay
         public int FailedAttempts => _failedAttempts;
         public bool IsInLockout => Time.time < _lockoutUntil;
         public string RequiredCredentialMessage => requiredCredentialMessage;
+        public int RequiredAuthorizationLevel => Mathf.Clamp(requiredAuthorizationLevel, 0, 5);
+        public IReadOnlyList<string> AcceptedItemIds => acceptedItemIds;
 
         public string SaveId => "lock:" + LockId;
 
@@ -106,14 +110,56 @@ namespace Bodycam.Gameplay
                 return false;
             }
 
-            if (acceptedItemIds.Count == 0)
-                return true;
-
             if (inventory == null)
             {
                 reason = requiredCredentialMessage;
                 return false;
             }
+
+            // Electronic credentials are evaluated by authorization level so a
+            // higher-level card also opens lower-level doors.
+            if (kind == AccessKind.Card)
+            {
+                bool hasCard = false;
+                IReadOnlyList<ItemInstance> items = inventory.Items;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    ItemDefinition definition = items[i]?.Definition;
+                    if (definition != null &&
+                        definition.Category == ItemCategory.Card &&
+                        definition.AuthorizationLevel >= RequiredAuthorizationLevel)
+                    {
+                        hasCard = true;
+                        break;
+                    }
+                }
+
+                bool hasSpecific = acceptedItemIds.Count == 0 || MatchesAcceptedItems(inventory);
+                if (!hasCard || !hasSpecific)
+                {
+                    reason = requiredCredentialMessage;
+                    return false;
+                }
+
+                return true;
+            }
+
+            if (acceptedItemIds.Count == 0)
+                return true;
+
+            if (!MatchesAcceptedItems(inventory))
+            {
+                reason = requiredCredentialMessage;
+                return false;
+            }
+
+            return true;
+        }
+
+        private bool MatchesAcceptedItems(Inventory inventory)
+        {
+            if (acceptedItemIds.Count == 0)
+                return true;
 
             int matches = 0;
             for (int i = 0; i < acceptedItemIds.Count; i++)
@@ -122,14 +168,7 @@ namespace Bodycam.Gameplay
                     matches++;
             }
 
-            bool authorized = requireAllItems ? matches == acceptedItemIds.Count : matches > 0;
-            if (!authorized)
-            {
-                reason = requiredCredentialMessage;
-                return false;
-            }
-
-            return true;
+            return requireAllItems ? matches == acceptedItemIds.Count : matches > 0;
         }
 
         public bool TryUnlockWithPassword(string attempt, out string reason)
@@ -218,9 +257,16 @@ namespace Bodycam.Gameplay
 
         public void Configure(string id, AccessKind accessKind, string code, params string[] items)
         {
+            Configure(id, accessKind, code, 0, items);
+        }
+
+        public void Configure(string id, AccessKind accessKind, string code, int authorizationLevel,
+            params string[] items)
+        {
             lockId = id;
             kind = accessKind;
             password = code ?? string.Empty;
+            requiredAuthorizationLevel = Mathf.Clamp(authorizationLevel, 0, 5);
             acceptedItemIds.Clear();
             if (items != null)
                 acceptedItemIds.AddRange(items);

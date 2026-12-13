@@ -955,6 +955,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4216972312159715040, guid: 675d6f6813c1aeb43b457e7229db5da2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 83844307}
+    - targetCorrespondingSourceObject: {fileID: 4216972312159715040, guid: 675d6f6813c1aeb43b457e7229db5da2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 83844308}
   m_SourcePrefab: {fileID: 100100000, guid: 675d6f6813c1aeb43b457e7229db5da2, type: 3}
 --- !u!1 &83844306 stripped
 GameObject:
@@ -977,6 +980,28 @@ MonoBehaviour:
   interactionMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &83844308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 83844306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9e572a879a443abbe6ab6f927b4e0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level0GameplayBootstrap
+  securityKey: {fileID: 11400000, guid: 805796affcc84a258fd267ca7fe0a951, type: 2}
+  securityCard: {fileID: 11400000, guid: 60549575e0b8604efba1082e9aa46e4b, type: 2}
+  flashlightItem: {fileID: 11400000, guid: 2b088874788db1077bf6c348dae53e59, type: 2}
+  securityCardFace: {fileID: 2800000, guid: 20a27a455858b4b73b5448543e01999b, type: 3}
+  accessBeep: {fileID: 8300000, guid: 86ca531f823ebc31297c312f4ea49ad5, type: 3}
+  accessDeniedClip: {fileID: 8300000, guid: 8f032c245ff08fa858ef27fdb9f28011, type: 3}
+  doorOpenClip: {fileID: 8300000, guid: fa2a8e7ea5bd0017cbd8fa57ca3f1fd2, type: 3}
+  doorCloseClip: {fileID: 8300000, guid: 7d203c6a9bf5b6b9da1ba5cce688f48c, type: 3}
+  doorLockedClip: {fileID: 8300000, guid: 8f032c245ff08fa858ef27fdb9f28011, type: 3}
+  doorUnlockClip: {fileID: 8300000, guid: 226321440cfb38dc49e54c606ceddb7a, type: 3}
 --- !u!1 &95507288
 GameObject:
   m_ObjectHideFlags: 0

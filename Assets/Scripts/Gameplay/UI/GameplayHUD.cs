@@ -164,6 +164,14 @@ namespace Bodycam.Gameplay
                 if (_modal != GameplayPanel.GameOver)
                     CloseModal();
             }
+            else if (_modal == GameplayPanel.Computer && _terminal != null && _terminalInput != null &&
+                     Keyboard.current != null)
+            {
+                if (Keyboard.current.upArrowKey.wasPressedThisFrame)
+                    SetTerminalInput(_terminal.PreviousHistory());
+                else if (Keyboard.current.downArrowKey.wasPressedThisFrame)
+                    SetTerminalInput(_terminal.NextHistory());
+            }
 
             if (Time.time > _messageUntil && _messageText != null && _messageText.text.Length > 0)
             {
@@ -749,6 +757,41 @@ namespace Bodycam.Gameplay
             _terminalInput.text = string.Empty;
             if (_terminalScreen != null)
                 _terminalScreen.text = result;
+            if (_terminal == null || !_terminal.IsSessionOpen)
+            {
+                CloseModal();
+                return;
+            }
+            _terminalInput.ActivateInputField();
+            EventSystem.current?.SetSelectedGameObject(_terminalInput.gameObject);
+        }
+
+        private void RunTerminalCommand(string command)
+        {
+            if (_terminal == null)
+                return;
+            string result = _terminal.SubmitCommand(command);
+            if (_terminalScreen != null)
+                _terminalScreen.text = result;
+            if (_terminal == null || !_terminal.IsSessionOpen)
+            {
+                CloseModal();
+                return;
+            }
+            if (_terminalInput != null)
+            {
+                _terminalInput.text = string.Empty;
+                _terminalInput.ActivateInputField();
+                EventSystem.current?.SetSelectedGameObject(_terminalInput.gameObject);
+            }
+        }
+
+        private void SetTerminalInput(string text)
+        {
+            if (_terminalInput == null)
+                return;
+            _terminalInput.text = text ?? string.Empty;
+            _terminalInput.caretPosition = _terminalInput.text.Length;
             _terminalInput.ActivateInputField();
             EventSystem.current?.SetSelectedGameObject(_terminalInput.gameObject);
         }
@@ -917,8 +960,18 @@ namespace Bodycam.Gameplay
             _terminalTitle.color = AccentColor;
             CreateButton(_computerPanel.transform, "Cerrar", CloseModal, fontSize - 3,
                 new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-100f, -42f), new Vector2(-12f, -10f));
+            CreateButton(_computerPanel.transform, "INICIO", () => RunTerminalCommand("main"), fontSize - 4,
+                new Vector2(0.02f, 1f), new Vector2(0.17f, 1f), new Vector2(0f, -92f), new Vector2(0f, -58f));
+            CreateButton(_computerPanel.transform, "TERMINAL", () => RunTerminalCommand("help"), fontSize - 4,
+                new Vector2(0.18f, 1f), new Vector2(0.34f, 1f), new Vector2(0f, -92f), new Vector2(0f, -58f));
+            CreateButton(_computerPanel.transform, "REGISTROS", () => RunTerminalCommand("records"), fontSize - 4,
+                new Vector2(0.35f, 1f), new Vector2(0.53f, 1f), new Vector2(0f, -92f), new Vector2(0f, -58f));
+            CreateButton(_computerPanel.transform, "ARCHIVOS", () => RunTerminalCommand("files"), fontSize - 4,
+                new Vector2(0.54f, 1f), new Vector2(0.71f, 1f), new Vector2(0f, -92f), new Vector2(0f, -58f));
+            CreateButton(_computerPanel.transform, "ESTADO", () => RunTerminalCommand("status"), fontSize - 4,
+                new Vector2(0.72f, 1f), new Vector2(0.86f, 1f), new Vector2(0f, -92f), new Vector2(0f, -58f));
             _terminalScreen = CreateText(_computerPanel.transform, "Screen", string.Empty, fontSize - 2, TextAnchor.UpperLeft,
-                new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(24f, 82f), new Vector2(-24f, -54f));
+                new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(24f, 82f), new Vector2(-24f, -104f));
             _terminalScreen.color = new Color(0.55f, 0.95f, 0.7f);
             _terminalInput = CreateInputField(_computerPanel.transform, "CommandInput", "Escribe un comando...",
                 new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(24f, 18f), new Vector2(-120f, 68f));
