@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using Bodycam.Gameplay;
 using Bodycam.Player;
 using OriginalEntity.Interaction;
 using UnityEditor;
@@ -121,6 +122,7 @@ public static class Level0AdminMapBuilder
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
+            EnsureSceneInBuildSettings();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
@@ -521,6 +523,64 @@ public static class Level0AdminMapBuilder
         player.transform.rotation = Quaternion.Euler(0f, layout.meta.player_spawn.rotY, 0f);
         if (player.GetComponent<PlayerInteractor>() == null)
             player.AddComponent<PlayerInteractor>();
+
+        var bootstrap = player.GetComponent<Level0GameplayBootstrap>();
+        if (bootstrap == null)
+            bootstrap = player.AddComponent<Level0GameplayBootstrap>();
+        ConfigureGameplayBootstrap(bootstrap);
+    }
+
+    static void ConfigureGameplayBootstrap(Level0GameplayBootstrap bootstrap)
+    {
+        if (bootstrap == null)
+            return;
+
+        var serialized = new SerializedObject(bootstrap);
+        SetObjectReference(serialized, "flashlightItem",
+            AssetDatabase.LoadAssetAtPath<ItemDefinition>("Assets/Gameplay/Items/flashlight.asset"));
+        SetObjectReference(serialized, "securityCardFace",
+            AssetDatabase.LoadAssetAtPath<Texture2D>(
+                "Assets/RESOURCES/3D models/Assets/Texturas/Props/T_PTarjetaAcceso_Face.png"));
+        SetObjectReference(serialized, "keyPickupPrefab",
+            AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabFolder}/PF_PLlave.prefab"));
+        SetObjectReference(serialized, "cardPickupPrefab",
+            AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabFolder}/PF_PTarjetaAcceso.prefab"));
+        SetObjectReference(serialized, "accessBeep",
+            AssetDatabase.LoadAssetAtPath<AudioClip>(
+                "Assets/RESOURCES/Audios/sonidos de ambiente/Tarjeta aceptada.mp3"));
+        SetObjectReference(serialized, "accessDeniedClip",
+            AssetDatabase.LoadAssetAtPath<AudioClip>(
+                "Assets/RESOURCES/Audios/sonidos de ambiente/Golpear puerta.mp3"));
+        SetObjectReference(serialized, "doorOpenClip",
+            AssetDatabase.LoadAssetAtPath<AudioClip>(
+                "Assets/RESOURCES/Audios/sonidos de ambiente/Puerta abriendose.mp3"));
+        SetObjectReference(serialized, "doorCloseClip",
+            AssetDatabase.LoadAssetAtPath<AudioClip>(
+                "Assets/RESOURCES/Audios/sonidos de ambiente/Cerrar puerta.mp3"));
+        SetObjectReference(serialized, "doorLockedClip",
+            AssetDatabase.LoadAssetAtPath<AudioClip>(
+                "Assets/RESOURCES/Audios/sonidos de ambiente/Golpear puerta.mp3"));
+        SetObjectReference(serialized, "doorUnlockClip",
+            AssetDatabase.LoadAssetAtPath<AudioClip>(
+                "Assets/RESOURCES/Audios/sonidos de ambiente/Llave abrir.mp3"));
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static void SetObjectReference(SerializedObject serialized, string propertyName, UnityEngine.Object value)
+    {
+        SerializedProperty property = serialized.FindProperty(propertyName);
+        if (property != null)
+            property.objectReferenceValue = value;
+    }
+
+    static void EnsureSceneInBuildSettings()
+    {
+        var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        if (!scenes.Exists(scene => scene.path == ScenePath))
+        {
+            scenes.Add(new EditorBuildSettingsScene(ScenePath, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
+        }
     }
 
     // ------------------------- HELPERS -------------------------

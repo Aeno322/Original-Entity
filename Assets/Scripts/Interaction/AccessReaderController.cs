@@ -21,6 +21,9 @@ namespace OriginalEntity.Interaction
         [SerializeField] private AudioClip processingClip;
         [SerializeField] private AudioSource audioSource;
         [SerializeField, Min(0.05f)] private float feedbackDuration = 0.45f;
+        [Header("Use Requirements")]
+        [SerializeField, Min(0.2f)] private float maxUseDistance = 1.25f;
+        [SerializeField, Min(0.05f)] private float aimRadius = 0.4f;
 
         private readonly List<InteractionAction> _actions = new List<InteractionAction>(1);
         private MaterialPropertyBlock _properties;
@@ -32,6 +35,10 @@ namespace OriginalEntity.Interaction
 
         public string DisplayName => displayName;
         public bool IsProcessing => _processing;
+        public string RequiredCardItemId => requiredCardItemId;
+        public InteractableDoor TargetDoor => targetDoor;
+        public float MaxUseDistance => maxUseDistance;
+        public float AimRadius => aimRadius;
 
         public void Configure(string label, int requiredLevel, InteractableDoor door,
             string additionalItemId = null, AudioClip authorizedBeep = null, AudioClip rejectedBeep = null)
@@ -52,6 +59,12 @@ namespace OriginalEntity.Interaction
 
         public void ConfigureCardId(string cardItemId) => requiredCardItemId = cardItemId ?? string.Empty;
 
+        public void ConfigureUseRange(float distance, float radius)
+        {
+            maxUseDistance = Mathf.Max(0.2f, distance);
+            aimRadius = Mathf.Max(0.05f, radius);
+        }
+
         public void SetTargetDoor(InteractableDoor door) => targetDoor = door;
 
         public void ConfigureAudio(AudioClip authorizedBeep, AudioClip rejectedBeep, AudioClip processing)
@@ -67,9 +80,15 @@ namespace OriginalEntity.Interaction
         public IReadOnlyList<InteractionAction> GetActions(InteractionContext context)
         {
             _actions.Clear();
+            bool closeEnough = IsCloseEnough(context);
+            bool aimed = IsAimedAt(context);
+            string reason = !closeEnough ? "Acércate al lector"
+                : (!aimed ? "Apunta al lector" : null);
+
             _actions.Add(new InteractionAction(InteractionType.Activate,
-                _processing ? "Procesando..." : "Usar lector", "E", !_processing,
-                _processing ? "Lector procesando" : null));
+                _processing ? "Procesando..." : "Usar lector", "E",
+                !_processing && closeEnough && aimed,
+                _processing ? "Lector procesando" : reason));
             return _actions;
         }
 
@@ -84,11 +103,48 @@ namespace OriginalEntity.Interaction
                 return false;
             }
 
+            if (!IsCloseEnough(context))
+            {
+                Reject("Acércate al lector");
+                return false;
+            }
+
+            if (!IsAimedAt(context))
+            {
+                Reject("Apunta al lector");
+                return false;
+            }
+
             _processing = true;
             SetIndicator(Color.yellow);
             PlayClip(processingClip, 0.4f);
             StartCoroutine(ProcessCredential(inventory));
             return true;
+        }
+
+        private bool IsCloseEnough(InteractionContext context)
+        {
+            if (context == null)
+                return false;
+
+            Vector3 eye = context.Camera != null
+                ? context.Camera.transform.position
+                : (context.Actor != null ? context.Actor.transform.position : context.RayOrigin);
+            return Vector3.Distance(eye, transform.position) <= maxUseDistance;
+        }
+
+        private bool IsAimedAt(InteractionContext context)
+        {
+            if (context == null)
+                return false;
+
+            Vector3 toReader = transform.position - context.RayOrigin;
+            float forward = Vector3.Dot(toReader, context.RayDirection);
+            if (forward <= 0f)
+                return false;
+
+            Vector3 closest = context.RayOrigin + context.RayDirection * forward;
+            return Vector3.Distance(closest, transform.position) <= aimRadius;
         }
 
         private IEnumerator ProcessCredential(Inventory inventory)

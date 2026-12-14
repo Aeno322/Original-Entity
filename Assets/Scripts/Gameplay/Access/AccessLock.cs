@@ -40,6 +40,7 @@ namespace Bodycam.Gameplay
 
         [Header("Security")]
         [SerializeField] private bool startsLocked = true;
+        [SerializeField] private bool requiresReader;
         [SerializeField, Min(0)] private int allowedAttempts = 5;
         [SerializeField, Min(0f)] private float lockoutDuration = 8f;
 
@@ -56,6 +57,7 @@ namespace Bodycam.Gameplay
             : lockId;
         public AccessKind Kind => kind;
         public bool IsLocked => _locked;
+        public bool RequiresReader => requiresReader;
         public bool HasPassword => !string.IsNullOrWhiteSpace(password);
         public bool IsBiometric => kind == AccessKind.Biometric;
         public int FailedAttempts => _failedAttempts;
@@ -95,6 +97,15 @@ namespace Bodycam.Gameplay
             if (IsInLockout)
             {
                 reason = "Sistema bloqueado temporalmente";
+                return false;
+            }
+
+            // Reader-controlled doors can only be unlocked by their electronic
+            // reader. Aiming at the door itself (or using a card directly) must
+            // never bypass the reader proximity/aim requirement.
+            if (requiresReader)
+            {
+                reason = requiredCredentialMessage;
                 return false;
             }
 
@@ -270,7 +281,20 @@ namespace Bodycam.Gameplay
             acceptedItemIds.Clear();
             if (items != null)
                 acceptedItemIds.AddRange(items);
+            requiresReader = false;
             _locked = startsLocked;
+        }
+
+        /// <summary>
+        /// Marks this lock as reader-operated. Direct interaction with the door
+        /// will never satisfy the credential check; only the linked reader can
+        /// unlock it after validating proximity, aim and the exact card id.
+        /// </summary>
+        public void SetRequiresReader(bool value, string credentialMessage = null)
+        {
+            requiresReader = value;
+            if (!string.IsNullOrWhiteSpace(credentialMessage))
+                requiredCredentialMessage = credentialMessage;
         }
 
         public string CaptureState()

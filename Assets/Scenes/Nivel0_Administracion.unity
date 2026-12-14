@@ -992,10 +992,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d9e572a879a443abbe6ab6f927b4e0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level0GameplayBootstrap
-  securityKey: {fileID: 11400000, guid: 805796affcc84a258fd267ca7fe0a951, type: 2}
-  securityCard: {fileID: 11400000, guid: 60549575e0b8604efba1082e9aa46e4b, type: 2}
   flashlightItem: {fileID: 11400000, guid: 2b088874788db1077bf6c348dae53e59, type: 2}
   securityCardFace: {fileID: 2800000, guid: 20a27a455858b4b73b5448543e01999b, type: 3}
+  keyPickupPrefab: {fileID: 4826801292885756685, guid: 264f2ce2c171d4124bad2d3813740a33, type: 3}
+  cardPickupPrefab: {fileID: 5983078889162154548, guid: 1675cfb1f2f2c4671ad2f1651ca91f5d, type: 3}
   accessBeep: {fileID: 8300000, guid: 86ca531f823ebc31297c312f4ea49ad5, type: 3}
   accessDeniedClip: {fileID: 8300000, guid: 8f032c245ff08fa858ef27fdb9f28011, type: 3}
   doorOpenClip: {fileID: 8300000, guid: fa2a8e7ea5bd0017cbd8fa57ca3f1fd2, type: 3}

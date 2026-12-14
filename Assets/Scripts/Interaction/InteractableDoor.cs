@@ -51,6 +51,9 @@ namespace OriginalEntity.Interaction
         {
             if (IsLocked)
             {
+                if (accessLock != null && accessLock.RequiresReader)
+                    return "[E] Bloqueada – usa el lector";
+
                 PlayerContext player = PlayerContext.Instance;
                 Inventory inventory = player != null ? player.Inventory : null;
                 bool canUnlock;
@@ -280,6 +283,22 @@ namespace OriginalEntity.Interaction
             displayName = label;
             EnsureAccessLock().Configure(name, AccessKind.Card, string.Empty, requiredLevel);
             accessLock.SetLocked(true);
+            isLocked = true;
+        }
+
+        /// <summary>
+        /// Configures a door that can only be unlocked through its electronic
+        /// reader. The door itself rejects direct key/card use and simply points
+        /// the player to the reader.
+        /// </summary>
+        public void ConfigureReaderOnly(string label, int requiredLevel, string cardItemId,
+            string credentialMessage = "Usa el lector")
+        {
+            displayName = label;
+            AccessLock doorLock = EnsureAccessLock();
+            doorLock.Configure(name, AccessKind.Card, string.Empty, requiredLevel, cardItemId);
+            doorLock.SetRequiresReader(true, credentialMessage);
+            doorLock.SetLocked(true);
             isLocked = true;
         }
 

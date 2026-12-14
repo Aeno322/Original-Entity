@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Bodycam.Gameplay;
 using NUnit.Framework;
+using OriginalEntity.Interaction;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -89,6 +90,111 @@ namespace Bodycam.Gameplay.Tests
             Assert.IsTrue(door.TryOpen(valid), "Valid credential must unlock and open");
             Assert.IsFalse(accessLock.IsLocked);
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator KeyLock_OnlyAcceptsItsOwnKey()
+        {
+            GameObject root = Track(new GameObject("key_lock"));
+            AccessLock accessLock = root.AddComponent<AccessLock>();
+            accessLock.Configure("lock_key_test", AccessKind.Key, string.Empty, 0, "KEY_DOOR_A");
+            accessLock.SetLocked(true);
+
+            Inventory inventory = CreateInventory();
+            inventory.TryAdd(MakeItem("KEY_DOOR_B"), 1);
+            Assert.IsFalse(accessLock.TryAutoUnlock(inventory, out string wrongReason),
+                "A key for another door must be rejected");
+            Assert.AreEqual("Se requiere una credencial válida", wrongReason);
+            Assert.IsTrue(accessLock.IsLocked);
+
+            inventory.TryAdd(MakeItem("KEY_DOOR_A"), 1);
+            Assert.IsTrue(accessLock.TryAutoUnlock(inventory, out _),
+                "The exact key for this door must unlock it");
+            Assert.IsFalse(accessLock.IsLocked);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ReaderOnlyLock_RejectsDirectUnlock()
+        {
+            GameObject root = Track(new GameObject("reader_lock"));
+            AccessLock accessLock = root.AddComponent<AccessLock>();
+            accessLock.Configure("lock_reader_test", AccessKind.Card, string.Empty, 1, "CARD_READER_A");
+            accessLock.SetRequiresReader(true, "Usa el lector");
+            accessLock.SetLocked(true);
+
+            Inventory inventory = CreateInventory();
+            inventory.TryAdd(MakeItem("CARD_READER_A"), 1);
+
+            Assert.IsFalse(accessLock.TryAutoUnlock(inventory, out string reason),
+                "A reader-controlled door must not accept direct card use");
+            Assert.AreEqual("Usa el lector", reason);
+            Assert.IsTrue(accessLock.IsLocked);
+
+            accessLock.Unlock();
+            Assert.IsFalse(accessLock.IsLocked, "The reader can explicitly unlock the door");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Reader_RequiresProximityAimAndExactCard()
+        {
+            GameObject doorObject = Track(new GameObject("reader_door"));
+            InteractableDoor door = doorObject.AddComponent<InteractableDoor>();
+            door.ConfigureReaderOnly("Sala técnica", 1, "CARD_A");
+
+            GameObject readerObject = Track(new GameObject("reader"));
+            readerObject.transform.position = Vector3.zero;
+            AccessReaderController reader = readerObject.AddComponent<AccessReaderController>();
+            reader.Configure("Lector de prueba", 1, door);
+            reader.ConfigureCardId("CARD_A");
+            reader.ConfigureUseRange(1.25f, 0.4f);
+
+            Inventory inventory = CreateInventory();
+            inventory.TryAdd(MakeCard("CARD_B", 1), 1);
+
+            InteractionContext closeAndAimed = new InteractionContext
+            {
+                Inventory = inventory,
+                RayOrigin = new Vector3(0f, 0f, -0.8f),
+                RayDirection = Vector3.forward
+            };
+
+            // Too far: the prompt must explain that the player has to approach.
+            InteractionContext far = new InteractionContext
+            {
+                Inventory = inventory,
+                RayOrigin = new Vector3(0f, 0f, -4f),
+                RayDirection = Vector3.forward
+            };
+            Assert.IsFalse(reader.GetActions(far)[0].Enabled, "Far reader use must be disabled");
+            Assert.AreEqual("Acércate al lector", reader.GetActions(far)[0].DisabledReason);
+            Assert.IsFalse(reader.Interact(far, InteractionType.Activate), "Far use must be rejected");
+
+            // Aiming at the door (past the reader) must not operate the reader.
+            InteractionContext aimedPast = new InteractionContext
+            {
+                Inventory = inventory,
+                RayOrigin = new Vector3(0f, 0.9f, -0.8f),
+                RayDirection = Vector3.forward
+            };
+            Assert.IsFalse(reader.GetActions(aimedPast)[0].Enabled,
+                "Looking above the reader must not target it");
+
+            // Wrong card, even nearby and aimed, must be rejected. The reader
+            // starts processing first, so the rejection is observed once the
+            // processing window elapses.
+            reader.Interact(closeAndAimed, InteractionType.Activate);
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsTrue(door.IsLocked, "A different card must not unlock the reader door");
+
+            // The exact card opens the door only through the reader.
+            inventory.TryAdd(MakeCard("CARD_A", 1), 1);
+            Assert.IsTrue(reader.GetActions(closeAndAimed)[0].Enabled);
+            Assert.IsTrue(reader.Interact(closeAndAimed, InteractionType.Activate));
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsFalse(door.IsLocked, "The exact card near the aimed reader must unlock the door");
+            Assert.IsTrue(door.IsOpen, "The reader opens the door after unlocking it");
         }
 
         [UnityTest]
@@ -302,6 +408,15 @@ namespace Bodycam.Gameplay.Tests
         {
             ItemDefinition definition = ScriptableObject.CreateInstance<ItemDefinition>();
             definition.Configure(id, id);
+            _assets.Add(definition);
+            return definition;
+        }
+
+        private ItemDefinition MakeCard(string id, int level)
+        {
+            ItemDefinition definition = ScriptableObject.CreateInstance<ItemDefinition>();
+            definition.Configure(id, id, id, ItemCategory.Card, level, null, 0.2f);
+            definition.ConfigureIcon(null);
             _assets.Add(definition);
             return definition;
         }

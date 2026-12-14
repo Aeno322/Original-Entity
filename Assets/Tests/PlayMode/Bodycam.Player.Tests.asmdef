@@ -4,6 +4,7 @@
     "references": [
         "Bodycam.Player",
         "Bodycam.Gameplay",
+        "Bodycam.Interaction",
         "Unity.InputSystem",
         "Unity.InputSystem.TestFramework",
         "UnityEngine.TestRunner",

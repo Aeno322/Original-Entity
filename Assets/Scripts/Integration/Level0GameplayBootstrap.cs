@@ -11,11 +11,43 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class Level0GameplayBootstrap : MonoBehaviour
 {
+    private enum AccessMode
+    {
+        Free,
+        Key,
+        CardOnly
+    }
+
+    private sealed class CardDefinition
+    {
+        public string Id;
+        public string Label;
+        public string Description;
+        public string ReaderName;
+        public string ReaderLabel;
+        public string DoorName;
+        public string ExistingObjectName;
+        public int Level;
+        public Vector3 Position;
+        public bool RepositionReader;
+        public Vector3 ReaderPosition;
+    }
+
+    private sealed class DoorDefinition
+    {
+        public string Name;
+        public string Label;
+        public AccessMode Mode;
+        public CardDefinition Card;
+        public Vector3 KeyPosition;
+        public string ExistingKeyObject;
+    }
+
     [Header("Items")]
-    [SerializeField] private ItemDefinition securityKey;
-    [SerializeField] private ItemDefinition securityCard;
     [SerializeField] private ItemDefinition flashlightItem;
     [SerializeField] private Texture2D securityCardFace;
+    [SerializeField] private GameObject keyPickupPrefab;
+    [SerializeField] private GameObject cardPickupPrefab;
 
     [Header("Audio")]
     [SerializeField] private AudioClip accessBeep;
@@ -25,9 +57,94 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
     [SerializeField] private AudioClip doorLockedClip;
     [SerializeField] private AudioClip doorUnlockClip;
 
+    // ------------------------------------------------------------------
+    // Credential map. Each card is valid on exactly one reader and each key
+    // is valid on exactly one door.
+    // ------------------------------------------------------------------
+    private static readonly CardDefinition CardUtility = new CardDefinition
+    {
+        Id = "CARD_UTILITY_HVAC",
+        Label = "Tarjeta de sala técnica",
+        Description = "Credencial electrónica. Solo válida en el lector de sala técnica.",
+        ReaderName = "Reader_UtilityDoor",
+        ReaderLabel = "Lector de sala técnica",
+        DoorName = "Door_Utility_HVAC",
+        ExistingObjectName = "Keycard_Reception",
+        Level = 1,
+        Position = new Vector3(11.88f, 1.12f, 9.95f)
+    };
+
+    private static readonly CardDefinition CardCentralStair = new CardDefinition
+    {
+        Id = "CARD_CENTRAL_STAIR",
+        Label = "Tarjeta de escalera central",
+        Description = "Credencial electrónica. Solo válida en el lector de escalera central.",
+        ReaderName = "Reader_MainElevator",
+        ReaderLabel = "Lector de escalera central",
+        DoorName = "Door_CentralStair",
+        Level = 2,
+        Position = new Vector3(22.55f, 0.85f, 13.5f),
+        RepositionReader = true,
+        ReaderPosition = new Vector3(21.2f, 1.32f, 17.26f)
+    };
+
+    private static readonly CardDefinition CardItRoom = new CardDefinition
+    {
+        Id = "CARD_IT_SERVER",
+        Label = "Tarjeta de servidores",
+        Description = "Credencial electrónica. Solo válida en el lector de servidores.",
+        ReaderName = "Reader_ITRoom",
+        ReaderLabel = "Lector de servidores",
+        DoorName = "Door_IT_ServerRoom",
+        Level = 3,
+        Position = new Vector3(24.54f, 0.85f, 12.19f)
+    };
+
+    private static readonly CardDefinition[] Cards =
+    {
+        CardUtility,
+        CardCentralStair,
+        CardItRoom
+    };
+
+    private static readonly DoorDefinition[] Doors =
+    {
+        // The two keyless doors requested: main entrance and south lobby door.
+        new DoorDefinition { Name = "Door_Airlock_Entry", Label = "Puerta principal", Mode = AccessMode.Free },
+        new DoorDefinition { Name = "Door_Lobby_DoubleS", Label = "Puerta doble sur", Mode = AccessMode.Free },
+
+        // Card-only doors. Must be opened from the reader, never directly.
+        new DoorDefinition { Name = "Door_Utility_HVAC", Label = "Sala técnica", Mode = AccessMode.CardOnly, Card = CardUtility },
+        new DoorDefinition { Name = "Door_CentralStair", Label = "Escalera central", Mode = AccessMode.CardOnly, Card = CardCentralStair },
+        new DoorDefinition { Name = "Door_IT_ServerRoom", Label = "Sala de servidores", Mode = AccessMode.CardOnly, Card = CardItRoom },
+
+        // One unique physical key per door, spread across the accessible zones.
+        // Keys for rooms are always placed outside the room they open.
+        new DoorDefinition { Name = "Door_Lobby_DoubleN", Label = "Puerta doble norte", Mode = AccessMode.Key, KeyPosition = new Vector3(3.2f, 0.12f, 13.4f) },
+        new DoorDefinition { Name = "Door_Storage", Label = "Almacén", Mode = AccessMode.Key, KeyPosition = new Vector3(11.05f, 0.85f, 9.4f), ExistingKeyObject = "Key_Security" },
+        new DoorDefinition { Name = "Door_Restroom_W", Label = "Baño oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(17.4f, 0.12f, 18.4f) },
+        new DoorDefinition { Name = "Door_Restroom_E", Label = "Baño este", Mode = AccessMode.Key, KeyPosition = new Vector3(21.3f, 0.12f, 18.4f) },
+        new DoorDefinition { Name = "Door_Exec1", Label = "Oficina ejecutiva 1", Mode = AccessMode.Key, KeyPosition = new Vector3(24.54f, 0.85f, 16.09f) },
+        new DoorDefinition { Name = "Door_Exec2_Mercer", Label = "Oficina de Mercer", Mode = AccessMode.Key, KeyPosition = new Vector3(30.94f, 0.85f, 16.09f) },
+        new DoorDefinition { Name = "Door_Conference", Label = "Sala de conferencias", Mode = AccessMode.Key, KeyPosition = new Vector3(29.46f, 0.85f, 10.91f) },
+        new DoorDefinition { Name = "Door_BreakRoom", Label = "Sala de descanso", Mode = AccessMode.Key, KeyPosition = new Vector3(30.94f, 0.85f, 12.19f) },
+        new DoorDefinition { Name = "Door_Records_W", Label = "Archivo oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(23.8f, 0.12f, 8.9f) },
+        new DoorDefinition { Name = "Door_Records_E", Label = "Archivo este", Mode = AccessMode.Key, KeyPosition = new Vector3(32.0f, 0.12f, 8.9f) },
+
+        // Bathroom stalls are intentionally excluded from the key system.
+        new DoorDefinition { Name = "Door_Stall_Men", Label = "Cubículo de baño", Mode = AccessMode.Free },
+        new DoorDefinition { Name = "Door_Stall_Women_1", Label = "Cubículo de baño", Mode = AccessMode.Free },
+        new DoorDefinition { Name = "Door_Stall_Women_2", Label = "Cubículo de baño", Mode = AccessMode.Free }
+    };
+
+    private const float ReaderUseDistance = 1.25f;
+    private const float ReaderAimRadius = 0.4f;
+
     private readonly List<Object> _runtimeAssets = new List<Object>();
+    private readonly Dictionary<string, ItemDefinition> _accessItems = new Dictionary<string, ItemDefinition>();
     private Sprite _cardIcon;
     private Sprite _keyIcon;
+    private Transform _accessItemsRoot;
 
     private void Awake()
     {
@@ -41,9 +158,9 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
 
         ConfigureItemDefinitions();
         AddStartingFlashlight();
-        SetupPickups();
         SetupDoors();
         SetupReaders();
+        SetupAccessItems();
         SetupComputers();
     }
 
@@ -73,6 +190,12 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         if (GetComponent<InteractionScanner>() == null)
             gameObject.AddComponent<InteractionScanner>();
 
+        // Keys and cards are individual (non-stackable) items, so the default
+        // 12-slot inventory is not enough to carry all level credentials.
+        Inventory inventory = GetComponent<Inventory>();
+        if (inventory != null)
+            inventory.Configure(24, false, 100f);
+
         // PlayerContext resolved its references in its own Awake, before the
         // remaining components existed, so refresh once the player is complete.
         PlayerContext context = GetComponent<PlayerContext>();
@@ -82,23 +205,8 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
 
     private void ConfigureItemDefinitions()
     {
-        if (securityCard != null)
-        {
-            _cardIcon = securityCardFace != null ? CreateSprite(securityCardFace) : CreateCardIcon();
-            securityCard.Configure(securityCard.ItemId,
-                "Tarjeta de acceso",
-                "Credencial electrónica provisional. Nivel 2: abre lectores de nivel 1 y 2.",
-                ItemCategory.Card, 2, _cardIcon, 0.2f);
-        }
-
-        if (securityKey != null)
-        {
-            _keyIcon = CreateKeyIcon();
-            securityKey.Configure(securityKey.ItemId,
-                "Llave de seguridad",
-                "Llave física. Solo abre la puerta configurada para esta llave.",
-                ItemCategory.Key, 0, _keyIcon, 0.2f);
-        }
+        _cardIcon = securityCardFace != null ? CreateSprite(securityCardFace) : CreateCardIcon();
+        _keyIcon = CreateKeyIcon();
 
         if (flashlightItem != null)
         {
@@ -118,25 +226,84 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             inventory.TryAdd(flashlightItem, silent: true);
     }
 
-    private void SetupPickups()
+    private void SetupAccessItems()
     {
-        ConfigurePickup("Keycard_Reception", securityCard, new Vector3(0.4f, 0.16f, 0.3f));
-        ConfigurePickup("Key_Security", securityKey, new Vector3(0.42f, 0.18f, 0.28f));
-    }
-
-    private static void ConfigurePickup(string objectName, ItemDefinition definition, Vector3 colliderSize)
-    {
-        GameObject target = GameObject.Find(objectName);
-        if (target == null || definition == null)
+        if (_accessItemsRoot == null)
         {
-            Debug.LogWarning("Level0GameplayBootstrap: pickup no encontrado -> " + objectName);
-            return;
+            GameObject root = new GameObject("Level0_AccessItems");
+            root.transform.SetParent(transform.parent, false);
+            _accessItemsRoot = root.transform;
         }
 
+        for (int i = 0; i < Doors.Length; i++)
+        {
+            DoorDefinition door = Doors[i];
+            if (door.Mode != AccessMode.Key)
+                continue;
+
+            string keyId = KeyIdFor(door.Name);
+            ItemDefinition definition = CreateAccessItem(keyId,
+                "Llave de " + door.Label,
+                "Llave física. Solo abre " + door.Label + ".",
+                ItemCategory.Key, 0, _keyIcon, 0.2f);
+            _accessItems[keyId] = definition;
+
+            SpawnOrReusePickup("Key_" + door.Name, door.ExistingKeyObject, door.KeyPosition,
+                definition, keyPickupPrefab, true, new Vector3(0.42f, 0.18f, 0.28f));
+        }
+
+        for (int i = 0; i < Cards.Length; i++)
+        {
+            CardDefinition card = Cards[i];
+            ItemDefinition definition = CreateAccessItem(card.Id, card.Label, card.Description,
+                ItemCategory.Card, card.Level, _cardIcon, 0.2f);
+            _accessItems[card.Id] = definition;
+
+            SpawnOrReusePickup("Card_" + card.ReaderName, card.ExistingObjectName, card.Position,
+                definition, cardPickupPrefab, false, new Vector3(0.4f, 0.16f, 0.3f));
+        }
+    }
+
+    private ItemDefinition CreateAccessItem(string id, string label, string description,
+        ItemCategory category, int authorizationLevel, Sprite icon, float weight)
+    {
+        ItemDefinition definition = ScriptableObject.CreateInstance<ItemDefinition>();
+        definition.name = id;
+        definition.Configure(id, label, description, category, authorizationLevel, icon, weight);
+        _runtimeAssets.Add(definition);
+        return definition;
+    }
+
+    private void SpawnOrReusePickup(string objectName, string existingObjectName, Vector3 position,
+        ItemDefinition definition, GameObject prefab, bool isKey, Vector3 colliderSize)
+    {
+        GameObject target = null;
+        if (!string.IsNullOrWhiteSpace(existingObjectName))
+            target = GameObject.Find(existingObjectName);
+
+        if (target == null && prefab != null)
+            target = Instantiate(prefab, position, Quaternion.identity, _accessItemsRoot);
+
+        if (target == null)
+            target = CreateFallbackPickup(isKey);
+
+        if (target.transform.parent != _accessItemsRoot)
+            target.transform.SetParent(_accessItemsRoot, true);
+
+        target.name = objectName;
+        target.SetActive(true);
+        target.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, 25f, 0f));
+        target.transform.localScale = Vector3.one * (isKey ? 1.4f : 1.25f);
+
+        ConfigurePickup(target, definition, colliderSize);
+    }
+
+    private void ConfigurePickup(GameObject target, ItemDefinition definition, Vector3 colliderSize)
+    {
         UniqueId uniqueId = target.GetComponent<UniqueId>();
         if (uniqueId == null)
             uniqueId = target.AddComponent<UniqueId>();
-        uniqueId.SetId("level0_pickup_" + objectName);
+        uniqueId.SetId("level0_pickup_" + definition.ItemId);
 
         Collider collider = target.GetComponent<Collider>();
         if (collider == null)
@@ -157,40 +324,110 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         pickup.Configure(definition, 1);
     }
 
+    private GameObject CreateFallbackPickup(bool isKey)
+    {
+        GameObject root = new GameObject(isKey ? "KeyPickup" : "CardPickup");
+        GameObject visual = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        visual.name = "Visual";
+        visual.transform.SetParent(root.transform, false);
+        visual.transform.localScale = isKey
+            ? new Vector3(0.14f, 0.03f, 0.03f)
+            : new Vector3(0.12f, 0.07f, 0.01f);
+
+        Collider visualCollider = visual.GetComponent<Collider>();
+        if (visualCollider != null)
+            Destroy(visualCollider);
+
+        Renderer renderer = visual.GetComponent<Renderer>();
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null)
+            shader = Shader.Find("Standard");
+        if (renderer != null && shader != null)
+        {
+            Material material = new Material(shader)
+            {
+                name = isKey ? "RuntimeKeyItem" : "RuntimeCardItem",
+                color = isKey
+                    ? new Color(0.78f, 0.58f, 0.18f, 1f)
+                    : new Color(0.2f, 0.5f, 0.72f, 1f)
+            };
+            renderer.sharedMaterial = material;
+            _runtimeAssets.Add(material);
+        }
+
+        return root;
+    }
+
     private void SetupDoors()
     {
-        // The three doors closest to the spawn point stay free and keyless.
-        ConfigureFreeDoor("Door_Airlock_Entry", "Puerta de esclusa");
-        ConfigureFreeDoor("Door_Lobby_DoubleS", "Puerta doble sur");
-        ConfigureFreeDoor("Door_Lobby_DoubleN", "Puerta doble norte");
+        for (int i = 0; i < Doors.Length; i++)
+        {
+            DoorDefinition definition = Doors[i];
+            InteractableDoor door = FindDoor(definition.Name);
+            if (door == null)
+                continue;
 
-        // Physical key door: only the security key opens it.
-        InteractableDoor serverDoor = FindDoor("Door_IT_ServerRoom");
-        if (serverDoor != null && securityKey != null)
-            serverDoor.ConfigureKey("Sala de servidores", securityKey.ItemId);
+            switch (definition.Mode)
+            {
+                case AccessMode.Free:
+                    door.ConfigureFree(definition.Label);
+                    break;
 
-        // Electronic card doors, configured by minimum authorization level.
-        ConfigureCardDoor("Door_Utility_HVAC", "Sala técnica", 1);
-        ConfigureCardDoor("Door_CentralStair", "Escalera central", 2);
+                case AccessMode.Key:
+                    door.ConfigureKey(definition.Label, KeyIdFor(definition.Name));
+                    break;
+
+                case AccessMode.CardOnly:
+                    if (definition.Card != null)
+                        door.ConfigureReaderOnly(definition.Label, definition.Card.Level, definition.Card.Id);
+                    break;
+            }
+        }
 
         InteractableDoor[] doors = FindObjectsByType<InteractableDoor>(FindObjectsSortMode.None);
         for (int i = 0; i < doors.Length; i++)
             doors[i].ConfigureAudio(doorOpenClip, doorCloseClip, doorLockedClip, doorUnlockClip);
     }
 
-    private static void ConfigureFreeDoor(string objectName, string label)
+    private void SetupReaders()
     {
-        InteractableDoor door = FindDoor(objectName);
-        if (door != null)
-            door.ConfigureFree(label);
+        for (int i = 0; i < Cards.Length; i++)
+        {
+            CardDefinition card = Cards[i];
+            GameObject reader = GameObject.Find(card.ReaderName);
+            InteractableDoor door = FindDoor(card.DoorName);
+            if (reader == null || door == null)
+            {
+                Debug.LogWarning("Level0GameplayBootstrap: lector o puerta no encontrados -> " +
+                                 card.ReaderName + " / " + card.DoorName);
+                continue;
+            }
+
+            // Some authored readers sit in an unrelated part of the level. Move
+            // them next to the door they actually control so proximity is meaningful.
+            if (card.RepositionReader)
+                reader.transform.position = card.ReaderPosition;
+
+            if (reader.GetComponent<Collider>() == null)
+            {
+                BoxCollider collider = reader.AddComponent<BoxCollider>();
+                collider.center = Vector3.zero;
+                collider.size = new Vector3(0.4f, 0.5f, 0.2f);
+                collider.isTrigger = false;
+            }
+
+            AccessReaderController controller = reader.GetComponent<AccessReaderController>();
+            if (controller == null)
+                controller = reader.AddComponent<AccessReaderController>();
+
+            controller.Configure(card.ReaderLabel, card.Level, door, null,
+                accessBeep, accessDeniedClip);
+            controller.ConfigureCardId(card.Id);
+            controller.ConfigureUseRange(ReaderUseDistance, ReaderAimRadius);
+        }
     }
 
-    private static void ConfigureCardDoor(string objectName, string label, int level)
-    {
-        InteractableDoor door = FindDoor(objectName);
-        if (door != null)
-            door.ConfigureCard(label, level);
-    }
+    private static string KeyIdFor(string doorName) => "KEY_" + doorName.ToUpperInvariant();
 
     private static InteractableDoor FindDoor(string objectName)
     {
@@ -201,40 +438,6 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             return null;
         }
         return target.GetComponent<InteractableDoor>();
-    }
-
-    private void SetupReaders()
-    {
-        ConfigureReader("Reader_UtilityDoor", "Lector de sala técnica", 1,
-            "Door_Utility_HVAC", null);
-        ConfigureReader("Reader_MainElevator", "Lector de escalera central", 2,
-            "Door_CentralStair", null);
-        // This reader belongs to the key-only server room. It is functional but
-        // deliberately refuses the level-2 card, leaving the physical key as the
-        // authorized credential for that door.
-        ConfigureReader("Reader_ITRoom", "Lector de servidores", 3,
-            "Door_IT_ServerRoom", null);
-    }
-
-    private void ConfigureReader(string readerName, string label, int level,
-        string doorName, string additionalItemId)
-    {
-        GameObject reader = GameObject.Find(readerName);
-        InteractableDoor door = FindDoor(doorName);
-        if (reader == null || door == null)
-            return;
-
-        if (reader.GetComponent<Collider>() == null)
-        {
-            BoxCollider collider = reader.AddComponent<BoxCollider>();
-            collider.center = Vector3.zero;
-            collider.size = new Vector3(0.34f, 0.44f, 0.14f);
-        }
-
-        AccessReaderController controller = reader.GetComponent<AccessReaderController>();
-        if (controller == null)
-            controller = reader.AddComponent<AccessReaderController>();
-        controller.Configure(label, level, door, additionalItemId, accessBeep, accessDeniedClip);
     }
 
     private void SetupComputers()
@@ -294,7 +497,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             date = "2026-04-12 22:05",
             path = "/",
             content = "CONTENIDO PROVISIONAL.\nSin incidencias relevantes. Accesos de tarjeta registrados " +
-                      "en el lector principal. Texto de prueba."
+                      "en los lectores de sala técnica, escalera central y servidores."
         });
         files.Add(new VirtualFile
         {
@@ -304,9 +507,9 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             category = "Seguridad",
             date = "2026-04-13 01:44",
             path = "/",
-            content = "CONTENIDO PROVISIONAL.\n01:02  Tarjeta nivel 1  Lector sala técnica  OK\n" +
-                      "01:17  Tarjeta nivel 1  Lector escalera      OK\n" +
-                      "01:40  Credencial desconocida  Servidores   DENEGADO"
+            content = "CONTENIDO PROVISIONAL.\n01:02  Tarjeta de sala técnica  Lector sala técnica  OK\n" +
+                      "01:17  Tarjeta de escalera      Lector escalera      OK\n" +
+                      "01:40  Tarjeta de servidores    Lector servidores    OK"
         });
         files.Add(new VirtualFile
         {
@@ -327,8 +530,8 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             category = "Documentos internos",
             date = "2026-04-11",
             path = "/",
-            content = "CONTENIDO PROVISIONAL.\nEl acceso físico requiere la llave de seguridad. " +
-                      "Los lectores electrónicos de nivel 3 no están habilitados en este turno."
+            content = "CONTENIDO PROVISIONAL.\nEl acceso a la sala de servidores requiere la tarjeta " +
+                      "de servidores y su lector específico. El lector de nivel 3 está habilitado."
         });
         files.Add(new VirtualFile
         {

@@ -1,0 +1,17 @@
+{
+    "name": "Bodycam.Interaction",
+    "rootNamespace": "OriginalEntity.Interaction",
+    "references": [
+        "Bodycam.Gameplay",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
