@@ -1,0 +1,74 @@
+# Original Entity — PBR Material Library for PMaquinaExpendedora
+
+newmtl Mat_Vend_Carcasa
+Kd 0.2314 0.2588 0.2745
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 447.00
+Pr 0.460
+Pm 0.620
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_Vend_DisplayFront
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.4600 0.4800 0.4700
+Ns 639.00
+Pr 0.220
+Pm 0.040
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_MaquinaExpendedora_Front.png
+map_Pr ../Texturas/Props/T_MaquinaExpendedora_Front_Roughness.png
+
+newmtl Mat_Vend_Glass
+Kd 0.6902 0.7686 0.7843
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 767.00
+Pr 0.060
+Pm 0.080
+d 0.220
+illum 2
+
+newmtl Mat_Vend_Led
+Kd 0.4588 0.6510 0.5490
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.6424 0.9114 0.7686
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+
+newmtl Mat_Vend_MarcoAcero
+Kd 0.5569 0.5882 0.6039
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 543.00
+Pr 0.340
+Pm 0.820
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_Vend_PlasticoOsc
+Kd 0.1255 0.1451 0.1569
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 399.00
+Pr 0.520
+Pm 0.060
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png

@@ -1,0 +1,64 @@
+# Original Entity — PBR Material Library for PGabineteInflamables
+
+newmtl Mat_FlamCab_Base
+Kd 0.1686 0.1922 0.2078
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 415.00
+Pr 0.500
+Pm 0.680
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_FlamCab_Cuerpo
+Kd 0.7137 0.6039 0.3294
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 447.00
+Pr 0.460
+Pm 0.220
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_FlamCab_Hazard
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 415.00
+Pr 0.500
+Pm 0.100
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel-1/Texturas/T_B_Hazard_Stripe.png
+
+newmtl Mat_FlamCab_Manija
+Kd 0.7608 0.7922 0.8078
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 639.00
+Pr 0.220
+Pm 0.900
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_FlamCab_Puertas
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 447.00
+Pr 0.460
+Pm 0.220
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_GabineteInflamables_Albedo.png
+map_Pr ../Texturas/Props/T_GabineteInflamables_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_GabineteInflamables_Normal.png

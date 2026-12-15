@@ -1,0 +1,53 @@
+# Original Entity — PBR Material Library for PDuctoArrancado
+
+newmtl Mat_DuctoTorn_Flange
+Kd 0.2902 0.3216 0.3373
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 463.00
+Pr 0.440
+Pm 0.760
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_DuctoTorn_Galv
+Kd 0.5333 0.5725 0.5882
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 447.00
+Pr 0.460
+Pm 0.780
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel0/Texturas/T_DuctoGalv_Albedo.png
+map_Pr ../../Maps/Nivel0/Texturas/T_DuctoGalv_Roughness.png
+map_Bump -bm 1.000 ../../Maps/Nivel0/Texturas/T_DuctoGalv_Normal.png
+
+newmtl Mat_DuctoTorn_Interior
+Kd 0.1412 0.1647 0.1765
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 239.00
+Pr 0.720
+Pm 0.550
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_DuctoTorn_Slime
+Kd 0.3843 0.4275 0.2824
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 703.00
+Pr 0.140
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png

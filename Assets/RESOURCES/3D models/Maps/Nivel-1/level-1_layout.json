@@ -1,0 +1,3934 @@
+{
+  "meta": {
+    "level": "Level -1 - Sector B: Laboratories & Bio-Research",
+    "dimensions_m": [
+      42.0,
+      3.3,
+      24.2
+    ],
+    "ceiling_height_m": 3.3,
+    "player_spawn": {
+      "pos": [
+        19.2,
+        0.05,
+        19.2
+      ],
+      "rotY": 180.0
+    }
+  },
+  "zones": [
+    {
+      "mesh": "Zone_01_ElevatorStairCore",
+      "surface": "Concrete"
+    },
+    {
+      "mesh": "Zone_02_UtilityAndDecon",
+      "surface": "Concrete"
+    },
+    {
+      "mesh": "Zone_03_BSL3AndColdRoom",
+      "surface": "Tiles"
+    },
+    {
+      "mesh": "Zone_04_SynthesisAndHazmat",
+      "surface": "Concrete"
+    },
+    {
+      "mesh": "Zone_05_CentralTestingLab",
+      "surface": "Tiles"
+    },
+    {
+      "mesh": "Zone_06_ChemSynthesisAndAnalysis",
+      "surface": "Concrete"
+    },
+    {
+      "mesh": "Zone_07_CentrifugeArray",
+      "surface": "Concrete"
+    },
+    {
+      "mesh": "Zone_08_SecurityCommand",
+      "surface": "Tiles"
+    },
+    {
+      "mesh": "Zone_09_EmergencyWashCorridor",
+      "surface": "Concrete"
+    }
+  ],
+  "props": [
+    {
+      "id": "CCTV_ElevatorCore",
+      "asset": "Elementos/PCamaraSeguridad.obj",
+      "pos": [
+        17.9,
+        2.82,
+        20.8
+      ],
+      "rotY": 135,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "DeconShower_Main",
+      "asset": "Elementos/PDuchaEmergencia.obj",
+      "pos": [
+        17.05,
+        0.0,
+        21.55
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Reader_DeconAirlock",
+      "asset": "Elementos/PLectorTarjeta.obj",
+      "pos": [
+        15.1,
+        1.32,
+        18.7
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "Interactive_CardReader"
+    },
+    {
+      "id": "Hood_BSL3_North",
+      "asset": "Elementos/PCampanaExtraccion.obj",
+      "pos": [
+        1.4,
+        0.0,
+        17.65
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Sink_BSL3_North",
+      "asset": "Elementos/PLavaboLabInox.obj",
+      "pos": [
+        5.5,
+        0.0,
+        17.9
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Bed_BSL3_South",
+      "asset": "Elementos/PCamillaBio.obj",
+      "pos": [
+        4.25,
+        0.0,
+        12.6
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Micro_BSL3_South",
+      "asset": "Elementos/PMicroscopioCristaleria.obj",
+      "pos": [
+        1.5,
+        0.85,
+        12.6
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Sink_BSL3_South",
+      "asset": "Elementos/PLavaboLabInox.obj",
+      "pos": [
+        5.4,
+        0.0,
+        10.9
+      ],
+      "rotY": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Cryo_1",
+      "asset": "Elementos/PCriogenicoMuestras.obj",
+      "pos": [
+        0.62,
+        0.0,
+        9.2
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Cryo_2",
+      "asset": "Elementos/PCriogenicoMuestras.obj",
+      "pos": [
+        0.62,
+        0.0,
+        7.6
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Cryo_3",
+      "asset": "Elementos/PCriogenicoMuestras.obj",
+      "pos": [
+        0.62,
+        0.0,
+        5.4
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Cryo_4",
+      "asset": "Elementos/PCriogenicoMuestras.obj",
+      "pos": [
+        0.62,
+        0.0,
+        3.8
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Micro_ColdRoom",
+      "asset": "Elementos/PMicroscopioCristaleria.obj",
+      "pos": [
+        2.5,
+        0.86,
+        7.6
+      ],
+      "rotY": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Hood_Synthesis_Main",
+      "asset": "Elementos/PCampanaExtraccion.obj",
+      "pos": [
+        12.1,
+        0.0,
+        16.25
+      ],
+      "rotY": 180,
+      "scale": [
+        1.05,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Micro_Synth_1",
+      "asset": "Elementos/PMicroscopioCristaleria.obj",
+      "pos": [
+        13.2,
+        0.88,
+        12.4
+      ],
+      "rotY": 0,
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ]
+    },
+    {
+      "id": "Micro_Synth_2",
+      "asset": "Elementos/PMicroscopioCristaleria.obj",
+      "pos": [
+        13.6,
+        0.88,
+        11.2
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Sink_Synth_West",
+      "asset": "Elementos/PLavaboLabInox.obj",
+      "pos": [
+        15.9,
+        0.0,
+        16.35
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Hazmat_Crate_1",
+      "asset": "Elementos/PCajaHazmatBidon.obj",
+      "pos": [
+        11.8,
+        0.0,
+        2.75
+      ],
+      "rotY": 0,
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "id": "Hazmat_Crate_2",
+      "asset": "Elementos/PCajaHazmatBidon.obj",
+      "pos": [
+        15.4,
+        0.0,
+        2.75
+      ],
+      "rotY": 25,
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "id": "Shelf_Hazmat_E",
+      "asset": "Elementos/PEstanteriaCajas_C.obj",
+      "pos": [
+        16.9,
+        0.0,
+        4.1
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Toilet_Hazmat",
+      "asset": "Elementos/PInodoro.obj",
+      "pos": [
+        7.45,
+        0.0,
+        2.55
+      ],
+      "rotY": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Sink_Hazmat",
+      "asset": "Elementos/PLavabo.obj",
+      "pos": [
+        9.22,
+        0.0,
+        3.6
+      ],
+      "rotY": 270,
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    {
+      "id": "Bed_Central_W",
+      "asset": "Elementos/PCamillaBio.obj",
+      "pos": [
+        18.9,
+        0.0,
+        12.85
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Bed_Central_E",
+      "asset": "Elementos/PCamillaBio.obj",
+      "pos": [
+        22.1,
+        0.0,
+        11.8
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_CentralLab",
+      "asset": "Muebles/PMesaLaboratorio.obj",
+      "pos": [
+        18.9,
+        0.0,
+        15.6
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Micro_Central",
+      "asset": "Elementos/PMicroscopioCristaleria.obj",
+      "pos": [
+        18.6,
+        0.85,
+        15.55
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Keycard_CentralLab",
+      "asset": "Elementos/PTarjetaAcceso.obj",
+      "pos": [
+        19.4,
+        0.855,
+        15.65
+      ],
+      "rotY": 35,
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "tag": "Pickup_Keycard_LevelMinus1"
+    },
+    {
+      "id": "Hood_ChemSynth",
+      "asset": "Elementos/PCampanaExtraccion.obj",
+      "pos": [
+        27.2,
+        0.0,
+        21.55
+      ],
+      "rotY": 180,
+      "scale": [
+        1.05,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_Analysis",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        32.2,
+        0.0,
+        21.45
+      ],
+      "rotY": 180,
+      "scale": [
+        1.05,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PC_Analysis",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        32.2,
+        0.75,
+        21.45
+      ],
+      "rotY": 180,
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "screenVariant": "SectorB"
+    },
+    {
+      "id": "Chair_Analysis",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        32.1,
+        0.0,
+        20.65
+      ],
+      "rotY": 15,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_Cent_NW",
+      "asset": "Muebles/PMesaLaboratorio.obj",
+      "pos": [
+        27.2,
+        0.0,
+        15.8
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Micro_Cent_NW",
+      "asset": "Elementos/PMicroscopioCristaleria.obj",
+      "pos": [
+        27.2,
+        0.85,
+        15.8
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_Cent_NE",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        30.0,
+        0.0,
+        14.8
+      ],
+      "rotY": 180,
+      "scale": [
+        1.05,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PC_Cent_NE",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        30.2,
+        0.75,
+        14.8
+      ],
+      "rotY": 180,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "screenVariant": "SectorB"
+    },
+    {
+      "id": "Chair_Cent_NE",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        30.1,
+        0.0,
+        14.0
+      ],
+      "rotY": 345,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Centrifuge_1",
+      "asset": "Elementos/PCentrifuga.obj",
+      "pos": [
+        27.4,
+        0.0,
+        9.8
+      ],
+      "rotY": 180,
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "id": "Centrifuge_2",
+      "asset": "Elementos/PCentrifuga.obj",
+      "pos": [
+        28.6,
+        0.0,
+        9.8
+      ],
+      "rotY": 180,
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "id": "Centrifuge_3",
+      "asset": "Elementos/PCentrifuga.obj",
+      "pos": [
+        27.4,
+        0.0,
+        8.2
+      ],
+      "rotY": 0,
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "id": "Centrifuge_4",
+      "asset": "Elementos/PCentrifuga.obj",
+      "pos": [
+        29.8,
+        0.0,
+        8.2
+      ],
+      "rotY": 0,
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    {
+      "id": "Sink_Cent_W",
+      "asset": "Elementos/PLavaboLabInox.obj",
+      "pos": [
+        24.25,
+        0.0,
+        9.1
+      ],
+      "rotY": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_SecCmd_1",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        37.4,
+        0.0,
+        21.35
+      ],
+      "rotY": 180,
+      "scale": [
+        1.15,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_SecCmd_2",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        39.6,
+        0.0,
+        21.35
+      ],
+      "rotY": 180,
+      "scale": [
+        1.15,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PC_SecCmd_1",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        37.4,
+        0.75,
+        21.35
+      ],
+      "rotY": 180,
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "screenVariant": "SectorB"
+    },
+    {
+      "id": "PC_SecCmd_2",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        39.6,
+        0.75,
+        21.35
+      ],
+      "rotY": 180,
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "screenVariant": "CCTV"
+    },
+    {
+      "id": "Chair_SecCmd_1",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        37.4,
+        0.0,
+        20.45
+      ],
+      "rotY": 18,
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ]
+    },
+    {
+      "id": "Chair_SecCmd_2",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        39.7,
+        0.0,
+        20.5
+      ],
+      "rotY": 342,
+      "scale": [
+        0.98,
+        0.98,
+        0.98
+      ]
+    },
+    {
+      "id": "Rack_Security_1",
+      "asset": "Elementos/PRackServidor.obj",
+      "pos": [
+        41.3,
+        0.0,
+        18.2
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Desk_CCTV",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        41.1,
+        0.0,
+        15.2
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PC_CCTV",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        41.1,
+        0.75,
+        15.2
+      ],
+      "rotY": 270,
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "screenVariant": "CCTV"
+    },
+    {
+      "id": "Chair_CCTV",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        40.2,
+        0.0,
+        15.2
+      ],
+      "rotY": 95,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Desk_Comms",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        41.1,
+        0.0,
+        12.1
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PC_Comms",
+      "asset": "Elementos/PComputadora.obj",
+      "pos": [
+        41.1,
+        0.75,
+        12.1
+      ],
+      "rotY": 270,
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "screenVariant": "SectorB"
+    },
+    {
+      "id": "Chair_Comms",
+      "asset": "Elementos/PSillaOficina.obj",
+      "pos": [
+        40.2,
+        0.0,
+        12.0
+      ],
+      "rotY": 70,
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    },
+    {
+      "id": "Locker_Equip_1",
+      "asset": "Elementos/PArmarioSeguridad.obj",
+      "pos": [
+        37.2,
+        0.0,
+        10.15
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Locker_Equip_2",
+      "asset": "Elementos/PArmarioSeguridad.obj",
+      "pos": [
+        38.2,
+        0.0,
+        10.15
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Locker_Equip_3",
+      "asset": "Elementos/PArmarioSeguridad.obj",
+      "pos": [
+        39.2,
+        0.0,
+        10.15
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Locker_Equip_4",
+      "asset": "Elementos/PArmarioSeguridad.obj",
+      "pos": [
+        37.2,
+        0.0,
+        6.85
+      ],
+      "rotY": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Locker_Equip_5",
+      "asset": "Elementos/PArmarioSeguridad.obj",
+      "pos": [
+        38.2,
+        0.0,
+        6.85
+      ],
+      "rotY": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Reader_SecurityCmd",
+      "asset": "Elementos/PLectorTarjeta.obj",
+      "pos": [
+        34.25,
+        1.32,
+        18.6
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "Interactive_CardReader"
+    },
+    {
+      "id": "Reader_SecAirlock",
+      "asset": "Elementos/PLectorTarjeta.obj",
+      "pos": [
+        34.25,
+        1.32,
+        4.15
+      ],
+      "rotY": 270,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "Interactive_CardReader"
+    },
+    {
+      "id": "HidingCloset_Cap2",
+      "asset": "Elementos/PArmarioSeguridad.obj",
+      "pos": [
+        18.3,
+        0.0,
+        2.55
+      ],
+      "rotY": 0,
+      "scale": [
+        1.05,
+        1.02,
+        1.05
+      ],
+      "tag": "HidingSpot_Flashback03"
+    },
+    {
+      "id": "DeconShower_South",
+      "asset": "Elementos/PDuchaEmergencia.obj",
+      "pos": [
+        24.55,
+        0.0,
+        4.9
+      ],
+      "rotY": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Clock_LabCorridor",
+      "asset": "Elementos/PRelojPared.obj",
+      "pos": [
+        17.5,
+        2.4,
+        17.5
+      ],
+      "rotY": 270,
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    {
+      "id": "CCTV_Corridor_S",
+      "asset": "Elementos/PCamaraSeguridad.obj",
+      "pos": [
+        34.1,
+        2.85,
+        6.0
+      ],
+      "rotY": 225,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Sign_B01_ElevCore",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        19.1,
+        2.55,
+        20.95
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-01"
+    },
+    {
+      "id": "ExitSign_ElevCore",
+      "asset": "Elementos/PLuzEmergenciaExit.obj",
+      "pos": [
+        22.1,
+        2.8,
+        19.25
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_ElevCore",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        23.3,
+        0.0,
+        18.62
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "UpperStair_SealedDoor",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        22.62,
+        3.3,
+        23.95
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.04,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sign_StairsToL0",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        22.1,
+        5.1,
+        23.85
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-01"
+    },
+    {
+      "id": "BioBin_Decon",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        15.1,
+        0.0,
+        21.6
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ExitSign_Decon",
+      "asset": "Elementos/PLuzEmergenciaExit.obj",
+      "pos": [
+        16.1,
+        2.55,
+        18.98
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Pump_Utility_1",
+      "asset": "Elementos/PBombaIndustrial.obj",
+      "pos": [
+        8.2,
+        0.0,
+        21.2
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Pump_Utility_2",
+      "asset": "Elementos/PBombaIndustrial.obj",
+      "pos": [
+        11.4,
+        0.0,
+        21.2
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Pump_Utility_3",
+      "asset": "Elementos/PBombaIndustrial.obj",
+      "pos": [
+        13.4,
+        0.0,
+        21.2
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BreakerPanel_UtilityL1",
+      "asset": "Elementos/PTableroElectrico.obj",
+      "pos": [
+        7.02,
+        1.35,
+        20.8
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "JanitorCart_UtilityL1",
+      "asset": "Elementos/PCarroLimpieza.obj",
+      "pos": [
+        12.5,
+        0.0,
+        19.65
+      ],
+      "rotY": 20.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TornDuct_UtilityL1",
+      "asset": "Elementos/PDuctoArrancado.obj",
+      "pos": [
+        10.6,
+        2.72,
+        21.5
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_UtilityL1",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        7.15,
+        0.0,
+        19.2
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabTable_BSL3_NW",
+      "asset": "Muebles/PMesaLaboratorio.obj",
+      "pos": [
+        1.6,
+        0.0,
+        15.2
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabTable_BSL3_NE",
+      "asset": "Muebles/PMesaLaboratorio.obj",
+      "pos": [
+        4.55,
+        0.0,
+        17.25
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabTable_BSL3_SW",
+      "asset": "Muebles/PMesaLaboratorio.obj",
+      "pos": [
+        1.5,
+        0.0,
+        12.6
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Incubator_BSL3_NW",
+      "asset": "Elementos/PIncubadoraAnalizador.obj",
+      "pos": [
+        0.85,
+        0.0,
+        16.6
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Incubator_BSL3_SW",
+      "asset": "Elementos/PIncubadoraAnalizador.obj",
+      "pos": [
+        0.85,
+        0.0,
+        11.2
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_BSL3_NW",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        1.6,
+        0.85,
+        15.2
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_BSL3_NE",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        4.55,
+        0.85,
+        17.25
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_BSL3_SW",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        1.5,
+        0.85,
+        13.15
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "InstCart_BSL3_SE",
+      "asset": "Elementos/PCarroInstrumentos.obj",
+      "pos": [
+        4.45,
+        0.0,
+        11.15
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "VitalMon_BSL3_SE",
+      "asset": "Elementos/PMonitorSignosVitales.obj",
+      "pos": [
+        5.45,
+        0.0,
+        13.55
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "SurgLamp_BSL3_SE",
+      "asset": "Elementos/PLamparaQuirurgica.obj",
+      "pos": [
+        4.25,
+        3.28,
+        12.6
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_BSL3_NW",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        1.35,
+        0.0,
+        16.2
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_BSL3_NE",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        5.45,
+        0.0,
+        17.0
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_BSL3_SW",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        2.35,
+        0.0,
+        12.5
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BioBin_BSL3_NE",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        6.1,
+        0.0,
+        17.85
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BioBin_BSL3_SE",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        3.65,
+        0.0,
+        10.9
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LN2Tank_Cold_1",
+      "asset": "Elementos/PTanqueNitrogenoLN2.obj",
+      "pos": [
+        1.2,
+        0.0,
+        2.6
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LN2Tank_Cold_2",
+      "asset": "Elementos/PTanqueNitrogenoLN2.obj",
+      "pos": [
+        2.0,
+        0.0,
+        2.6
+      ],
+      "rotY": 25.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LN2Tank_Cold_3",
+      "asset": "Elementos/PTanqueNitrogenoLN2.obj",
+      "pos": [
+        2.8,
+        0.0,
+        2.6
+      ],
+      "rotY": 340.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "CryoRack_Cold_1",
+      "asset": "Elementos/PEstanteCriogenico.obj",
+      "pos": [
+        2.6,
+        0.0,
+        9.85
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "CryoRack_Cold_2",
+      "asset": "Elementos/PEstanteCriogenico.obj",
+      "pos": [
+        4.4,
+        0.0,
+        9.85
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "CryoRack_Cold_3",
+      "asset": "Elementos/PEstanteCriogenico.obj",
+      "pos": [
+        4.6,
+        0.0,
+        2.55
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Cold_1",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        2.5,
+        0.86,
+        5.2
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Cold_2",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        4.3,
+        0.86,
+        5.2
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Cold_3",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        4.3,
+        0.86,
+        7.6
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Synth_1",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        9.45,
+        0.88,
+        11.6
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Synth_2",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        9.45,
+        0.88,
+        13.0
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Synth_3",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        9.45,
+        0.88,
+        14.8
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Synth_4",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        10.6,
+        0.88,
+        8.15
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Synth_5",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        12.2,
+        0.88,
+        8.15
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Synth_6",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        13.8,
+        0.88,
+        8.15
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Synth_7",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        13.2,
+        0.88,
+        13.4
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Synth_8",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        13.2,
+        0.88,
+        10.6
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_Synth_1",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        10.55,
+        0.0,
+        12.0
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_Synth_2",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        10.55,
+        0.0,
+        14.2
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_Synth_3",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        14.65,
+        0.0,
+        12.2
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_Synth_4",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        12.2,
+        0.0,
+        9.2
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BioBin_Synth",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        17.05,
+        0.0,
+        15.8
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_Synth",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        17.25,
+        0.0,
+        11.5
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TrashBin_HazmatWash",
+      "asset": "Elementos/PPapeleraOficina.obj",
+      "pos": [
+        7.35,
+        0.0,
+        4.95
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "FlamCab_Hazmat_1",
+      "asset": "Elementos/PGabineteInflamables.obj",
+      "pos": [
+        10.4,
+        0.0,
+        2.55
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "FlamCab_Hazmat_2",
+      "asset": "Elementos/PGabineteInflamables.obj",
+      "pos": [
+        13.6,
+        0.0,
+        2.55
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BioBin_Hazmat",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        16.5,
+        0.0,
+        2.6
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_Hazmat",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        10.1,
+        0.0,
+        5.1
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Dossier_Entity01_CentralLab",
+      "asset": "Elementos/PExpedienteYGrabadora.obj",
+      "pos": [
+        19.05,
+        0.855,
+        15.45
+      ],
+      "rotY": 170.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tag": "Narrative_Entity01"
+    },
+    {
+      "id": "PhotoFrame_Mercer_Intacta",
+      "asset": "Elementos/PMarcoFotoPersonal_Intacta.obj",
+      "pos": [
+        19.55,
+        0.855,
+        15.42
+      ],
+      "rotY": 200.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tag": "Narrative_Flashback02"
+    },
+    {
+      "id": "SurgLamp_Central_W",
+      "asset": "Elementos/PLamparaQuirurgica.obj",
+      "pos": [
+        18.9,
+        3.28,
+        12.85
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "SurgLamp_Central_E",
+      "asset": "Elementos/PLamparaQuirurgica.obj",
+      "pos": [
+        22.1,
+        3.28,
+        11.8
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "VitalMon_Central_W",
+      "asset": "Elementos/PMonitorSignosVitales.obj",
+      "pos": [
+        18.8,
+        0.0,
+        11.15
+      ],
+      "rotY": 25.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "VitalMon_Central_E",
+      "asset": "Elementos/PMonitorSignosVitales.obj",
+      "pos": [
+        22.2,
+        0.0,
+        13.55
+      ],
+      "rotY": 205.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "InstCart_Central",
+      "asset": "Elementos/PCarroInstrumentos.obj",
+      "pos": [
+        20.5,
+        0.0,
+        14.75
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Whiteboard_CentralLab",
+      "asset": "Elementos/PPizarraBlancaARCH.obj",
+      "pos": [
+        22.1,
+        1.55,
+        16.65
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BioBin_CentralLab",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        18.2,
+        0.0,
+        8.2
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_CentralLab",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        18.9,
+        0.0,
+        14.5
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Chem_1",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        24.6,
+        0.88,
+        21.7
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Chem_2",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        25.8,
+        0.88,
+        21.7
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Chem_3",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        28.6,
+        0.88,
+        21.7
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_Chem_1",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        24.8,
+        0.0,
+        20.6
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_Chem_2",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        28.4,
+        0.0,
+        20.6
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Incubator_Analysis",
+      "asset": "Elementos/PIncubadoraAnalizador.obj",
+      "pos": [
+        33.55,
+        0.0,
+        21.35
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Whiteboard_Analysis",
+      "asset": "Elementos/PPizarraBlancaARCH.obj",
+      "pos": [
+        34.22,
+        1.55,
+        20.4
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_Analysis",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        31.55,
+        0.75,
+        21.45
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LabStool_Cent_NW",
+      "asset": "Elementos/PTabureteLab.obj",
+      "pos": [
+        27.2,
+        0.0,
+        14.8
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_Cent_NE",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        29.45,
+        0.75,
+        14.8
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "InstCart_Cent_C",
+      "asset": "Elementos/PCarroInstrumentos.obj",
+      "pos": [
+        29.8,
+        0.0,
+        10.6
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Cent_1",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        25.0,
+        0.88,
+        11.75
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "GlassSet_Cent_2",
+      "asset": "Elementos/PSetCristaleriaReactivos.obj",
+      "pos": [
+        26.2,
+        0.88,
+        11.75
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BioBin_Cent_C",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        31.5,
+        0.0,
+        11.2
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "CCTVWall_SecCmd",
+      "asset": "Elementos/PMuroMonitoresCCTV.obj",
+      "pos": [
+        41.72,
+        1.65,
+        19.6
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_SecCmd_1",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        36.85,
+        0.75,
+        21.35
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_SecCmd_2",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        40.15,
+        0.75,
+        21.35
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Whiteboard_SecCmd",
+      "asset": "Elementos/PPizarraBlancaARCH.obj",
+      "pos": [
+        38.5,
+        1.55,
+        16.98
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ExitSign_SecCmd",
+      "asset": "Elementos/PLuzEmergenciaExit.obj",
+      "pos": [
+        34.58,
+        2.55,
+        17.8
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "CCTVWall_CCTVStation",
+      "asset": "Elementos/PMuroMonitoresCCTV.obj",
+      "pos": [
+        37.8,
+        1.65,
+        16.62
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_CCTV",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        41.1,
+        0.75,
+        15.85
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "CommsConsole_08C",
+      "asset": "Elementos/PConsolaComms.obj",
+      "pos": [
+        38.2,
+        0.0,
+        12.6
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_Comms",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        41.1,
+        0.75,
+        11.45
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "LockerBench_08D",
+      "asset": "Elementos/PBancoVestuario.obj",
+      "pos": [
+        38.2,
+        0.0,
+        8.5
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TacticalRack_08D",
+      "asset": "Elementos/PEstanteTactico.obj",
+      "pos": [
+        41.2,
+        0.0,
+        8.5
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BreakerPanel_08E",
+      "asset": "Elementos/PTableroElectrico.obj",
+      "pos": [
+        35.8,
+        1.35,
+        2.18
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ExitSign_08E",
+      "asset": "Elementos/PLuzEmergenciaExit.obj",
+      "pos": [
+        34.58,
+        2.55,
+        3.4
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Bulkhead_SectorC_08F",
+      "asset": "Elementos/PCompuertaSectorC.obj",
+      "pos": [
+        41.68,
+        0.0,
+        4.0
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tag": "Narrative_SectorCLockdown"
+    },
+    {
+      "id": "TippedCart_09A",
+      "asset": "Elementos/PCarroInstrumentos.obj",
+      "pos": [
+        20.6,
+        0.24,
+        2.8
+      ],
+      "rotY": 35.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rotX": 82.0
+    },
+    {
+      "id": "BeaconRed_09A",
+      "asset": "Elementos/PBalizaEmergenciaRoja.obj",
+      "pos": [
+        18.3,
+        2.45,
+        2.18
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TornDuct_Crawler_09B",
+      "asset": "Elementos/PDuctoArrancado.obj",
+      "pos": [
+        28.5,
+        2.7,
+        2.45
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tag": "Narrative_CrawlerDuct"
+    },
+    {
+      "id": "Desk_Entity02_09B",
+      "asset": "Muebles/PMesaOficina.obj",
+      "pos": [
+        28.5,
+        0.0,
+        4.85
+      ],
+      "rotY": 180.0,
+      "scale": [
+        0.95,
+        1.0,
+        0.9
+      ]
+    },
+    {
+      "id": "Dossier_Entity02_09B",
+      "asset": "Elementos/PExpedienteYGrabadora.obj",
+      "pos": [
+        28.5,
+        0.755,
+        4.82
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tag": "Narrative_Entity02_Mimic"
+    },
+    {
+      "id": "BreakerPanel_09B",
+      "asset": "Elementos/PTableroElectrico.obj",
+      "pos": [
+        25.5,
+        1.35,
+        5.22
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ExitSign_09B",
+      "asset": "Elementos/PLuzEmergenciaExit.obj",
+      "pos": [
+        23.0,
+        2.55,
+        5.22
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sign_B02_DeconCorr",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        13.0,
+        2.5,
+        18.62
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-02"
+    },
+    {
+      "id": "Sign_B03_BSL3_N",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        6.98,
+        2.5,
+        17.2
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-03"
+    },
+    {
+      "id": "Sign_B03_BSL3_S",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        6.98,
+        2.5,
+        12.8
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-03"
+    },
+    {
+      "id": "Sign_B04_ColdRoom",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        6.98,
+        2.5,
+        7.6
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-04"
+    },
+    {
+      "id": "Sign_B05_Synth_N",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        12.0,
+        2.5,
+        16.98
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-05"
+    },
+    {
+      "id": "Sign_B05_Synth_S",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        14.0,
+        2.5,
+        7.22
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-05"
+    },
+    {
+      "id": "Sign_B06_Central_N",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        19.4,
+        2.5,
+        16.98
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-06"
+    },
+    {
+      "id": "Sign_B06_Central_S",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        20.6,
+        2.5,
+        7.22
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-06"
+    },
+    {
+      "id": "Sign_B07_Centrifuge_N",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        28.0,
+        2.5,
+        16.98
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-07"
+    },
+    {
+      "id": "Sign_B07_Centrifuge_E",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        32.58,
+        2.5,
+        12.5
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-07"
+    },
+    {
+      "id": "Sign_B08_Security",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        34.22,
+        2.5,
+        15.2
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-08"
+    },
+    {
+      "id": "Sign_B09_Wash",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        24.8,
+        2.5,
+        5.58
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "B-09"
+    },
+    {
+      "id": "Extinguisher_CorrW",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        8.55,
+        0.0,
+        13.8
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_CorrN",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        28.5,
+        0.0,
+        18.55
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_CorrE",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        32.65,
+        0.0,
+        14.5
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_CorrS",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        18.2,
+        0.0,
+        7.15
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BioBin_CorrW",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        8.48,
+        0.0,
+        16.2
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BioBin_CorrN",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        23.8,
+        0.0,
+        18.45
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BioBin_CorrE",
+      "asset": "Elementos/PContenedorBiohazard.obj",
+      "pos": [
+        32.72,
+        0.0,
+        5.65
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "AbandonedCart_CorrS",
+      "asset": "Elementos/PCarroInstrumentos.obj",
+      "pos": [
+        14.5,
+        0.0,
+        5.75
+      ],
+      "rotY": 12.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "Door_Decon_East",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        17.6,
+        0.0,
+        19.44
+      ],
+      "rotY": 90,
+      "scale": [
+        1.08,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 20,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Decon_South",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        16.56,
+        0.0,
+        18.8
+      ],
+      "rotY": 0,
+      "scale": [
+        1.08,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_UtilityShaft",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        9.66,
+        0.0,
+        18.8
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 15,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_BSL3_North",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        6.8,
+        0.0,
+        15.44
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 25,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_BSL3_Inner",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        3.3,
+        0.0,
+        15.64
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_BSL3_South",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        6.8,
+        0.0,
+        11.44
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_BSL3_Mid",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        3.86,
+        0.0,
+        14.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 22,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_ColdRoom",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        6.8,
+        0.0,
+        6.24
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 18,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Synthesis_N",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        14.26,
+        0.0,
+        16.8
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 20,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Synthesis_W",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        8.8,
+        0.0,
+        8.64
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Synthesis_S",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        16.46,
+        0.0,
+        7.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Hazmat_Wash",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        8.66,
+        0.0,
+        5.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 14,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Hazmat_Main",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        12.06,
+        0.0,
+        5.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_CentralLab_N",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        21.06,
+        0.0,
+        16.8
+      ],
+      "rotY": 0,
+      "scale": [
+        1.06,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 25,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_CentralLab_SW",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        19.58,
+        0.0,
+        7.4
+      ],
+      "rotY": 180,
+      "scale": [
+        0.98,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_CentralLab_SE",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        21.62,
+        0.0,
+        7.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.98,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_ChemSynth",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        25.66,
+        0.0,
+        18.8
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Analysis",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        31.66,
+        0.0,
+        18.8
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 22,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Centrifuge_N",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        25.66,
+        0.0,
+        16.8
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Centrifuge_S",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        26.26,
+        0.0,
+        7.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 18,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Centrifuge_E",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        32.4,
+        0.0,
+        8.64
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": -1
+    },
+    {
+      "id": "Door_Security_Main",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        34.4,
+        0.0,
+        17.24
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Sec_To_CCTV",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        36.26,
+        0.0,
+        16.8
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Comms",
+      "asset": "Puertas/PPuertaMadera.obj",
+      "pos": [
+        34.4,
+        0.0,
+        11.44
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 20,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_Locker",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        36.26,
+        0.0,
+        10.6
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_SecAirlock_W",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        34.4,
+        0.0,
+        2.84
+      ],
+      "rotY": 90,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_HidingAlcove",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        20.06,
+        0.0,
+        5.4
+      ],
+      "rotY": 0,
+      "scale": [
+        0.96,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 28,
+      "swingDir": 1
+    },
+    {
+      "id": "Door_WashCorridor",
+      "asset": "Puertas/PPuertaMetal.obj",
+      "pos": [
+        23.56,
+        0.0,
+        5.4
+      ],
+      "rotY": 0,
+      "scale": [
+        1.08,
+        1.0,
+        1.02
+      ],
+      "locked": false,
+      "openAngle": 0,
+      "swingDir": -1
+    }
+  ],
+  "lights": [
+    {
+      "name": "L_ElevCore_Vestibule",
+      "pos": [
+        20.4,
+        3.15,
+        18.2
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 3.2,
+      "range": 10.0,
+      "shadows": true
+    },
+    {
+      "name": "L_Decon_Airlock",
+      "pos": [
+        16.0,
+        3.15,
+        20.4
+      ],
+      "hex": "#D4E0DF",
+      "intensity": 2.4,
+      "range": 7.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Utility_Shaft",
+      "pos": [
+        10.6,
+        3.15,
+        20.4
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.1,
+      "range": 8.5,
+      "shadows": false
+    },
+    {
+      "name": "L_BSL3_North",
+      "pos": [
+        3.4,
+        3.15,
+        16.3
+      ],
+      "hex": "#D4E0DF",
+      "intensity": 2.8,
+      "range": 8.5,
+      "shadows": true
+    },
+    {
+      "name": "L_BSL3_South",
+      "pos": [
+        3.4,
+        3.15,
+        12.5
+      ],
+      "hex": "#D4E0DF",
+      "intensity": 2.4,
+      "range": 8.0,
+      "shadows": false
+    },
+    {
+      "name": "L_ColdRoom",
+      "pos": [
+        3.6,
+        3.15,
+        6.4
+      ],
+      "hex": "#9BAFB7",
+      "intensity": 2.5,
+      "range": 9.0,
+      "shadows": false
+    },
+    {
+      "name": "L_WestCorridor",
+      "pos": [
+        7.8,
+        3.15,
+        12.5
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.4,
+      "range": 10.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Synthesis_Main",
+      "pos": [
+        13.2,
+        3.15,
+        12.0
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 3.4,
+      "range": 11.5,
+      "shadows": true
+    },
+    {
+      "name": "L_Hazmat_Storage",
+      "pos": [
+        13.6,
+        3.15,
+        3.7
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.4,
+      "range": 9.0,
+      "shadows": false
+    },
+    {
+      "name": "L_CentralTestingLab",
+      "pos": [
+        20.6,
+        3.15,
+        12.2
+      ],
+      "hex": "#D4E0DF",
+      "intensity": 3.2,
+      "range": 11.0,
+      "shadows": true
+    },
+    {
+      "name": "L_ChemSynthesis",
+      "pos": [
+        26.6,
+        3.15,
+        20.5
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.4,
+      "range": 8.5,
+      "shadows": false
+    },
+    {
+      "name": "L_AnalysisStation",
+      "pos": [
+        32.0,
+        3.15,
+        20.5
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.1,
+      "range": 7.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Centrifuge_Pod",
+      "pos": [
+        28.0,
+        3.15,
+        11.0
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 3.0,
+      "range": 11.0,
+      "shadows": true
+    },
+    {
+      "name": "L_SouthCorridor",
+      "pos": [
+        18.5,
+        3.15,
+        6.4
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.6,
+      "range": 11.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Security_Command",
+      "pos": [
+        38.2,
+        3.15,
+        19.6
+      ],
+      "hex": "#9BAFB7",
+      "intensity": 2.5,
+      "range": 9.5,
+      "shadows": true
+    },
+    {
+      "name": "L_CCTV_Station",
+      "pos": [
+        38.2,
+        3.15,
+        15.2
+      ],
+      "hex": "#6D9295",
+      "intensity": 2.0,
+      "range": 7.5,
+      "shadows": false
+    },
+    {
+      "name": "L_EquipmentLocker",
+      "pos": [
+        38.2,
+        3.15,
+        8.5
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.2,
+      "range": 8.0,
+      "shadows": false
+    },
+    {
+      "name": "L_EmergencyWash",
+      "pos": [
+        26.5,
+        3.15,
+        4.2
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.3,
+      "range": 9.0,
+      "shadows": true
+    },
+    {
+      "name": "L_Accent_SecRed1",
+      "pos": [
+        34.0,
+        2.35,
+        17.7
+      ],
+      "hex": "#B43D32",
+      "intensity": 0.9,
+      "range": 3.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Accent_SecRed2",
+      "pos": [
+        34.0,
+        2.35,
+        3.4
+      ],
+      "hex": "#B43D32",
+      "intensity": 0.9,
+      "range": 3.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Stairs_Top",
+      "pos": [
+        22.1,
+        5.2,
+        23.4
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 3.5,
+      "range": 9.0,
+      "shadows": false
+    },
+    {
+      "name": "L_BSL3_NW",
+      "pos": [
+        1.7,
+        3.15,
+        16.5
+      ],
+      "hex": "#D4E0DF",
+      "intensity": 2.0,
+      "range": 5.5,
+      "shadows": false
+    },
+    {
+      "name": "L_BSL3_SW",
+      "pos": [
+        1.7,
+        3.15,
+        12.4
+      ],
+      "hex": "#D4E0DF",
+      "intensity": 2.0,
+      "range": 5.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Hazmat_Wash",
+      "pos": [
+        8.2,
+        3.15,
+        3.7
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 1.6,
+      "range": 4.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Cent_NW",
+      "pos": [
+        25.6,
+        3.15,
+        14.5
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.2,
+      "range": 6.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Cent_NE",
+      "pos": [
+        30.0,
+        3.15,
+        14.5
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.0,
+      "range": 6.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Comms",
+      "pos": [
+        38.2,
+        3.15,
+        12.0
+      ],
+      "hex": "#6D9295",
+      "intensity": 1.8,
+      "range": 6.0,
+      "shadows": false
+    },
+    {
+      "name": "L_SecAirlock",
+      "pos": [
+        36.3,
+        3.15,
+        4.0
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.8,
+      "range": 7.5,
+      "shadows": false
+    },
+    {
+      "name": "L_HidingAlcove",
+      "pos": [
+        19.7,
+        3.15,
+        3.7
+      ],
+      "hex": "#B43D32",
+      "intensity": 2.0,
+      "range": 5.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Corr_NE",
+      "pos": [
+        29.0,
+        3.15,
+        17.8
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.0,
+      "range": 8.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Corr_East",
+      "pos": [
+        33.4,
+        3.15,
+        12.0
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.0,
+      "range": 8.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Stairs_Mid",
+      "pos": [
+        22.1,
+        3.9,
+        21.2
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.6,
+      "range": 8.0,
+      "shadows": false
+    },
+    {
+      "name": "L_SecAirlock_East",
+      "pos": [
+        39.6,
+        3.15,
+        4.0
+      ],
+      "hex": "#9BAFB7",
+      "intensity": 2.8,
+      "range": 7.5,
+      "shadows": false
+    },
+    {
+      "name": "L_CentralLab_South",
+      "pos": [
+        20.6,
+        3.15,
+        9.2
+      ],
+      "hex": "#D4E0DF",
+      "intensity": 2.6,
+      "range": 8.0,
+      "shadows": false
+    },
+    {
+      "name": "L_HidingAlcove_Fill",
+      "pos": [
+        19.2,
+        3.15,
+        3.8
+      ],
+      "hex": "#6D9295",
+      "intensity": 1.6,
+      "range": 5.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Accent_SecAirlockFillW",
+      "pos": [
+        36.2,
+        2.4,
+        4.0
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 3.4,
+      "range": 7.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Accent_SecBulkheadFill",
+      "pos": [
+        40.0,
+        2.2,
+        4.0
+      ],
+      "hex": "#B8CCD4",
+      "intensity": 3.8,
+      "range": 7.5,
+      "shadows": false
+    }
+  ],
+  "triggers": [
+    {
+      "name": "Trigger_L1_ArrivalFromFloor0",
+      "pos": [
+        21.5,
+        1.3,
+        18.8
+      ],
+      "size": [
+        4.2,
+        2.5,
+        3.2
+      ],
+      "note": "Single central staircase arrival from Floor 0 -> Sector B."
+    },
+    {
+      "name": "Trigger_L1_Entity01_Photo",
+      "pos": [
+        20.6,
+        1.3,
+        14.5
+      ],
+      "size": [
+        4.4,
+        2.5,
+        3.5
+      ],
+      "note": "ENTITY 01 file + Dr. Daniel Mercer photo -> Flashback #2 (Vivo en el lab con Elias)."
+    },
+    {
+      "name": "Trigger_L1_WatcherChase",
+      "pos": [
+        11.5,
+        1.3,
+        17.8
+      ],
+      "size": [
+        4.5,
+        2.5,
+        2.0
+      ],
+      "note": "Watcher stalks across N corridor & observation glass toward BSL-3."
+    },
+    {
+      "name": "Trigger_L1_ClosetFlashback03",
+      "pos": [
+        18.9,
+        1.3,
+        3.4
+      ],
+      "size": [
+        2.6,
+        2.5,
+        2.6
+      ],
+      "note": "Hide inside metal closet -> Flashback #3 (Elena hospital) + Crawler breathing hook."
+    },
+    {
+      "name": "Trigger_L1_Entity02_Crawler",
+      "pos": [
+        28.5,
+        1.3,
+        3.8
+      ],
+      "size": [
+        5.5,
+        2.5,
+        2.6
+      ],
+      "note": "ENTITY 02 THE CRAWLER file + MIMIC_OBSERVATION_01 recorder along damaged ducts."
+    }
+  ]
+}

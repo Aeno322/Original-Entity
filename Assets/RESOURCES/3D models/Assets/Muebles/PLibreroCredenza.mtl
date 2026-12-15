@@ -1,0 +1,64 @@
+# Original Entity — PBR Material Library for PLibreroCredenza
+
+newmtl Mat_Librero_CajaArchivo
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 143.00
+Pr 0.840
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PCajaCarton_Albedo.png
+map_Pr ../Texturas/Props/T_PCajaCarton_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PCajaCarton_Normal.png
+
+newmtl Mat_Librero_Lomos
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 239.00
+Pr 0.720
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LibreroLomos_Atlas.png
+
+newmtl Mat_Librero_MaderaOsc
+Kd 0.2980 0.3098 0.3137
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 351.00
+Pr 0.580
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PMaderaOficina_Albedo.png
+map_Pr ../Texturas/Props/T_PMaderaOficina_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PMaderaOficina_Normal.png
+
+newmtl Mat_Librero_MarcoAcero
+Kd 0.2039 0.2314 0.2431
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 479.00
+Pr 0.420
+Pm 0.760
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_Librero_Tirador
+Kd 0.7137 0.7451 0.7490
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 623.00
+Pr 0.240
+Pm 0.880
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png

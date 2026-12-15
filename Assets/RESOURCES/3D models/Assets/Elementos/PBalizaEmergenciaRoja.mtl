@@ -1,0 +1,38 @@
+# Original Entity — PBR Material Library for PBalizaEmergenciaRoja
+
+newmtl Mat_Baliza_Base
+Kd 0.2667 0.2980 0.3137
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 447.00
+Pr 0.460
+Pm 0.720
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_Baliza_Cage
+Kd 0.6039 0.6353 0.6431
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 535.00
+Pr 0.350
+Pm 0.850
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_Baliza_DomeRed
+Kd 0.7059 0.2392 0.1961
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 1.8500 0.3600 0.2800
+Ns 703.00
+Pr 0.140
+Pm 0.050
+d 0.880
+illum 2

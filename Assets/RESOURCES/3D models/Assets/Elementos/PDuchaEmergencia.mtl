@@ -1,0 +1,40 @@
+# Original Entity — PBR Material Library (PDuchaEmergencia)
+
+newmtl Mat_DuchaAmarillo
+Kd 0.7137 0.6039 0.3294
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 479.00
+Pr 0.420
+Pm 0.300
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_DuchaAcero
+Kd 0.7451 0.7765 0.7843
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 655.00
+Pr 0.200
+Pm 0.900
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_DuchaVerde
+Kd 0.3255 0.4000 0.3608
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 463.00
+Pr 0.440
+Pm 0.140
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png

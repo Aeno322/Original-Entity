@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 namespace Bodycam.EditorTools
@@ -29,6 +30,15 @@ namespace Bodycam.EditorTools
         private const string PrefabFolder = "Assets/Prefabs";
         private const string PlayerPrefabPath = "Assets/Prefabs/Player.prefab";
         private const string FlashlightPrefabPath = "Assets/Prefabs/Gameplay_Flashlight.prefab";
+        private const string GeneratedTestRoot = "Assets/Generated/TestScenes";
+        private const string TestMatFolder = GeneratedTestRoot + "/Materials";
+        private const string TestMaskFolder = GeneratedTestRoot + "/Textures";
+        private const string TestProbeFolder = GeneratedTestRoot + "/Probes";
+
+        private static Material _matBase;
+        private static Material _matInteract;
+        private static Material _matHazard;
+        private static Material _matPower;
 
         [MenuItem("Tools/Bodycam/4. Create Gameplay Test Lab")]
         public static void BuildMenu()
@@ -45,6 +55,8 @@ namespace Bodycam.EditorTools
             EnsureFolder(AudioFolder);
             EnsureFolder(PrefabFolder);
             EnsureFolder("Assets/Scenes");
+            OriginalEntityGfxPipeline.ConfigureProjectTextures();
+            EnsureDevGridMaterials();
 
             if (AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath) == null)
                 Debug.LogWarning("[Gameplay] Player prefab missing. Run Tools/Bodycam/1. Create Player Prefab first.");
@@ -67,9 +79,12 @@ namespace Bodycam.EditorTools
             List<ObjectiveDefinition> objectives = EnsureObjectives();
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.14f, 0.15f, 0.18f);
-            RenderSettings.ambientIntensity = 0.25f;
+            RenderSettings.skybox = null;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = OriginalEntityGfxPipeline.Hex("#48555C");
+            RenderSettings.ambientEquatorColor = OriginalEntityGfxPipeline.Hex("#3A464C");
+            RenderSettings.ambientGroundColor = OriginalEntityGfxPipeline.Hex("#262E32");
+            RenderSettings.fog = false;
 
             GameObject environment = new GameObject("LAB_Environment");
             BuildRoom(environment.transform);
@@ -97,9 +112,12 @@ namespace Bodycam.EditorTools
             Set(builder, "boundsSize", new Vector3(80f, 30f, 80f));
 
             GameObject checkpoint = CreateCube("LAB_Checkpoint", environment.transform,
-                new Vector3(0f, 1f, -8f), new Vector3(1.2f, 2f, 0.3f));
+                new Vector3(-3.5f, 1f, -8f), new Vector3(1.2f, 2f, 0.3f));
+            ApplyMat(checkpoint, _matInteract);
             checkpoint.AddComponent<Checkpoint>();
             checkpoint.AddComponent<UniqueId>();
+
+            BuildVisualPolishAndProbes(environment.transform);
 
             // Some Unity import orders serialize added components without a valid
             // MonoScript reference. Repair every script reference explicitly before
@@ -126,44 +144,49 @@ namespace Bodycam.EditorTools
             GameObject floor = CreateCube("LAB_Floor", parent, new Vector3(0f, -0.5f, 0f),
                 new Vector3(36f, 1f, 30f));
             AddSurface(floor, SurfaceType.Concrete);
+            ApplyMat(floor, _matBase);
 
-            CreateCube("LAB_Wall_N", parent, new Vector3(0f, 2f, 15f), new Vector3(36f, 4f, 0.5f));
-            CreateCube("LAB_Wall_S", parent, new Vector3(0f, 2f, -15f), new Vector3(36f, 4f, 0.5f));
-            CreateCube("LAB_Wall_E", parent, new Vector3(18f, 2f, 0f), new Vector3(0.5f, 4f, 30f));
-            CreateCube("LAB_Wall_W", parent, new Vector3(-18f, 2f, 0f), new Vector3(0.5f, 4f, 30f));
+            ApplyMat(CreateCube("LAB_Wall_N", parent, new Vector3(0f, 2.1f, 15f), new Vector3(36f, 4.2f, 0.5f)), _matBase);
+            ApplyMat(CreateCube("LAB_Wall_S", parent, new Vector3(0f, 2.1f, -15f), new Vector3(36f, 4.2f, 0.5f)), _matBase);
+            ApplyMat(CreateCube("LAB_Wall_E", parent, new Vector3(18f, 2.1f, 0f), new Vector3(0.5f, 4.2f, 30f)), _matBase);
+            ApplyMat(CreateCube("LAB_Wall_W", parent, new Vector3(-18f, 2.1f, 0f), new Vector3(0.5f, 4.2f, 30f)), _matBase);
 
             // Ceiling keeps the lab enclosed; lights are placed below it.
-            CreateCube("LAB_Ceiling", parent, new Vector3(0f, 4.2f, 0f), new Vector3(36f, 0.3f, 30f));
+            ApplyMat(CreateCube("LAB_Ceiling", parent, new Vector3(0f, 4.2f, 0f), new Vector3(36f, 0.3f, 30f)), _matBase);
 
-            // Archive room (x -18..-6, z 6..15) with a doorway at z=6.
-            CreateCube("LAB_Archive_East", parent, new Vector3(-6f, 1.6f, 10.5f), new Vector3(0.4f, 3.2f, 9f));
-            CreateCube("LAB_Archive_West", parent, new Vector3(-18f, 1.6f, 6.5f), new Vector3(0.4f, 3.2f, 7f));
-            CreateCube("LAB_Archive_South_A", parent, new Vector3(-14f, 1.6f, 6f), new Vector3(8f, 3.2f, 0.4f));
-            CreateCube("LAB_Archive_South_B", parent, new Vector3(-7.4f, 1.6f, 6f), new Vector3(2.8f, 3.2f, 0.4f));
+            // Archive room (x -18..-6, z 6..15) with a doorway at z=6, full height 4.2m to meet ceiling.
+            ApplyMat(CreateCube("LAB_Archive_East", parent, new Vector3(-6f, 2.1f, 10.5f), new Vector3(0.4f, 4.2f, 9f)), _matBase);
+            ApplyMat(CreateCube("LAB_Archive_West", parent, new Vector3(-18f, 2.1f, 6.5f), new Vector3(0.4f, 4.2f, 7f)), _matBase);
+            ApplyMat(CreateCube("LAB_Archive_South_A", parent, new Vector3(-14f, 2.1f, 6f), new Vector3(8f, 4.2f, 0.4f)), _matBase);
+            ApplyMat(CreateCube("LAB_Archive_South_B", parent, new Vector3(-7.4f, 2.1f, 6f), new Vector3(2.8f, 4.2f, 0.4f)), _matBase);
 
-            // Ramp up to the raised platform.
-            CreateCube("LAB_Ramp", parent, new Vector3(6f, 1.05f, 8.5f), new Vector3(2.6f, 0.3f, 6.4f),
+            // Ramp up to the raised platform (aligned at X=7.3 for >= 1.3m overlap with LAB_Platform X=7..13).
+            GameObject ramp = CreateCube("LAB_Ramp", parent, new Vector3(7.3f, 1.02f, 8.5f), new Vector3(2.6f, 0.3f, 6.4f),
                 Quaternion.Euler(-23f, 0f, 0f));
-            CreateCube("LAB_Platform", parent, new Vector3(10f, 2.2f, 11f), new Vector3(6f, 0.35f, 5f));
-            CreateCube("LAB_Platform_Support", parent, new Vector3(10f, 1.1f, 11f), new Vector3(1f, 2.2f, 1f));
+            AddSurface(ramp, SurfaceType.Metal);
+            ApplyMat(ramp, _matPower);
+            ApplyMat(CreateCube("LAB_Platform", parent, new Vector3(10f, 2.2f, 11f), new Vector3(6f, 0.35f, 5f)), _matBase);
+            ApplyMat(CreateCube("LAB_Platform_Support", parent, new Vector3(10f, 1.1f, 11f), new Vector3(1f, 2.2f, 1f)), _matBase);
 
             // Ladder to the platform (trigger volume + visual).
             GameObject ladder = CreateCube("LAB_Ladder", parent, new Vector3(10f, 1.6f, 8.1f),
                 new Vector3(0.9f, 3.3f, 0.2f));
             ladder.GetComponent<BoxCollider>().isTrigger = true;
+            Object.DestroyImmediate(ladder.GetComponent<MeshRenderer>());
             LadderVolume volume = ladder.AddComponent<LadderVolume>();
             Set(volume, "topExitOffset", new Vector3(0f, 0.35f, 0.8f));
             GameObject ladderVisual = CreateCube("LAB_LadderVisual", parent, new Vector3(10f, 1.6f, 8.25f),
                 new Vector3(0.75f, 3.2f, 0.08f));
+            ApplyMat(ladderVisual, _matPower);
             Object.DestroyImmediate(ladderVisual.GetComponent<Collider>());
 
-            // Low beam for crouching.
-            CreateCube("LAB_CrouchGap", parent, new Vector3(-12f, 1.15f, -4f), new Vector3(5f, 0.35f, 3f));
-            CreateCube("LAB_CrouchPost_A", parent, new Vector3(-14.4f, 1.15f, -5.5f), new Vector3(0.3f, 2.3f, 0.3f));
-            CreateCube("LAB_CrouchPost_B", parent, new Vector3(-9.6f, 1.15f, -5.5f), new Vector3(0.3f, 2.3f, 0.3f));
+            // Low beam for crouching (bottomY = 1.65 - 0.175 = 1.475m: blocks standing 1.80m, passes crouched 1.15m).
+            ApplyMat(CreateCube("LAB_CrouchGap", parent, new Vector3(-12f, 1.65f, -4f), new Vector3(5f, 0.35f, 3f)), _matHazard);
+            ApplyMat(CreateCube("LAB_CrouchPost_A", parent, new Vector3(-14.4f, 1.15f, -5.5f), new Vector3(0.3f, 2.3f, 0.3f)), _matBase);
+            ApplyMat(CreateCube("LAB_CrouchPost_B", parent, new Vector3(-9.6f, 1.15f, -5.5f), new Vector3(0.3f, 2.3f, 0.3f)), _matBase);
 
             // Small prop table used by the terminal and documents.
-            CreateCube("LAB_Desk", parent, new Vector3(-12f, 0.45f, 10.5f), new Vector3(2.6f, 0.9f, 1.2f));
+            ApplyMat(CreateCube("LAB_Desk", parent, new Vector3(-12f, 0.45f, 10.5f), new Vector3(2.6f, 0.9f, 1.2f)), _matInteract);
 
             DirectionalLight(parent);
         }
@@ -175,8 +198,8 @@ namespace Bodycam.EditorTools
             lightObject.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
             Light light = lightObject.AddComponent<Light>();
             light.type = LightType.Directional;
-            light.intensity = 0.55f;
-            light.color = new Color(0.75f, 0.78f, 0.85f);
+            light.intensity = 1.45f;
+            light.color = OriginalEntityGfxPipeline.Hex("#D8DCD6");
             light.shadows = LightShadows.Soft;
         }
 
@@ -299,6 +322,7 @@ namespace Bodycam.EditorTools
             pickup.transform.SetParent(parent, false);
             pickup.transform.localPosition = position;
             pickup.transform.localScale = scale;
+            ApplyMat(pickup, _matInteract);
             pickup.AddComponent<UniqueId>();
             ItemPickup component = pickup.AddComponent<ItemPickup>();
             component.Configure(item, 1);
@@ -309,14 +333,14 @@ namespace Bodycam.EditorTools
 
         private static void BuildDoorsAndLock(Transform parent)
         {
-            // Card-locked archive door.
+            // Card-locked archive door (pivot at Z=6.23 clears LAB_Archive_South_A Z=5.8..6.2 cleanly through 92°).
             GameObject cardDoor = new GameObject("LAB_Door_Archive");
             cardDoor.transform.SetParent(parent, false);
-            cardDoor.transform.localPosition = new Vector3(-10f, 0f, 6f);
+            cardDoor.transform.localPosition = new Vector3(-10f, 0f, 6.23f);
             GameObject hinge = new GameObject("Hinge");
             hinge.transform.SetParent(cardDoor.transform, false);
-            CreateCube("Panel", hinge.transform, new Vector3(0.6f, 1.05f, 0f),
-                new Vector3(1.2f, 2.1f, 0.12f));
+            ApplyMat(CreateCube("Panel", hinge.transform, new Vector3(0.6f, 1.05f, 0f),
+                new Vector3(1.2f, 2.1f, 0.12f)), _matHazard);
             AccessLock cardLock = cardDoor.AddComponent<AccessLock>();
             cardLock.Configure("lock_card", AccessKind.Key, string.Empty, "keycard_security");
             HingeDoor hingeDoor = cardDoor.AddComponent<HingeDoor>();
@@ -324,6 +348,7 @@ namespace Bodycam.EditorTools
             Set(hingeDoor, "displayName", "Puerta del archivo");
             Set(hingeDoor, "accessLock", cardLock);
             Set(hingeDoor, "startsLocked", true);
+            Set(hingeDoor, "invertDirection", true);
             cardDoor.AddComponent<UniqueId>();
 
             // Powered sliding door, controlled by the main circuit.
@@ -332,6 +357,7 @@ namespace Bodycam.EditorTools
             poweredDoor.transform.localPosition = new Vector3(13f, 0f, 2f);
             GameObject moving = CreateCube("MovingPart", poweredDoor.transform, new Vector3(0.75f, 1.1f, 0f),
                 new Vector3(1.5f, 2.2f, 0.14f));
+            ApplyMat(moving, _matPower);
             SlidingDoor sliding = poweredDoor.AddComponent<SlidingDoor>();
             sliding.Configure(moving.transform, "door_powered", 1.5f, Vector3.right);
             Set(sliding, "displayName", "Puerta automática");
@@ -346,8 +372,8 @@ namespace Bodycam.EditorTools
             plainDoor.transform.localPosition = new Vector3(-2f, 0f, 12f);
             GameObject plainHinge = new GameObject("Hinge");
             plainHinge.transform.SetParent(plainDoor.transform, false);
-            CreateCube("Panel", plainHinge.transform, new Vector3(0.55f, 1.05f, 0f),
-                new Vector3(1.1f, 2.1f, 0.12f));
+            ApplyMat(CreateCube("Panel", plainHinge.transform, new Vector3(0.55f, 1.05f, 0f),
+                new Vector3(1.1f, 2.1f, 0.12f)), _matInteract);
             HingeDoor plain = plainDoor.AddComponent<HingeDoor>();
             plain.Configure(plainHinge.transform, "door_plain", 88f);
             Set(plain, "displayName", "Puerta de paso");
@@ -400,7 +426,8 @@ namespace Bodycam.EditorTools
             hidePoint.transform.localPosition = new Vector3(0f, 0f, 0f);
             GameObject exitPoint = new GameObject("ExitPoint");
             exitPoint.transform.SetParent(cabinet.transform, false);
-            exitPoint.transform.localPosition = new Vector3(0f, -0.1f, -1.1f);
+            // Parent LAB_HidingCabinet has pos.y=1.0, scale.y=2.0 -> localPosition.y=-0.475 puts world Y at +0.05m!
+            exitPoint.transform.localPosition = new Vector3(0f, -0.475f, -1.1f);
             HidingSpot spot = cabinet.AddComponent<HidingSpot>();
             Set(spot, "displayName", "Armario de pruebas");
             Set(spot, "hidePosition", hidePoint.transform);
@@ -657,6 +684,7 @@ namespace Bodycam.EditorTools
             ball.transform.SetParent(parent, false);
             ball.transform.localPosition = new Vector3(2f, 0.3f, -4f);
             ball.transform.localScale = new Vector3(0.35f, 0.35f, 0.35f);
+            ApplyMat(ball, _matPower);
             PhysicalObject ballPhysical = ball.AddComponent<PhysicalObject>();
             Set(ballPhysical, "mass", 1.5f);
             Set(ballPhysical, "bounciness", 0.6f);
@@ -769,9 +797,12 @@ namespace Bodycam.EditorTools
             CreatePoweredLight(parent, "LAB_EmergencyLight", new Vector3(-3f, 2.8f, 9f), security, false,
                 new Color(1f, 0.35f, 0.2f), 1.2f);
 
-            // A couple of direct lights so the lab is readable before restoring power.
-            CreateDirectLight(parent, "LAB_EntryLight", new Vector3(0f, 3.8f, -12f), 0.8f, new Color(0.55f, 0.6f, 0.75f));
-            CreateDirectLight(parent, "LAB_ArchiveLamp", new Vector3(-12f, 2.6f, 10f), 0.6f, new Color(0.9f, 0.75f, 0.5f));
+            // Direct base lights so the test gym & Archive room are bright and legible before inserting the fuse.
+            CreateDirectLight(parent, "LAB_EntryLight", new Vector3(0f, 3.8f, -10f), 8.5f, OriginalEntityGfxPipeline.Hex("#DCE5E3"), 18f, true);
+            CreateDirectLight(parent, "LAB_CenterLight", new Vector3(0f, 3.8f, 2f), 8.0f, OriginalEntityGfxPipeline.Hex("#D8DCD6"), 20f, false);
+            CreateDirectLight(parent, "LAB_EastHallLight", new Vector3(10f, 3.8f, 5f), 7.5f, OriginalEntityGfxPipeline.Hex("#D8DCD6"), 18f, false);
+            CreateDirectLight(parent, "LAB_WestHallLight", new Vector3(-10f, 3.8f, -4f), 7.5f, OriginalEntityGfxPipeline.Hex("#D8DCD6"), 16f, false);
+            CreateDirectLight(parent, "LAB_ArchiveLamp", new Vector3(-12f, 3.4f, 10.5f), 9.0f, OriginalEntityGfxPipeline.Hex("#D4E0DF"), 16f, true);
 
             GameObject switchObject = CreateCube("LAB_PowerSwitch", parent, new Vector3(16f, 1.3f, 4f),
                 new Vector3(0.25f, 0.5f, 0.15f));
@@ -812,17 +843,17 @@ namespace Bodycam.EditorTools
         }
 
         private static void CreateDirectLight(Transform parent, string name, Vector3 position,
-            float intensity, Color color)
+            float intensity, Color color, float range = 14f, bool castShadows = true)
         {
             GameObject lightObject = new GameObject(name);
             lightObject.transform.SetParent(parent, false);
             lightObject.transform.localPosition = position;
             Light light = lightObject.AddComponent<Light>();
             light.type = LightType.Point;
-            light.range = 12f;
+            light.range = range;
             light.intensity = intensity;
             light.color = color;
-            light.shadows = LightShadows.Soft;
+            light.shadows = castShadows ? LightShadows.Soft : LightShadows.None;
         }
 
         // -------------------------------------------------------------- managers
@@ -1048,7 +1079,104 @@ namespace Bodycam.EditorTools
             cube.transform.localPosition = localPosition;
             cube.transform.localRotation = localRotation ?? Quaternion.identity;
             cube.transform.localScale = localScale;
+            if (_matBase != null)
+            {
+                Material chosen = _matBase;
+                if (name.Contains("Alarm") || name.Contains("Sensor") || name.Contains("Guard") || name.Contains("Body"))
+                    chosen = _matHazard;
+                else if (name.Contains("Generator") || name.Contains("Fuse") || name.Contains("Power") || name.Contains("Crate_"))
+                    chosen = _matPower;
+                else if (name.Contains("Drawer") || name.Contains("Crate") || name.Contains("Hiding") || name.Contains("Terminal") ||
+                         name.Contains("Monitor") || name.Contains("Document") || name.Contains("Audio") || name.Contains("Button") ||
+                         name.Contains("Code") || name.Contains("Lever") || name.Contains("Pickup") || name.Contains("Server"))
+                    chosen = _matInteract;
+                ApplyMat(cube, chosen);
+            }
             return cube;
+        }
+
+        private static void EnsureDevGridMaterials()
+        {
+            OriginalEntityGfxPipeline.EnsureDir(GeneratedTestRoot);
+            OriginalEntityGfxPipeline.EnsureDir(TestMatFolder);
+            OriginalEntityGfxPipeline.EnsureDir(TestMaskFolder);
+            OriginalEntityGfxPipeline.EnsureDir(TestProbeFolder);
+
+            string matTex = OriginalEntityGfxPipeline.Assets3DRoot + "/Texturas/Materiales";
+            _matBase = OriginalEntityGfxPipeline.CreateOrUpdateUrpMaterial(
+                $"{TestMatFolder}/Mat_DevGrid_Base.mat", "Mat_DevGrid_Base",
+                Color.white, 0.0f, 0.32f, 1f, Color.black,
+                $"{matTex}/T_DevGrid_ARCH_Base.png", null, TestMaskFolder);
+            _matInteract = OriginalEntityGfxPipeline.CreateOrUpdateUrpMaterial(
+                $"{TestMatFolder}/Mat_DevGrid_Interact.mat", "Mat_DevGrid_Interact",
+                Color.white, 0.05f, 0.35f, 1f, Color.black,
+                $"{matTex}/T_DevGrid_ARCH_Interact.png", null, TestMaskFolder);
+            _matHazard = OriginalEntityGfxPipeline.CreateOrUpdateUrpMaterial(
+                $"{TestMatFolder}/Mat_DevGrid_Hazard.mat", "Mat_DevGrid_Hazard",
+                Color.white, 0.05f, 0.35f, 1f, Color.black,
+                $"{matTex}/T_DevGrid_ARCH_Hazard.png", null, TestMaskFolder);
+            _matPower = OriginalEntityGfxPipeline.CreateOrUpdateUrpMaterial(
+                $"{TestMatFolder}/Mat_DevGrid_Power.mat", "Mat_DevGrid_Power",
+                Color.white, 0.25f, 0.42f, 1f, Color.black,
+                $"{matTex}/T_DevGrid_ARCH_Power.png", null, TestMaskFolder);
+        }
+
+        private static void ApplyMat(GameObject go, Material mat)
+        {
+            if (go == null || mat == null) return;
+            var mr = go.GetComponent<MeshRenderer>();
+            if (mr != null) mr.sharedMaterial = mat;
+        }
+
+        private static void BuildVisualPolishAndProbes(Transform parent)
+        {
+            // Global ACES Post-Processing Volume
+            var volGo = new GameObject("LAB_GlobalVolume_ACES");
+            volGo.transform.SetParent(parent, false);
+            var vol = volGo.AddComponent<Volume>();
+            vol.isGlobal = true;
+            vol.priority = 1f;
+            vol.sharedProfile = OriginalEntityGfxPipeline.CreateOrUpdateVolumeProfile(
+                $"{GeneratedTestRoot}/GameplayTest_PostProcessProfile.asset",
+                saturation: -10f, contrast: 6f, bloomThreshold: 1.15f, bloomIntensity: 0.20f,
+                filmGrainIntensity: 0.08f, vignetteIntensity: 0.12f, postExposure: 1.25f);
+
+            // ReflectionProbes (Main Hall + Archive Room)
+            var probesRoot = new GameObject("LAB_ReflectionProbes").transform;
+            probesRoot.SetParent(parent, false);
+            OriginalEntityGfxPipeline.CreateReflectionProbe(probesRoot, "RP_GameplayTest_Hall", new Vector3(2f, 2.0f, -2f), new Vector3(36f, 5f, 30f), 128);
+            OriginalEntityGfxPipeline.CreateReflectionProbe(probesRoot, "RP_GameplayTest_Archive", new Vector3(-12f, 2.0f, 10.5f), new Vector3(13f, 5f, 10f), 128);
+
+            // Decorative A.R.C.H. reference props (no colliders so NavMesh & test geometry stay untouched)
+            var propsRoot = new GameObject("LAB_ArchVisualProps").transform;
+            propsRoot.SetParent(parent, false);
+            void PlaceDecoProp(string relObj, string name, Vector3 pos, float rotY)
+            {
+                string objPath = $"{OriginalEntityGfxPipeline.Assets3DRoot}/{relObj}";
+                var src = AssetDatabase.LoadAssetAtPath<GameObject>(objPath);
+                if (src == null) return;
+                var mtlMats = OriginalEntityGfxPipeline.BuildMaterialsFromMtl(Path.ChangeExtension(objPath, ".mtl"), TestMatFolder, TestMaskFolder);
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(src, propsRoot);
+                inst.name = name;
+                inst.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, rotY, 0f));
+                foreach (var mr in inst.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    var cur = mr.sharedMaterials;
+                    for (int i = 0; i < cur.Length; i++)
+                    {
+                        string k = cur[i] != null ? cur[i].name : "";
+                        if (mtlMats.TryGetValue(k, out var m)) cur[i] = m;
+                    }
+                    mr.sharedMaterials = cur;
+                }
+            }
+
+            PlaceDecoProp("Elementos/PTableroElectrico.obj", "LAB_Prop_BreakerPanel", new Vector3(17.6f, 1.45f, 8.5f), 270f);
+            PlaceDecoProp("Elementos/PLuzEmergenciaExit.obj", "LAB_Prop_ExitArchive", new Vector3(-9.4f, 2.65f, 5.75f), 180f);
+            PlaceDecoProp("Elementos/PExtintorGabinete.obj", "LAB_Prop_Extinguisher", new Vector3(-17.4f, 0f, -10.5f), 90f);
+            PlaceDecoProp("Elementos/PSenalWayfinding.obj", "LAB_Prop_SignArchive", new Vector3(-9.4f, 3.15f, 5.75f), 180f);
+
+            OriginalEntityGfxPipeline.BakeProbesIfPossible(probesRoot, TestProbeFolder);
         }
 
         private static void FixScripts(GameObject root)

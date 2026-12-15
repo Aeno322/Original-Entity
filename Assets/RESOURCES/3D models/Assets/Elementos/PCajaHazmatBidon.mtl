@@ -1,0 +1,53 @@
+# Original Entity — PBR Material Library (PCajaHazmatBidon)
+
+newmtl Mat_HazAmarillo
+Kd 0.7137 0.6039 0.3294
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 431.00
+Pr 0.480
+Pm 0.180
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_HazNegro
+Kd 0.1451 0.1686 0.1804
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 399.00
+Pr 0.520
+Pm 0.200
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_HazRojo
+Kd 0.5608 0.1608 0.1608
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 463.00
+Pr 0.440
+Pm 0.220
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_HazAcero
+Kd 0.6510 0.6824 0.6980
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 575.00
+Pr 0.300
+Pm 0.820
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png

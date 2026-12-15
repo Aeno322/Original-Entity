@@ -1,0 +1,40 @@
+# Original Entity — PBR Material Library for PArmarioSeguridad
+
+newmtl Mat_ArmarioCromo
+Kd 0.7686 0.8000 0.8078
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 655.00
+Pr 0.200
+Pm 0.900
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_ArmarioMetal
+Kd 0.2275 0.2588 0.2745
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 463.00
+Pr 0.440
+Pm 0.680
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_ArmarioOscuro
+Kd 0.1412 0.1647 0.1765
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 367.00
+Pr 0.560
+Pm 0.520
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png

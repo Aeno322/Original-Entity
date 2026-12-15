@@ -1,17 +1,20 @@
-# Original Entity - Hand-Crafted PBR Material Library
+# Original Entity — PBR Material Library (PDispensadorAgua)
 
 newmtl Mat_DispensadorCuerpo
-Kd 0.7600 0.7800 0.7900
+Kd 0.7843 0.8000 0.7922
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 479.00
-Pr 0.420
-Pm 0.050
+Ns 463.00
+Pr 0.440
+Pm 0.060
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png
 
 newmtl Mat_DispensadorOscuro
-Kd 0.1400 0.1600 0.1800
+Kd 0.1569 0.1804 0.1961
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
 Ns 375.00
@@ -19,9 +22,12 @@ Pr 0.550
 Pm 0.100
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png
 
 newmtl Mat_GarrafonAgua
-Kd 0.4800 0.7600 0.9400
+Kd 0.5451 0.6275 0.6588
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
 Ns 703.00
@@ -31,31 +37,37 @@ d 0.460
 illum 2
 
 newmtl Mat_AguaInterna
-Kd 0.5600 0.8400 0.9600
+Kd 0.4706 0.5647 0.5961
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
 Ns 751.00
 Pr 0.080
 Pm 0.000
-d 0.680
+d 0.620
 illum 2
 
 newmtl Mat_TapaAzul
-Kd 0.1200 0.3600 0.6200
+Kd 0.2392 0.3333 0.3765
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 511.00
-Pr 0.380
+Ns 479.00
+Pr 0.420
 Pm 0.050
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png
 
 newmtl Mat_GrifoRojo
-Kd 0.7200 0.1600 0.1400
+Kd 0.5608 0.1608 0.1608
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 511.00
-Pr 0.380
+Ns 479.00
+Pr 0.420
 Pm 0.050
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png

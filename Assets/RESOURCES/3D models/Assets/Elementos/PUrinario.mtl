@@ -1,17 +1,20 @@
-# Original Entity - Hand-Crafted PBR Material Library
+# Original Entity — PBR Material Library (PUrinario)
 
 newmtl Mat_Porcelana
-Kd 0.8600 0.8700 0.8500
+Kd 0.8353 0.8510 0.8431
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 703.00
-Pr 0.140
+Ns 671.00
+Pr 0.180
 Pm 0.020
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png
 
 newmtl Mat_PorcelanaSuc
-Kd 0.6600 0.6500 0.5900
+Kd 0.6902 0.7059 0.6824
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
 Ns 511.00
@@ -19,13 +22,19 @@ Pr 0.380
 Pm 0.020
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png
 
 newmtl Mat_CromoBano
-Kd 0.8200 0.8500 0.8700
+Kd 0.8118 0.8392 0.8471
 Ka 0.0000 0.0000 0.0000
 Ks 0.6500 0.6500 0.6500
-Ns 719.00
-Pr 0.120
-Pm 0.940
+Ns 703.00
+Pr 0.140
+Pm 0.920
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png

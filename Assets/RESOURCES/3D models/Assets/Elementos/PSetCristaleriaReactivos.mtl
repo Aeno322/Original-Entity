@@ -1,0 +1,93 @@
+# Original Entity — PBR Material Library for PSetCristaleriaReactivos
+
+newmtl Mat_GlassSet_Aluminum
+Kd 0.6902 0.7216 0.7294
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 559.00
+Pr 0.320
+Pm 0.840
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_GlassSet_AmberGlass
+Kd 0.4196 0.3059 0.1647
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 735.00
+Pr 0.100
+Pm 0.080
+d 0.720
+illum 2
+
+newmtl Mat_GlassSet_Cap
+Kd 0.1647 0.1882 0.2039
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 399.00
+Pr 0.520
+Pm 0.040
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_GlassSet_ClearGlass
+Kd 0.6510 0.7608 0.7843
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 767.00
+Pr 0.060
+Pm 0.080
+d 0.340
+illum 2
+
+newmtl Mat_GlassSet_FluidBio
+Kd 0.3961 0.4941 0.4392
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 735.00
+Pr 0.100
+Pm 0.080
+d 0.820
+illum 2
+
+newmtl Mat_GlassSet_FluidChem
+Kd 0.3216 0.4353 0.4784
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 735.00
+Pr 0.100
+Pm 0.080
+d 0.820
+illum 2
+
+newmtl Mat_GlassSet_Iron
+Kd 0.2118 0.2431 0.2588
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 431.00
+Pr 0.480
+Pm 0.680
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_GlassSet_Label
+Kd 0.8157 0.8314 0.8157
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 175.00
+Pr 0.800
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PAceroPintado_Albedo.png
+map_Pr ../Texturas/Props/T_PAceroPintado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PAceroPintado_Normal.png

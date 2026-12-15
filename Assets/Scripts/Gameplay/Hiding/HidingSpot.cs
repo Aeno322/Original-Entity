@@ -55,6 +55,19 @@ namespace Bodycam.Gameplay
         public Vector3 HidePosition => hidePosition != null ? hidePosition.position : transform.position;
         public Quaternion HideRotation => hidePosition != null ? hidePosition.rotation : transform.rotation;
 
+        public void Configure(string id, string label, Transform hidePos, Transform camAnchor,
+            Transform exit, float visibility = 0f, bool blocksSound = true)
+        {
+            if (!string.IsNullOrWhiteSpace(id)) spotId = id;
+            if (!string.IsNullOrWhiteSpace(label)) displayName = label;
+            hidePosition = hidePos != null ? hidePos : transform;
+            cameraAnchor = camAnchor != null ? camAnchor : hidePosition;
+            exitPoint = exit != null ? exit : transform;
+            visibilityFactor = Mathf.Clamp01(visibility);
+            blockSound = blocksSound;
+            allowEnter = true;
+        }
+
         private void Awake()
         {
             _uniqueId = GetComponent<UniqueId>();

@@ -1,0 +1,92 @@
+# Original Entity — PBR Material Library for PCarroLimpieza
+
+newmtl Mat_CarroLimp_Acero
+Kd 0.6902 0.7216 0.7294
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 575.00
+Pr 0.300
+Pm 0.840
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_CarroLimp_Amarillo
+Kd 0.7137 0.6039 0.3294
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 431.00
+Pr 0.480
+Pm 0.060
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_CarroLimp_Bolsa
+Kd 0.2078 0.2353 0.2510
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 239.00
+Pr 0.720
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PTelaSilla_Albedo.png
+map_Pr ../Texturas/Props/T_PTelaSilla_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PTelaSilla_Normal.png
+
+newmtl Mat_CarroLimp_CajaTubos
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 143.00
+Pr 0.840
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PCajaCarton_Albedo.png
+map_Pr ../Texturas/Props/T_PCajaCarton_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PCajaCarton_Normal.png
+
+newmtl Mat_CarroLimp_Chasis
+Kd 0.2745 0.3294 0.3529
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 399.00
+Pr 0.520
+Pm 0.140
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_CarroLimp_Rueda
+Kd 0.1176 0.1333 0.1451
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 271.00
+Pr 0.680
+Pm 0.060
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_CarroLimp_Trapeador
+Kd 0.5882 0.5961 0.5725
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 95.00
+Pr 0.900
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PTelaSilla_Albedo.png
+map_Pr ../Texturas/Props/T_PTelaSilla_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PTelaSilla_Normal.png

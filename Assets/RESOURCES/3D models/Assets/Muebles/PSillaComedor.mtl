@@ -1,0 +1,27 @@
+# Original Entity — PBR Material Library for PSillaComedor
+
+newmtl Mat_SillaCom_Asiento
+Kd 0.2275 0.2510 0.2667
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 367.00
+Pr 0.560
+Pm 0.040
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_SillaCom_Tubular
+Kd 0.2824 0.3137 0.3294
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 543.00
+Pr 0.340
+Pm 0.800
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png

@@ -1,0 +1,88 @@
+# Original Entity — PBR Material Library for PClutterEscritorio
+
+newmtl Mat_Clutter_Chrome
+Kd 0.7059 0.7373 0.7451
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 615.00
+Pr 0.250
+Pm 0.880
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_Clutter_FolderA
+Kd 0.3255 0.4000 0.3608
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 191.00
+Pr 0.780
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PAceroPintado_Albedo.png
+map_Pr ../Texturas/Props/T_PAceroPintado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PAceroPintado_Normal.png
+
+newmtl Mat_Clutter_FolderB
+Kd 0.2745 0.3294 0.3529
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 191.00
+Pr 0.780
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PAceroPintado_Albedo.png
+map_Pr ../Texturas/Props/T_PAceroPintado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PAceroPintado_Normal.png
+
+newmtl Mat_Clutter_LampBulb
+Kd 0.8471 0.8627 0.8392
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 1.2706 1.2941 1.2588
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+
+newmtl Mat_Clutter_LampMetal
+Kd 0.2314 0.2588 0.2745
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 495.00
+Pr 0.400
+Pm 0.720
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_Clutter_Paper
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 127.00
+Pr 0.860
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel0/Texturas/T_Documento_ARCH.png
+
+newmtl Mat_Clutter_Phone
+Kd 0.1569 0.1804 0.1961
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 399.00
+Pr 0.520
+Pm 0.060
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png

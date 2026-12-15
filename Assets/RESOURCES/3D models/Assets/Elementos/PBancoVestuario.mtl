@@ -1,0 +1,27 @@
+# Original Entity — PBR Material Library for PBancoVestuario
+
+newmtl Mat_Banco_Acero
+Kd 0.2039 0.2314 0.2431
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 479.00
+Pr 0.420
+Pm 0.780
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_Banco_Madera
+Kd 0.3529 0.3216 0.2902
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 335.00
+Pr 0.600
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PMaderaOficina_Albedo.png
+map_Pr ../Texturas/Props/T_PMaderaOficina_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PMaderaOficina_Normal.png

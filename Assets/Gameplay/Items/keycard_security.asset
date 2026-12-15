@@ -17,6 +17,7 @@ MonoBehaviour:
   description: Credencial de prueba para el laboratorio.
   icon: {fileID: 0}
   category: 1
+  authorizationLevel: 0
   weight: 0.5
   size: 1
   stackable: 0

@@ -1,0 +1,78 @@
+# Original Entity — PBR Material Library for PPizarraBlancaARCH
+
+newmtl Mat_Pizarra_Aluminio
+Kd 0.5569 0.5882 0.5961
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 543.00
+Pr 0.340
+Pm 0.820
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_Pizarra_Esquina
+Kd 0.1804 0.2039 0.2196
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 399.00
+Pr 0.520
+Pm 0.080
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_Pizarra_MarkerDark
+Kd 0.1333 0.1490 0.1647
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 463.00
+Pr 0.440
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_Pizarra_MarkerGrn
+Kd 0.3255 0.4000 0.3608
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 463.00
+Pr 0.440
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_Pizarra_MarkerRed
+Kd 0.5608 0.1608 0.1608
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 463.00
+Pr 0.440
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_Pizarra_Superficie
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 655.00
+Pr 0.200
+Pm 0.040
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PizarraBlancaARCH.png
+map_Pr ../Texturas/Props/T_PizarraBlancaARCH_Roughness.png

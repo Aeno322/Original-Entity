@@ -1,0 +1,13 @@
+# Original Entity — PBR Material Library for PPlanoVentanaExterior
+
+newmtl Mat_Ext_BosqueLluvia
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.6800 0.7400 0.8000
+Ns 95.00
+Pr 0.900
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel0/Texturas/T_Exterior_RainyForest.png

@@ -1,0 +1,74 @@
+# Original Entity — PBR Material Library for PPodioSeguridad
+
+newmtl Mat_Podio_Aluminio
+Kd 0.6824 0.7137 0.7216
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 591.00
+Pr 0.280
+Pm 0.860
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_Podio_Chasis
+Kd 0.2353 0.2667 0.2824
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 463.00
+Pr 0.440
+Pm 0.720
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_Podio_Franja
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 399.00
+Pr 0.520
+Pm 0.100
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel-1/Texturas/T_B_Hazard_Stripe.png
+
+newmtl Mat_Podio_LedVerde
+Kd 0.4588 0.6510 0.5490
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.6882 0.9765 0.8235
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+
+newmtl Mat_Podio_Monitor
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.4500 0.6200 0.6600
+Ns 671.00
+Pr 0.180
+Pm 0.060
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PComputadora_Screen_CCTV.png
+
+newmtl Mat_Podio_PanelFront
+Kd 0.3373 0.3765 0.3922
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 447.00
+Pr 0.460
+Pm 0.350
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PAceroPintado_Albedo.png
+map_Pr ../Texturas/Props/T_PAceroPintado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PAceroPintado_Normal.png

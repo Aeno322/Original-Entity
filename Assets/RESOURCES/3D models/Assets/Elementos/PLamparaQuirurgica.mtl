@@ -1,0 +1,51 @@
+# Original Entity — PBR Material Library for PLamparaQuirurgica
+
+newmtl Mat_SurgLamp_Body
+Kd 0.7686 0.7922 0.7843
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 495.00
+Pr 0.400
+Pm 0.180
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_SurgLamp_Joint
+Kd 0.2314 0.2627 0.2784
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 463.00
+Pr 0.440
+Pm 0.720
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_SurgLamp_LED
+Kd 0.8314 0.8784 0.8745
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 1.7459 1.8447 1.8365
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+
+newmtl Mat_SurgLamp_Steel
+Kd 0.7451 0.7765 0.7843
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 607.00
+Pr 0.260
+Pm 0.860
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png

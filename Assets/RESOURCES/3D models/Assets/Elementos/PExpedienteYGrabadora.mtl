@@ -1,0 +1,73 @@
+# Original Entity — PBR Material Library for PExpedienteYGrabadora
+
+newmtl Mat_Exp_BinderClip
+Kd 0.6980 0.7216 0.7294
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 607.00
+Pr 0.260
+Pm 0.880
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_Exp_DocumentPage
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 127.00
+Pr 0.860
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel0/Texturas/T_Documento_ARCH.png
+
+newmtl Mat_Exp_FolderCover
+Kd 0.4706 0.4314 0.3451
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 159.00
+Pr 0.820
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PAceroPintado_Albedo.png
+map_Pr ../Texturas/Props/T_PAceroPintado_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PAceroPintado_Normal.png
+
+newmtl Mat_Exp_RecBody
+Kd 0.1961 0.2196 0.2353
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 431.00
+Pr 0.480
+Pm 0.140
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_Exp_RecFace
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 511.00
+Pr 0.380
+Pm 0.100
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_Grabadora_Face.png
+
+newmtl Mat_Exp_RecLed
+Kd 0.7059 0.2392 0.1961
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 1.1294 0.3827 0.3137
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2

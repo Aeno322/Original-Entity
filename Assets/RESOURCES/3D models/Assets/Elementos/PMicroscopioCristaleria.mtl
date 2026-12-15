@@ -1,0 +1,60 @@
+# Original Entity — PBR Material Library (PMicroscopioCristaleria)
+
+newmtl Mat_MicroCuerpo
+Kd 0.7608 0.7765 0.7686
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 511.00
+Pr 0.380
+Pm 0.200
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_MicroNegro
+Kd 0.1333 0.1529 0.1647
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 447.00
+Pr 0.460
+Pm 0.280
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_MicroAcero
+Kd 0.7765 0.8078 0.8157
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 655.00
+Pr 0.200
+Pm 0.900
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_VidrioLab
+Kd 0.6510 0.7608 0.7843
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 751.00
+Pr 0.080
+Pm 0.050
+d 0.400
+illum 2
+
+newmtl Mat_FluidoBio
+Kd 0.3961 0.4941 0.4392
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 719.00
+Pr 0.120
+Pm 0.000
+d 0.820
+illum 2

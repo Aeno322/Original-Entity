@@ -17,6 +17,7 @@ MonoBehaviour:
   description: "Pila compatible con dispositivos port\xE1tiles."
   icon: {fileID: 0}
   category: 4
+  authorizationLevel: 0
   weight: 0.5
   size: 1
   stackable: 1

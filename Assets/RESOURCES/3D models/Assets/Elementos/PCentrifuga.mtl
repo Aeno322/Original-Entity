@@ -1,0 +1,63 @@
+# Original Entity — PBR Material Library (PCentrifuga)
+
+newmtl Mat_CentCuerpo
+Kd 0.7373 0.7608 0.7529
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 479.00
+Pr 0.420
+Pm 0.180
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_CentOscuro
+Kd 0.1608 0.1843 0.1961
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 415.00
+Pr 0.500
+Pm 0.200
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_CentAcero
+Kd 0.7216 0.7529 0.7686
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 623.00
+Pr 0.240
+Pm 0.860
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_CentDisplay
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.4500 0.7800 0.6800
+Ns 671.00
+Pr 0.180
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_Incubadora_Display.png
+
+newmtl Mat_CentLedRojo
+Kd 0.7059 0.2392 0.1961
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 1.0500 0.2800 0.2200
+Ns 607.00
+Pr 0.260
+Pm 0.000
+d 1.000
+illum 2

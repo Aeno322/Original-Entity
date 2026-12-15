@@ -112,9 +112,9 @@
       ],
       "rotY": 180,
       "scale": [
-        2.05,
-        2.05,
-        2.05
+        1.0,
+        1.0,
+        1.0
       ],
       "tag": "Interactive_Generator"
     },
@@ -135,7 +135,7 @@
     },
     {
       "id": "Shelf_Utility_2",
-      "asset": "Elementos/PEstanteriaCajas.obj",
+      "asset": "Elementos/PEstanteriaCajas_C.obj",
       "pos": [
         5.95,
         0.0,
@@ -152,11 +152,11 @@
       "id": "Cab_Utility",
       "asset": "Elementos/PArchivador.obj",
       "pos": [
-        9.5,
+        16.55,
         0.0,
-        20.6
+        6.75
       ],
-      "rotY": 270,
+      "rotY": 90,
       "scale": [
         1,
         1,
@@ -182,7 +182,7 @@
       "id": "Chair_Reception",
       "asset": "Elementos/PSillaOficina.obj",
       "pos": [
-        10.75,
+        10.48,
         0.0,
         9.55
       ],
@@ -229,14 +229,14 @@
       "asset": "Elementos/PTarjetaAcceso.obj",
       "pos": [
         11.88,
-        1.12,
+        1.155,
         9.95
       ],
       "rotY": 25,
       "scale": [
-        1.25,
-        1.25,
-        1.25
+        1.08,
+        1.08,
+        1.08
       ],
       "tag": "Pickup_Keycard_Level0"
     },
@@ -274,11 +274,11 @@
       "id": "Reader_MainElevator",
       "asset": "Elementos/PLectorTarjeta.obj",
       "pos": [
-        15.82,
+        21.15,
         1.32,
-        12.55
+        17.56
       ],
-      "rotY": 270,
+      "rotY": 0,
       "scale": [
         1,
         1,
@@ -303,7 +303,7 @@
     },
     {
       "id": "Shelf_Store_2",
-      "asset": "Elementos/PEstanteriaCajas.obj",
+      "asset": "Elementos/PEstanteriaCajas_B.obj",
       "pos": [
         21.35,
         0.0,
@@ -322,7 +322,7 @@
       "pos": [
         19.0,
         0.0,
-        2.05
+        2.35
       ],
       "rotY": 0,
       "scale": [
@@ -425,9 +425,9 @@
       "id": "CoffeeSet_Store",
       "asset": "Elementos/PSetTazaCafe.obj",
       "pos": [
-        19.48,
+        19.56,
         0.75,
-        4.46
+        4.52
       ],
       "rotY": 210,
       "scale": [
@@ -442,7 +442,7 @@
       "pos": [
         16.88,
         0.0,
-        23.12
+        23.26
       ],
       "rotY": 180,
       "scale": [
@@ -517,7 +517,7 @@
       "pos": [
         19.8,
         0.0,
-        23.12
+        23.26
       ],
       "rotY": 180,
       "scale": [
@@ -532,7 +532,7 @@
       "pos": [
         21.2,
         0.0,
-        23.12
+        23.26
       ],
       "rotY": 180,
       "scale": [
@@ -577,9 +577,9 @@
       "pos": [
         34.18,
         0.0,
-        3.12
+        4.45
       ],
-      "rotY": 45,
+      "rotY": 90,
       "scale": [
         1,
         1,
@@ -665,9 +665,9 @@
       "id": "CoffeeSet_Mercer",
       "asset": "Elementos/PSetTazaCafe.obj",
       "pos": [
-        30.05,
+        29.02,
         0.75,
-        21.52
+        21.62
       ],
       "rotY": 25,
       "scale": [
@@ -1381,7 +1381,8 @@
         0.92,
         0.92
       ],
-      "tag": "Interactive_Terminal_Mercer"
+      "tag": "Interactive_Terminal_Mercer",
+      "screenVariant": "Mercer"
     },
     {
       "id": "Key_Security",
@@ -1393,9 +1394,9 @@
       ],
       "rotY": 42,
       "scale": [
-        1.4,
-        1.4,
-        1.4
+        1.0,
+        1.0,
+        1.0
       ],
       "tag": "Pickup_SecurityKey"
     },
@@ -1433,9 +1434,9 @@
       "id": "Rack_IT_1",
       "asset": "Elementos/PRackServidor.obj",
       "pos": [
-        34.1,
+        34.55,
         0.0,
-        21.4
+        21.55
       ],
       "rotY": 90,
       "scale": [
@@ -1448,9 +1449,9 @@
       "id": "Rack_IT_2",
       "asset": "Elementos/PRackServidor.obj",
       "pos": [
-        34.1,
+        34.55,
         0.0,
-        20.65
+        20.8
       ],
       "rotY": 90,
       "scale": [
@@ -1463,9 +1464,9 @@
       "id": "Rack_IT_3",
       "asset": "Elementos/PRackServidor.obj",
       "pos": [
-        35.65,
+        36.15,
         0.0,
-        21.4
+        21.55
       ],
       "rotY": 270,
       "scale": [
@@ -1478,9 +1479,9 @@
       "id": "Rack_IT_4",
       "asset": "Elementos/PRackServidor.obj",
       "pos": [
-        35.65,
+        36.15,
         0.0,
-        20.65
+        20.8
       ],
       "rotY": 270,
       "scale": [
@@ -1518,7 +1519,8 @@
         0.9,
         0.9
       ],
-      "tag": "Climax_SecurityMonitor"
+      "tag": "Climax_SecurityMonitor",
+      "screenVariant": "CCTV"
     },
     {
       "id": "PC_IT_North2",
@@ -1534,7 +1536,8 @@
         0.9,
         0.9
       ],
-      "tag": "Climax_SecurityMonitor"
+      "tag": "Climax_SecurityMonitor",
+      "screenVariant": "CCTV"
     },
     {
       "id": "Chair_IT_North",
@@ -1579,7 +1582,8 @@
         0.9,
         0.9,
         0.9
-      ]
+      ],
+      "screenVariant": "CCTV"
     },
     {
       "id": "Chair_IT_East1",
@@ -1624,7 +1628,8 @@
         0.9,
         0.9,
         0.9
-      ]
+      ],
+      "screenVariant": "CCTV"
     },
     {
       "id": "Chair_IT_East2",
@@ -1781,11 +1786,11 @@
       "id": "Clock_Conf",
       "asset": "Elementos/PRelojPared.obj",
       "pos": [
-        36.6,
+        34.15,
         2.38,
-        10.12
+        13.7
       ],
-      "rotY": 0,
+      "rotY": 90.0,
       "scale": [
         1.15,
         1.15,
@@ -1809,7 +1814,7 @@
     },
     {
       "id": "Shelf_Rec_1B",
-      "asset": "Elementos/PEstanteriaCajas.obj",
+      "asset": "Elementos/PEstanteriaCajas_B.obj",
       "pos": [
         25.1,
         0.0,
@@ -1839,7 +1844,7 @@
     },
     {
       "id": "Shelf_Rec_2B",
-      "asset": "Elementos/PEstanteriaCajas.obj",
+      "asset": "Elementos/PEstanteriaCajas_B.obj",
       "pos": [
         26.65,
         0.0,
@@ -1869,7 +1874,7 @@
     },
     {
       "id": "Shelf_Rec_3B",
-      "asset": "Elementos/PEstanteriaCajas.obj",
+      "asset": "Elementos/PEstanteriaCajas_B.obj",
       "pos": [
         28.2,
         0.0,
@@ -1899,7 +1904,7 @@
     },
     {
       "id": "Shelf_Rec_4B",
-      "asset": "Elementos/PEstanteriaCajas.obj",
+      "asset": "Elementos/PEstanteriaCajas_B.obj",
       "pos": [
         29.75,
         0.0,
@@ -1933,7 +1938,7 @@
       "pos": [
         33.1,
         0.0,
-        5.6
+        5.95
       ],
       "rotY": 270,
       "scale": [
@@ -2076,6 +2081,918 @@
         1,
         1
       ]
+    },
+    {
+      "id": "Podium_Checkpoint",
+      "asset": "Elementos/PPodioSeguridad.obj",
+      "pos": [
+        3.6,
+        0.0,
+        14.8
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_Checkpoint",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        6.2,
+        0.0,
+        10.25
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sign_A01_Checkpoint",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        9.82,
+        2.45,
+        12.8
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-01"
+    },
+    {
+      "id": "ExitSign_Checkpoint",
+      "asset": "Elementos/PLuzEmergenciaExit.obj",
+      "pos": [
+        0.18,
+        2.55,
+        12.8
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BreakerPanel_Utility",
+      "asset": "Elementos/PTableroElectrico.obj",
+      "pos": [
+        5.62,
+        1.35,
+        19.2
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_Utility",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        9.65,
+        0.0,
+        16.65
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sign_A03_Utility",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        7.75,
+        2.45,
+        15.42
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-03"
+    },
+    {
+      "id": "Plant_Reception_N",
+      "asset": "Elementos/PPlantaMacetaReal.obj",
+      "pos": [
+        15.35,
+        0.0,
+        20.6
+      ],
+      "rotY": 15.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Plant_Reception_S",
+      "asset": "Elementos/PPlantaMacetaReal.obj",
+      "pos": [
+        10.65,
+        0.0,
+        19.8
+      ],
+      "rotY": 110.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TrashBin_Reception",
+      "asset": "Elementos/PPapeleraOficina.obj",
+      "pos": [
+        10.45,
+        0.0,
+        15.2
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_Reception",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        11.4,
+        0.75,
+        10.3
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sign_A02_Reception",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        15.82,
+        2.45,
+        13.7
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-02"
+    },
+    {
+      "id": "Sign_A04_Core",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        15.82,
+        2.45,
+        18.4
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-04"
+    },
+    {
+      "id": "ExitSign_Reception",
+      "asset": "Elementos/PLuzEmergenciaExit.obj",
+      "pos": [
+        10.22,
+        2.55,
+        12.8
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Plant_Lounge_SE",
+      "asset": "Elementos/PPlantaMacetaReal.obj",
+      "pos": [
+        15.35,
+        0.0,
+        3.25
+      ],
+      "rotY": 30.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sofa_Lounge_S",
+      "asset": "Muebles/PSofaCorporativo.obj",
+      "pos": [
+        12.8,
+        0.0,
+        3.35
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sofa_Lounge_W",
+      "asset": "Muebles/PSofaCorporativo.obj",
+      "pos": [
+        10.75,
+        0.0,
+        5.2
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TrashBin_Restroom_Men",
+      "asset": "Elementos/PPapeleraOficina.obj",
+      "pos": [
+        18.55,
+        0.0,
+        21.45
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TrashBin_Restroom_Women",
+      "asset": "Elementos/PPapeleraOficina.obj",
+      "pos": [
+        19.45,
+        0.0,
+        21.45
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ExitSign_Stairwell",
+      "asset": "Elementos/PLuzEmergenciaExit.obj",
+      "pos": [
+        19.8,
+        2.55,
+        17.22
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sign_Stairwell_Down",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        19.12,
+        1.65,
+        15.8
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-04"
+    },
+    {
+      "id": "Extinguisher_CorrN",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        16.35,
+        0.0,
+        17.68
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "JanitorCart_Storage",
+      "asset": "Elementos/PCarroLimpieza.obj",
+      "pos": [
+        17.65,
+        0.0,
+        6.15
+      ],
+      "rotY": 45.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_WS_1_SW",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        22.68,
+        0.75,
+        11.12
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_WS_2_SW",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        23.1,
+        0.75,
+        15.02
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_WS_3_NE",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        27.72,
+        0.75,
+        11.95
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_WS_4_NE",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        27.45,
+        0.75,
+        15.85
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_WS_5_NE",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        30.58,
+        0.75,
+        11.92
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_WS_6_SW",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        29.82,
+        0.75,
+        14.95
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TrashBin_Bullpen_W",
+      "asset": "Elementos/PPapeleraOficina.obj",
+      "pos": [
+        22.45,
+        0.0,
+        15.4
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TrashBin_Bullpen_E",
+      "asset": "Elementos/PPapeleraOficina.obj",
+      "pos": [
+        33.45,
+        0.0,
+        11.2
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_CorrNE",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        26.2,
+        0.0,
+        19.15
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sign_A05_Bullpen",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        22.15,
+        2.45,
+        19.32
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-05"
+    },
+    {
+      "id": "Sign_A06_Exec",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        27.0,
+        2.45,
+        19.22
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-06"
+    },
+    {
+      "id": "Sign_A07_Conf",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        33.82,
+        2.45,
+        13.7
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-07"
+    },
+    {
+      "id": "Sign_A08_Records",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        28.0,
+        2.45,
+        7.78
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-08"
+    },
+    {
+      "id": "Credenza_Exec1",
+      "asset": "Muebles/PLibreroCredenza.obj",
+      "pos": [
+        22.45,
+        0.0,
+        21.8
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_Exec1",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        24.12,
+        0.75,
+        21.65
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Plant_Exec1",
+      "asset": "Elementos/PPlantaMacetaReal.obj",
+      "pos": [
+        26.45,
+        0.0,
+        23.0
+      ],
+      "rotY": 20.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "PhotoFrame_Mercer_Scratched",
+      "asset": "Elementos/PMarcoFotoPersonal.obj",
+      "pos": [
+        30.12,
+        0.755,
+        21.52
+      ],
+      "rotY": 195.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tag": "Narrative_Flashback01"
+    },
+    {
+      "id": "Credenza_Mercer",
+      "asset": "Muebles/PLibreroCredenza.obj",
+      "pos": [
+        27.45,
+        0.0,
+        21.8
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Whiteboard_Mercer",
+      "asset": "Elementos/PPizarraBlancaARCH.obj",
+      "pos": [
+        31.82,
+        1.55,
+        21.5
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_Mercer",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        29.15,
+        0.75,
+        21.95
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Plant_Mercer",
+      "asset": "Elementos/PPlantaMacetaReal.obj",
+      "pos": [
+        31.35,
+        0.0,
+        20.1
+      ],
+      "rotY": 40.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "CCTVWall_IT_Climax",
+      "asset": "Elementos/PMuroMonitoresCCTV.obj",
+      "pos": [
+        35.2,
+        1.68,
+        23.42
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tag": "Narrative_ITWatcherClimax"
+    },
+    {
+      "id": "BeaconRed_IT",
+      "asset": "Elementos/PBalizaEmergenciaRoja.obj",
+      "pos": [
+        33.9,
+        2.55,
+        19.58
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ExitSign_IT",
+      "asset": "Elementos/PLuzEmergenciaExit.obj",
+      "pos": [
+        32.32,
+        2.55,
+        19.58
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "BreakerPanel_IT",
+      "asset": "Elementos/PTableroElectrico.obj",
+      "pos": [
+        32.22,
+        1.35,
+        21.5
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Whiteboard_Conf",
+      "asset": "Elementos/PPizarraBlancaARCH.obj",
+      "pos": [
+        36.6,
+        1.55,
+        10.12
+      ],
+      "rotY": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Credenza_Conf",
+      "asset": "Muebles/PLibreroCredenza.obj",
+      "pos": [
+        34.45,
+        0.0,
+        12.6
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Plant_Conf",
+      "asset": "Elementos/PPlantaMacetaReal.obj",
+      "pos": [
+        34.55,
+        0.0,
+        10.55
+      ],
+      "rotY": 15.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Clutter_Conf",
+      "asset": "Elementos/PClutterEscritorio.obj",
+      "pos": [
+        36.6,
+        0.76,
+        14.35
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "VendingMachine_Break",
+      "asset": "Elementos/PMaquinaExpendedora.obj",
+      "pos": [
+        34.25,
+        0.0,
+        3.25
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Extinguisher_Break",
+      "asset": "Elementos/PExtintorGabinete.obj",
+      "pos": [
+        33.85,
+        0.0,
+        9.6
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "TrashBin_Break",
+      "asset": "Elementos/PPapeleraOficina.obj",
+      "pos": [
+        36.2,
+        0.0,
+        9.45
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "DiningChair_Break_1",
+      "asset": "Muebles/PSillaComedor.obj",
+      "pos": [
+        35.45,
+        0.0,
+        4.9
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "DiningChair_Break_2",
+      "asset": "Muebles/PSillaComedor.obj",
+      "pos": [
+        36.55,
+        0.0,
+        4.9
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "DiningChair_Break_3",
+      "asset": "Muebles/PSillaComedor.obj",
+      "pos": [
+        35.35,
+        0.0,
+        7.25
+      ],
+      "rotY": 90.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "DiningChair_Break_4",
+      "asset": "Muebles/PSillaComedor.obj",
+      "pos": [
+        36.45,
+        0.0,
+        7.25
+      ],
+      "rotY": 270.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "Sign_A08_RecordsIn",
+      "asset": "Elementos/PSenalWayfinding.obj",
+      "pos": [
+        28.0,
+        2.45,
+        7.42
+      ],
+      "rotY": 180.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wayfindingCell": "A-08"
     }
   ],
   "doors": [
@@ -2083,7 +3000,7 @@
       "id": "Door_Airlock_Entry",
       "asset": "Puertas/PPuertaMetal.obj",
       "pos": [
-        0.0,
+        -0.1,
         0.0,
         11.86
       ],
@@ -2093,9 +3010,10 @@
         1.04,
         1.0
       ],
-      "locked": true,
+      "locked": false,
       "openAngle": 0,
-      "swingDir": 1
+      "swingDir": -1,
+      "maxOpenAngle": 92.0
     },
     {
       "id": "Door_Utility_HVAC",
@@ -2201,9 +3119,9 @@
         1.0,
         1.0
       ],
-      "locked": true,
+      "locked": false,
       "openAngle": 0,
-      "swingDir": -1
+      "swingDir": 1
     },
     {
       "id": "Door_Storage",
@@ -2365,7 +3283,8 @@
       ],
       "locked": false,
       "openAngle": 22,
-      "swingDir": -1
+      "swingDir": -1,
+      "maxOpenAngle": 105.0
     },
     {
       "id": "Door_Stall_Women_1",
@@ -2383,7 +3302,8 @@
       ],
       "locked": false,
       "openAngle": 18,
-      "swingDir": -1
+      "swingDir": -1,
+      "maxOpenAngle": 105.0
     },
     {
       "id": "Door_Stall_Women_2",
@@ -2401,7 +3321,8 @@
       ],
       "locked": false,
       "openAngle": 0,
-      "swingDir": -1
+      "swingDir": -1,
+      "maxOpenAngle": 105.0
     }
   ],
   "lights": [
@@ -2409,7 +3330,7 @@
       "name": "L_Checkpoint_Entry",
       "pos": [
         2.4,
-        2.95,
+        3.05,
         12.8
       ],
       "hex": "#D8DCD6",
@@ -2421,7 +3342,7 @@
       "name": "L_Checkpoint_Exit",
       "pos": [
         8.6,
-        2.95,
+        3.05,
         12.8
       ],
       "hex": "#DCE5E3",
@@ -2433,7 +3354,7 @@
       "name": "L_Utility_HVAC",
       "pos": [
         7.5,
-        2.95,
+        3.05,
         18.0
       ],
       "hex": "#D8DCD6",
@@ -2445,7 +3366,7 @@
       "name": "L_Reception_Center",
       "pos": [
         13.2,
-        2.95,
+        3.05,
         14.2
       ],
       "hex": "#DCE5E3",
@@ -2457,7 +3378,7 @@
       "name": "L_Reception_North",
       "pos": [
         13.2,
-        2.95,
+        3.05,
         18.6
       ],
       "hex": "#D8DCD6",
@@ -2469,7 +3390,7 @@
       "name": "L_Waiting_Lounge",
       "pos": [
         12.8,
-        2.95,
+        3.05,
         5.1
       ],
       "hex": "#D8DCD6",
@@ -2481,7 +3402,7 @@
       "name": "L_Restroom_Men",
       "pos": [
         17.5,
-        2.95,
+        3.05,
         21.1
       ],
       "hex": "#DCE5E3",
@@ -2493,7 +3414,7 @@
       "name": "L_Restroom_Women",
       "pos": [
         20.5,
-        2.95,
+        3.05,
         21.1
       ],
       "hex": "#DCE5E3",
@@ -2505,7 +3426,7 @@
       "name": "L_Storage",
       "pos": [
         19.0,
-        2.95,
+        3.05,
         4.5
       ],
       "hex": "#D8DCD6",
@@ -2517,7 +3438,7 @@
       "name": "L_Corridor_North",
       "pos": [
         18.8,
-        2.95,
+        3.05,
         18.4
       ],
       "hex": "#DCE5E3",
@@ -2529,7 +3450,7 @@
       "name": "L_Corridor_South",
       "pos": [
         18.8,
-        2.95,
+        3.05,
         8.8
       ],
       "hex": "#DCE5E3",
@@ -2541,7 +3462,7 @@
       "name": "L_Bullpen_West",
       "pos": [
         24.2,
-        2.95,
+        3.05,
         13.5
       ],
       "hex": "#DCE5E3",
@@ -2553,7 +3474,7 @@
       "name": "L_Bullpen_East",
       "pos": [
         30.8,
-        2.95,
+        3.05,
         13.5
       ],
       "hex": "#DCE5E3",
@@ -2565,7 +3486,7 @@
       "name": "L_Exec1",
       "pos": [
         24.5,
-        2.95,
+        3.05,
         21.5
       ],
       "hex": "#D8DCD6",
@@ -2577,7 +3498,7 @@
       "name": "L_Exec2_Mercer",
       "pos": [
         29.5,
-        2.95,
+        3.05,
         21.5
       ],
       "hex": "#D8DCD6",
@@ -2589,7 +3510,7 @@
       "name": "L_IT_ServerRoom",
       "pos": [
         35.6,
-        2.95,
+        3.05,
         21.5
       ],
       "hex": "#9BAFB7",
@@ -2601,7 +3522,7 @@
       "name": "L_Conference",
       "pos": [
         36.6,
-        2.95,
+        3.05,
         13.7
       ],
       "hex": "#DCE5E3",
@@ -2613,7 +3534,7 @@
       "name": "L_BreakRoom",
       "pos": [
         36.2,
-        2.95,
+        3.05,
         6.2
       ],
       "hex": "#D8DCD6",
@@ -2625,7 +3546,7 @@
       "name": "L_Records_Main",
       "pos": [
         27.5,
-        2.95,
+        3.05,
         5.1
       ],
       "hex": "#D8DCD6",
@@ -2655,6 +3576,54 @@
       "hex": "#77A58B",
       "intensity": 0.6,
       "range": 2.4,
+      "shadows": false
+    },
+    {
+      "name": "L_CentralStairwell",
+      "pos": [
+        19.8,
+        2.95,
+        14.5
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.0,
+      "range": 7.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Corridor_SouthEast",
+      "pos": [
+        28.0,
+        3.05,
+        8.7
+      ],
+      "hex": "#DCE5E3",
+      "intensity": 2.0,
+      "range": 8.0,
+      "shadows": false
+    },
+    {
+      "name": "L_Records_East",
+      "pos": [
+        31.4,
+        3.05,
+        5.1
+      ],
+      "hex": "#D8DCD6",
+      "intensity": 2.0,
+      "range": 7.5,
+      "shadows": false
+    },
+    {
+      "name": "L_Accent_ITFill",
+      "pos": [
+        35.4,
+        2.35,
+        21.6
+      ],
+      "hex": "#9BAFB7",
+      "intensity": 2.2,
+      "range": 7.0,
       "shadows": false
     }
   ],

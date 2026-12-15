@@ -1,37 +1,63 @@
-# Original Entity - Hand-Crafted PBR Material Library
-
-newmtl Mat_PuertaAcero
-Kd 1.0000 1.0000 1.0000
-Ka 0.0000 0.0000 0.0000
-Ks 0.6500 0.6500 0.6500
-Ns 463.00
-Pr 0.440
-Pm 0.780
-d 1.000
-illum 2
-map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
-map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
-map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+# Original Entity — PBR Material Library for PPuertaMetal
 
 newmtl Mat_HerrajesAcero
-Kd 1.0000 1.0000 1.0000
+Kd 0.7686 0.8000 0.8078
 Ka 0.0000 0.0000 0.0000
 Ks 0.6500 0.6500 0.6500
-Ns 527.00
-Pr 0.360
-Pm 0.860
+Ns 607.00
+Pr 0.260
+Pm 0.880
 d 1.000
 illum 2
 map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
 map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
 map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
 
-newmtl Mat_VidrioBlind
-Kd 0.1400 0.2200 0.2500
+newmtl Mat_PuertaAcero
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 447.00
+Pr 0.460
+Pm 0.620
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PuertaModernaARCH_Albedo.png
+map_Pr ../Texturas/Props/T_PuertaModernaARCH_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PuertaModernaARCH_Normal.png
+
+newmtl Mat_PuertaMetal_Bisel
+Kd 0.2000 0.2275 0.2431
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 463.00
+Pr 0.440
+Pm 0.720
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_PuertaMetal_Goma
+Kd 0.1020 0.1216 0.1333
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 735.00
-Pr 0.100
+Ns 271.00
+Pr 0.680
+Pm 0.040
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_VidrioBlind
+Kd 0.1490 0.2392 0.2667
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 751.00
+Pr 0.080
 Pm 0.100
-d 0.450
+d 0.380
 illum 2

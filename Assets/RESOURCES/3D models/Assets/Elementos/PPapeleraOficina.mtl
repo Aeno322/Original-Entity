@@ -1,0 +1,27 @@
+# Original Entity — PBR Material Library for PPapeleraOficina
+
+newmtl Mat_Papelera_Bolsa
+Kd 0.1098 0.1294 0.1412
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 479.00
+Pr 0.420
+Pm 0.020
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_Papelera_Cuerpo
+Kd 0.1882 0.2118 0.2275
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 351.00
+Pr 0.580
+Pm 0.080
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png

@@ -17,6 +17,7 @@ MonoBehaviour:
   description: Fusible compatible con la caja del laboratorio.
   icon: {fileID: 0}
   category: 2
+  authorizationLevel: 0
   weight: 0.5
   size: 1
   stackable: 0

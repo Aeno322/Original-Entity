@@ -1,0 +1,73 @@
+# Original Entity — PBR Material Library for PMonitorSignosVitales
+
+newmtl Mat_VitalMon_Alarm
+Kd 0.4588 0.6510 0.5490
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.6424 0.9114 0.7686
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+
+newmtl Mat_VitalMon_Body
+Kd 0.7843 0.8078 0.8000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 479.00
+Pr 0.420
+Pm 0.140
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LabEquip_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_LabEquip_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_LabEquip_PBR_Normal.png
+
+newmtl Mat_VitalMon_Dark
+Kd 0.1725 0.1961 0.2118
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 399.00
+Pr 0.520
+Pm 0.100
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_VitalMon_IVBag
+Kd 0.7059 0.8000 0.7765
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 671.00
+Pr 0.180
+Pm 0.080
+d 0.520
+illum 2
+
+newmtl Mat_VitalMon_Screen
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.5500 0.8500 0.7200
+Ns 687.00
+Pr 0.160
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_MonitorSignosVitales_Screen.png
+
+newmtl Mat_VitalMon_Steel
+Kd 0.7686 0.8000 0.8078
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 623.00
+Pr 0.240
+Pm 0.880
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png

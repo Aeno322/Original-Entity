@@ -1,0 +1,40 @@
+# Original Entity — PBR Material Library for PSofaCorporativo
+
+newmtl Mat_SofaCorp_BaseOscura
+Kd 0.2078 0.2314 0.2392
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 303.00
+Pr 0.640
+Pm 0.020
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PTelaSilla_Albedo.png
+map_Pr ../Texturas/Props/T_PTelaSilla_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PTelaSilla_Normal.png
+
+newmtl Mat_SofaCorp_CueroGris
+Kd 0.2941 0.3216 0.3294
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 367.00
+Pr 0.560
+Pm 0.020
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PTelaSilla_Albedo.png
+map_Pr ../Texturas/Props/T_PTelaSilla_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PTelaSilla_Normal.png
+
+newmtl Mat_SofaCorp_PatasAcero
+Kd 0.2902 0.3216 0.3373
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 543.00
+Pr 0.340
+Pm 0.820
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png

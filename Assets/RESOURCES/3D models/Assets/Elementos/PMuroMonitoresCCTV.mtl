@@ -1,0 +1,97 @@
+# Original Entity — PBR Material Library for PMuroMonitoresCCTV
+
+newmtl Mat_CCTVWall_Bezel
+Kd 0.2196 0.2510 0.2667
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 431.00
+Pr 0.480
+Pm 0.140
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PPlasticoOscuro_Albedo.png
+map_Pr ../Texturas/Props/T_PPlasticoOscuro_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PPlasticoOscuro_Normal.png
+
+newmtl Mat_CCTVWall_LedGreen
+Kd 0.4588 0.6510 0.5490
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.7341 1.0416 0.8784
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+
+newmtl Mat_CCTVWall_LedRed
+Kd 0.7059 0.2392 0.1961
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 1.2706 0.4306 0.3529
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+
+newmtl Mat_CCTVWall_Scr1
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.5200 0.6800 0.7200
+Ns 687.00
+Pr 0.160
+Pm 0.060
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PComputadora_Screen_CCTV.png
+
+newmtl Mat_CCTVWall_Scr2
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.4800 0.6500 0.6800
+Ns 687.00
+Pr 0.160
+Pm 0.060
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel-1/Texturas/T_B_Monitor_SCADA.png
+
+newmtl Mat_CCTVWall_Scr3
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.5000 0.6600 0.7000
+Ns 687.00
+Pr 0.160
+Pm 0.060
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel-1/Texturas/T_B_Monitor_SCADA_B.png
+
+newmtl Mat_CCTVWall_Scr4
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.4600 0.6400 0.6600
+Ns 687.00
+Pr 0.160
+Pm 0.060
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PComputadora_Screen_SectorB.png
+
+newmtl Mat_CCTVWall_Truss
+Kd 0.2431 0.2745 0.2902
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 463.00
+Pr 0.440
+Pm 0.780
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png

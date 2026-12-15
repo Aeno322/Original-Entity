@@ -5,7 +5,7 @@ namespace OriginalEntity.Interaction
 {
     /// <summary>
     /// Minimal first-person interaction raycaster for Original Entity.
-    /// Press 'F' while looking at an InteractableDoor within reach to open/close it.
+    /// Press 'E' while looking at an InteractableDoor within reach to open/close it.
     /// Follows Art Direction Section 5.1 (minimal #D5DCDA cue only when aiming at interactables).
     /// </summary>
     [DisallowMultipleComponent]
@@ -47,14 +47,14 @@ namespace OriginalEntity.Interaction
 
             if (_focusedDoor != null && IsInteractKeyPressed())
             {
-                _focusedDoor.Interact();
+                _focusedDoor.Toggle();
             }
         }
 
         private static bool IsInteractKeyPressed()
         {
             var kb = Keyboard.current;
-            return kb != null && kb.fKey.wasPressedThisFrame;
+            return kb != null && kb.eKey.wasPressedThisFrame;
         }
 
         private void OnGUI()

@@ -31,6 +31,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         public Vector3 Position;
         public bool RepositionReader;
         public Vector3 ReaderPosition;
+        public float ReaderRotationY;
     }
 
     private sealed class DoorDefinition
@@ -42,6 +43,9 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         public Vector3 KeyPosition;
         public string ExistingKeyObject;
     }
+
+    [Header("Testing")]
+    [SerializeField] private bool unlockAllDoors = false;
 
     [Header("Items")]
     [SerializeField] private ItemDefinition flashlightItem;
@@ -71,7 +75,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         DoorName = "Door_Utility_HVAC",
         ExistingObjectName = "Keycard_Reception",
         Level = 1,
-        Position = new Vector3(11.88f, 1.12f, 9.95f)
+        Position = new Vector3(11.88f, 1.155f, 9.95f)
     };
 
     private static readonly CardDefinition CardCentralStair = new CardDefinition
@@ -83,9 +87,10 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         ReaderLabel = "Lector de escalera central",
         DoorName = "Door_CentralStair",
         Level = 2,
-        Position = new Vector3(22.55f, 0.85f, 13.5f),
+        Position = new Vector3(22.55f, 0.76f, 12.95f),
         RepositionReader = true,
-        ReaderPosition = new Vector3(21.2f, 1.32f, 17.26f)
+        ReaderPosition = new Vector3(21.15f, 1.32f, 17.56f),
+        ReaderRotationY = 0f
     };
 
     private static readonly CardDefinition CardItRoom = new CardDefinition
@@ -97,7 +102,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         ReaderLabel = "Lector de servidores",
         DoorName = "Door_IT_ServerRoom",
         Level = 3,
-        Position = new Vector3(24.54f, 0.85f, 12.19f)
+        Position = new Vector3(24.22f, 0.76f, 12.12f)
     };
 
     private static readonly CardDefinition[] Cards =
@@ -119,17 +124,17 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         new DoorDefinition { Name = "Door_IT_ServerRoom", Label = "Sala de servidores", Mode = AccessMode.CardOnly, Card = CardItRoom },
 
         // One unique physical key per door, spread across the accessible zones.
-        // Keys for rooms are always placed outside the room they open.
-        new DoorDefinition { Name = "Door_Lobby_DoubleN", Label = "Puerta doble norte", Mode = AccessMode.Key, KeyPosition = new Vector3(3.2f, 0.12f, 13.4f) },
-        new DoorDefinition { Name = "Door_Storage", Label = "Almacén", Mode = AccessMode.Key, KeyPosition = new Vector3(11.05f, 0.85f, 9.4f), ExistingKeyObject = "Key_Security" },
-        new DoorDefinition { Name = "Door_Restroom_W", Label = "Baño oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(17.4f, 0.12f, 18.4f) },
-        new DoorDefinition { Name = "Door_Restroom_E", Label = "Baño este", Mode = AccessMode.Key, KeyPosition = new Vector3(21.3f, 0.12f, 18.4f) },
-        new DoorDefinition { Name = "Door_Exec1", Label = "Oficina ejecutiva 1", Mode = AccessMode.Key, KeyPosition = new Vector3(24.54f, 0.85f, 16.09f) },
-        new DoorDefinition { Name = "Door_Exec2_Mercer", Label = "Oficina de Mercer", Mode = AccessMode.Key, KeyPosition = new Vector3(30.94f, 0.85f, 16.09f) },
-        new DoorDefinition { Name = "Door_Conference", Label = "Sala de conferencias", Mode = AccessMode.Key, KeyPosition = new Vector3(29.46f, 0.85f, 10.91f) },
-        new DoorDefinition { Name = "Door_BreakRoom", Label = "Sala de descanso", Mode = AccessMode.Key, KeyPosition = new Vector3(30.94f, 0.85f, 12.19f) },
-        new DoorDefinition { Name = "Door_Records_W", Label = "Archivo oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(23.8f, 0.12f, 8.9f) },
-        new DoorDefinition { Name = "Door_Records_E", Label = "Archivo este", Mode = AccessMode.Key, KeyPosition = new Vector3(32.0f, 0.12f, 8.9f) },
+        // Keys for rooms are always placed outside the room they open, resting cleanly on desks/surfaces.
+        new DoorDefinition { Name = "Door_Lobby_DoubleN", Label = "Puerta doble norte", Mode = AccessMode.Key, KeyPosition = new Vector3(3.20f, 0.02f, 13.40f) },
+        new DoorDefinition { Name = "Door_Storage", Label = "Almacén", Mode = AccessMode.Key, KeyPosition = new Vector3(11.88f, 1.155f, 9.25f), ExistingKeyObject = "Key_Security" },
+        new DoorDefinition { Name = "Door_Restroom_W", Label = "Baño oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(17.40f, 0.02f, 18.40f) },
+        new DoorDefinition { Name = "Door_Restroom_E", Label = "Baño este", Mode = AccessMode.Key, KeyPosition = new Vector3(21.30f, 0.02f, 18.40f) },
+        new DoorDefinition { Name = "Door_Exec1", Label = "Oficina ejecutiva 1", Mode = AccessMode.Key, KeyPosition = new Vector3(24.22f, 0.76f, 15.95f) },
+        new DoorDefinition { Name = "Door_Exec2_Mercer", Label = "Oficina de Mercer", Mode = AccessMode.Key, KeyPosition = new Vector3(30.62f, 0.76f, 15.95f) },
+        new DoorDefinition { Name = "Door_Conference", Label = "Sala de conferencias", Mode = AccessMode.Key, KeyPosition = new Vector3(29.35f, 0.76f, 11.08f) },
+        new DoorDefinition { Name = "Door_BreakRoom", Label = "Sala de descanso", Mode = AccessMode.Key, KeyPosition = new Vector3(31.18f, 0.76f, 12.05f) },
+        new DoorDefinition { Name = "Door_Records_W", Label = "Archivo oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(23.80f, 0.02f, 8.90f) },
+        new DoorDefinition { Name = "Door_Records_E", Label = "Archivo este", Mode = AccessMode.Key, KeyPosition = new Vector3(32.00f, 0.02f, 8.90f) },
 
         // Bathroom stalls are intentionally excluded from the key system.
         new DoorDefinition { Name = "Door_Stall_Men", Label = "Cubículo de baño", Mode = AccessMode.Free },
@@ -293,7 +298,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         target.name = objectName;
         target.SetActive(true);
         target.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, 25f, 0f));
-        target.transform.localScale = Vector3.one * (isKey ? 1.4f : 1.25f);
+        target.transform.localScale = Vector3.one * (isKey ? 1.0f : 1.08f);
 
         ConfigurePickup(target, definition, colliderSize);
     }
@@ -367,6 +372,12 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             if (door == null)
                 continue;
 
+            if (unlockAllDoors)
+            {
+                door.ConfigureFree(definition.Label);
+                continue;
+            }
+
             switch (definition.Mode)
             {
                 case AccessMode.Free:
@@ -406,7 +417,9 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             // Some authored readers sit in an unrelated part of the level. Move
             // them next to the door they actually control so proximity is meaningful.
             if (card.RepositionReader)
-                reader.transform.position = card.ReaderPosition;
+            {
+                reader.transform.SetPositionAndRotation(card.ReaderPosition, Quaternion.Euler(0f, card.ReaderRotationY, 0f));
+            }
 
             if (reader.GetComponent<Collider>() == null)
             {

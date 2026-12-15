@@ -192,16 +192,56 @@ namespace Bodycam.EditorTools
 
         private static void CreateValidationScene()
         {
+            OriginalEntityGfxPipeline.ConfigureProjectTextures();
+            const string testRoot = "Assets/Generated/TestScenes";
+            const string matFolder = testRoot + "/Materials";
+            const string maskFolder = testRoot + "/Textures";
+            const string probeFolder = testRoot + "/Probes";
+            OriginalEntityGfxPipeline.EnsureDir(testRoot);
+            OriginalEntityGfxPipeline.EnsureDir(matFolder);
+            OriginalEntityGfxPipeline.EnsureDir(maskFolder);
+            OriginalEntityGfxPipeline.EnsureDir(probeFolder);
+
+            string matTex = OriginalEntityGfxPipeline.Assets3DRoot + "/Texturas/Materiales";
+            Material matBase = OriginalEntityGfxPipeline.CreateOrUpdateUrpMaterial(
+                $"{matFolder}/Mat_BodycamTest_Base.mat", "Mat_BodycamTest_Base",
+                Color.white, 0.0f, 0.30f, 1f, Color.black,
+                $"{matTex}/T_DevGrid_ARCH_Base.png", null, maskFolder);
+            Material matMetalRamp = OriginalEntityGfxPipeline.CreateOrUpdateUrpMaterial(
+                $"{matFolder}/Mat_BodycamTest_MetalRamp.mat", "Mat_BodycamTest_MetalRamp",
+                Color.white, 0.55f, 0.48f, 1f, Color.black,
+                $"{matTex}/T_DevGrid_ARCH_Power.png", null, maskFolder);
+            Material matHazard = OriginalEntityGfxPipeline.CreateOrUpdateUrpMaterial(
+                $"{matFolder}/Mat_BodycamTest_Hazard.mat", "Mat_BodycamTest_Hazard",
+                Color.white, 0.05f, 0.35f, 1f, Color.black,
+                $"{matTex}/T_DevGrid_ARCH_Hazard.png", null, maskFolder);
+            Material matInteract = OriginalEntityGfxPipeline.CreateOrUpdateUrpMaterial(
+                $"{matFolder}/Mat_BodycamTest_Interact.mat", "Mat_BodycamTest_Interact",
+                Color.white, 0.05f, 0.35f, 1f, Color.black,
+                $"{matTex}/T_DevGrid_ARCH_Interact.png", null, maskFolder);
+
+            void SetMat(GameObject go, Material m)
+            {
+                if (go != null && m != null && go.TryGetComponent<MeshRenderer>(out var mr))
+                    mr.sharedMaterial = m;
+            }
+
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.18f, 0.19f, 0.22f);
+            RenderSettings.skybox = null;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = OriginalEntityGfxPipeline.Hex("#4C5A62");
+            RenderSettings.ambientEquatorColor = OriginalEntityGfxPipeline.Hex("#3E4A50");
+            RenderSettings.ambientGroundColor = OriginalEntityGfxPipeline.Hex("#2A3236");
+            RenderSettings.fog = false;
 
             GameObject lightObject = new GameObject("TEST_DirectionalLight");
             Light directional = lightObject.AddComponent<Light>();
             directional.type = LightType.Directional;
-            directional.intensity = 1.1f;
-            directional.color = new Color(1f, 0.96f, 0.9f);
+            directional.intensity = 1.65f;
+            directional.color = OriginalEntityGfxPipeline.Hex("#D8DCD6");
+            directional.shadows = LightShadows.Soft;
+            directional.shadowStrength = 0.80f;
             lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
 
             GameObject environment = new GameObject("TEST_Environment");
@@ -209,37 +249,91 @@ namespace Bodycam.EditorTools
             GameObject floor = CreateCube("TEST_Floor", environment.transform,
                 new Vector3(0f, -0.1f, 8f), new Vector3(24f, 0.2f, 34f), Quaternion.identity);
             AddSurface(floor, SurfaceType.Concrete);
+            SetMat(floor, matBase);
 
             GameObject backWall = CreateCube("TEST_BackWall", environment.transform,
                 new Vector3(0f, 1.5f, 25f), new Vector3(24f, 3f, 0.4f), Quaternion.identity);
             AddSurface(backWall, SurfaceType.Concrete);
+            SetMat(backWall, matBase);
 
-            CreateCube("TEST_SideWallLeft", environment.transform,
-                new Vector3(-12f, 1.5f, 8f), new Vector3(0.4f, 3f, 34f), Quaternion.identity);
-            CreateCube("TEST_SideWallRight", environment.transform,
-                new Vector3(12f, 1.5f, 8f), new Vector3(0.4f, 3f, 34f), Quaternion.identity);
+            // Close south drop-off at Z=-9 so player cannot walk off into the void
+            GameObject frontWall = CreateCube("TEST_FrontWall", environment.transform,
+                new Vector3(0f, 1.5f, -9f), new Vector3(24f, 3f, 0.4f), Quaternion.identity);
+            AddSurface(frontWall, SurfaceType.Concrete);
+            SetMat(frontWall, matBase);
+
+            SetMat(CreateCube("TEST_SideWallLeft", environment.transform,
+                new Vector3(-12f, 1.5f, 8f), new Vector3(0.4f, 3f, 34f), Quaternion.identity), matBase);
+            SetMat(CreateCube("TEST_SideWallRight", environment.transform,
+                new Vector3(12f, 1.5f, 8f), new Vector3(0.4f, 3f, 34f), Quaternion.identity), matBase);
 
             // Ramp inside the 45 degree slope limit.
             GameObject ramp = CreateCube("TEST_Ramp", environment.transform,
                 new Vector3(5.5f, 0.62f, 7f), new Vector3(4f, 0.2f, 8f),
                 Quaternion.Euler(-12f, 0f, 0f));
             AddSurface(ramp, SurfaceType.Metal);
+            SetMat(ramp, matMetalRamp);
 
             // Low tunnel: standing height is blocked, crouch passes underneath.
-            CreateCube("TEST_LowCeiling", environment.transform,
-                new Vector3(-6f, 1.68f, 7f), new Vector3(3.5f, 0.2f, 6f), Quaternion.identity);
-            CreateCube("TEST_LowCeilingSupportL", environment.transform,
-                new Vector3(-7.8f, 0.85f, 7f), new Vector3(0.2f, 1.7f, 6f), Quaternion.identity);
-            CreateCube("TEST_LowCeilingSupportR", environment.transform,
-                new Vector3(-4.2f, 0.85f, 7f), new Vector3(0.2f, 1.7f, 6f), Quaternion.identity);
+            SetMat(CreateCube("TEST_LowCeiling", environment.transform,
+                new Vector3(-6f, 1.68f, 7f), new Vector3(3.5f, 0.2f, 6f), Quaternion.identity), matHazard);
+            SetMat(CreateCube("TEST_LowCeilingSupportL", environment.transform,
+                new Vector3(-7.8f, 0.85f, 7f), new Vector3(0.2f, 1.7f, 6f), Quaternion.identity), matBase);
+            SetMat(CreateCube("TEST_LowCeilingSupportR", environment.transform,
+                new Vector3(-4.2f, 0.85f, 7f), new Vector3(0.2f, 1.7f, 6f), Quaternion.identity), matBase);
 
-            // Step stack (0.22 m per step, below the 0.3 m step offset).
-            CreateStep("TEST_Step1", environment.transform, new Vector3(7f, 0.11f, 2f), 0.22f);
-            CreateStep("TEST_Step2", environment.transform, new Vector3(7f, 0.22f, 2.5f), 0.44f);
-            CreateStep("TEST_Step3", environment.transform, new Vector3(7f, 0.33f, 3f), 0.66f);
+            // Step stack moved to X=9.0 (clear of TEST_Ramp!) — 0.22 m per step, below 0.3 m step offset.
+            SetMat(CreateStep("TEST_Step1", environment.transform, new Vector3(9f, 0.11f, 2f), 0.22f), matBase);
+            SetMat(CreateStep("TEST_Step2", environment.transform, new Vector3(9f, 0.22f, 2.5f), 0.44f), matBase);
+            SetMat(CreateStep("TEST_Step3", environment.transform, new Vector3(9f, 0.33f, 3f), 0.66f), matBase);
 
-            CreateCube("TEST_Obstacle", environment.transform,
-                new Vector3(3.5f, 0.5f, 4f), new Vector3(1f, 1f, 1f), Quaternion.identity);
+            SetMat(CreateCube("TEST_Obstacle", environment.transform,
+                new Vector3(1.5f, 0.5f, 4f), new Vector3(1f, 1f, 1f), Quaternion.identity), matInteract);
+
+            // Global ACES Post-Processing Volume
+            var volGo = new GameObject("TEST_GlobalVolume_ACES");
+            volGo.transform.SetParent(environment.transform, false);
+            var vol = volGo.AddComponent<Volume>();
+            vol.isGlobal = true;
+            vol.priority = 1f;
+            vol.sharedProfile = OriginalEntityGfxPipeline.CreateOrUpdateVolumeProfile(
+                $"{testRoot}/BodycamTest_PostProcessProfile.asset",
+                saturation: -10f, contrast: 6f, bloomThreshold: 1.15f, bloomIntensity: 0.20f,
+                filmGrainIntensity: 0.08f, vignetteIntensity: 0.12f, postExposure: 0.55f);
+
+            // ReflectionProbes
+            var probesRoot = new GameObject("TEST_ReflectionProbes").transform;
+            probesRoot.SetParent(environment.transform, false);
+            OriginalEntityGfxPipeline.CreateReflectionProbe(probesRoot, "RP_BodycamTest_Main", new Vector3(0f, 1.8f, 6f), new Vector3(24f, 6f, 34f), 128);
+
+            // Reference A.R.C.H. scale props along walls
+            var refProps = new GameObject("TEST_ReferenceProps").transform;
+            refProps.SetParent(environment.transform, false);
+            void PlaceRefProp(string relObj, string pName, Vector3 pos, float rotY)
+            {
+                string objPath = $"{OriginalEntityGfxPipeline.Assets3DRoot}/{relObj}";
+                var src = AssetDatabase.LoadAssetAtPath<GameObject>(objPath);
+                if (src == null) return;
+                var mtlMats = OriginalEntityGfxPipeline.BuildMaterialsFromMtl(System.IO.Path.ChangeExtension(objPath, ".mtl"), matFolder, maskFolder);
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(src, refProps);
+                inst.name = pName;
+                inst.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, rotY, 0f));
+                foreach (var mr in inst.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    var cur = mr.sharedMaterials;
+                    for (int i = 0; i < cur.Length; i++)
+                    {
+                        string k = cur[i] != null ? cur[i].name : "";
+                        if (mtlMats.TryGetValue(k, out var m)) cur[i] = m;
+                    }
+                    mr.sharedMaterials = cur;
+                }
+            }
+            PlaceRefProp("Elementos/PExtintorGabinete.obj", "TEST_Prop_Extinguisher", new Vector3(-11.4f, 0f, 3f), 90f);
+            PlaceRefProp("Elementos/PTableroElectrico.obj", "TEST_Prop_BreakerPanel", new Vector3(11.65f, 1.4f, 6f), 270f);
+            PlaceRefProp("Elementos/PLuzEmergenciaExit.obj", "TEST_Prop_ExitSign", new Vector3(0f, 2.5f, 24.72f), 180f);
+
+            OriginalEntityGfxPipeline.BakeProbesIfPossible(probesRoot, probeFolder);
 
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             if (prefab == null)
@@ -269,10 +363,11 @@ namespace Bodycam.EditorTools
             return cube;
         }
 
-        private static void CreateStep(string name, Transform parent, Vector3 position, float height)
+        private static GameObject CreateStep(string name, Transform parent, Vector3 position, float height)
         {
             GameObject step = CreateCube(name, parent, position, new Vector3(2f, height, 0.5f), Quaternion.identity);
             AddSurface(step, SurfaceType.Concrete);
+            return step;
         }
 
         private static void AddSurface(GameObject target, SurfaceType type)

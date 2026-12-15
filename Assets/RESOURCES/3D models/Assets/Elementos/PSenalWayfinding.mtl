@@ -1,0 +1,50 @@
+# Original Entity — PBR Material Library for PSenalWayfinding
+
+newmtl Mat_Wayfinding_Bolt
+Kd 0.6902 0.7216 0.7294
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 591.00
+Pr 0.280
+Pm 0.880
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_Wayfinding_EdgeGlow
+Kd 0.8353 0.8627 0.8549
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.4594 0.4745 0.4702
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+
+newmtl Mat_Wayfinding_Face
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.1400 0.1600 0.1600
+Ns 535.00
+Pr 0.350
+Pm 0.100
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel0/Texturas/T_Sign_Wayfinding_Atlas.png
+
+newmtl Mat_Wayfinding_Frame
+Kd 0.3059 0.3373 0.3529
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 463.00
+Pr 0.440
+Pm 0.720
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png

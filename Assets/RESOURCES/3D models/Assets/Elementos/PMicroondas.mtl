@@ -1,52 +1,62 @@
-# Original Entity - Hand-Crafted PBR Material Library
+# Original Entity — PBR Material Library (PMicroondas)
 
-newmtl Mat_MicroCuerpo
-Kd 0.5600 0.5900 0.6100
+newmtl Mat_Microondas_Cuerpo
+Kd 0.5882 0.6118 0.6275
 Ka 0.0000 0.0000 0.0000
 Ks 0.6500 0.6500 0.6500
-Ns 527.00
-Pr 0.360
-Pm 0.680
+Ns 543.00
+Pr 0.340
+Pm 0.700
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png
 
-newmtl Mat_MicroOscuro
-Kd 0.1300 0.1500 0.1700
-Ka 0.0000 0.0000 0.0000
-Ks 0.2500 0.2500 0.2500
-Ns 455.00
-Pr 0.450
-Pm 0.120
-d 1.000
-illum 2
-
-newmtl Mat_MicroVidrio
-Kd 0.0800 0.1000 0.1100
-Ka 0.0000 0.0000 0.0000
-Ks 0.2500 0.2500 0.2500
-Ns 735.00
-Pr 0.100
-Pm 0.200
-d 1.000
-illum 2
-
-newmtl Mat_MicroDisplay
-Kd 0.2400 0.5600 0.4200
-Ka 0.0000 0.0000 0.0000
-Ks 0.2500 0.2500 0.2500
-Ke 0.1440 0.3360 0.2520
-Ns 615.00
-Pr 0.250
-Pm 0.050
-d 1.000
-illum 2
-
-newmtl Mat_MicroBotones
-Kd 0.2400 0.2700 0.2900
+newmtl Mat_Microondas_Oscuro
+Kd 0.1412 0.1647 0.1804
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
 Ns 431.00
 Pr 0.480
+Pm 0.140
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png
+
+newmtl Mat_Microondas_Vidrio
+Kd 0.0863 0.1098 0.1176
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 751.00
+Pr 0.080
+Pm 0.200
+d 1.000
+illum 2
+
+newmtl Mat_Microondas_Display
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.3500 0.7200 0.5600
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_Incubadora_Display.png
+
+newmtl Mat_Microondas_Botones
+Kd 0.2353 0.2588 0.2745
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 415.00
+Pr 0.500
 Pm 0.100
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png

@@ -1,0 +1,61 @@
+# Original Entity — PBR Material Library for PMarcoFotoPersonal_Intacta
+
+newmtl Mat_FotoFrame_Intacta_BaseWood
+Kd 0.2824 0.2588 0.2431
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 319.00
+Pr 0.620
+Pm 0.000
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_PMaderaOficina_Albedo.png
+map_Pr ../Texturas/Props/T_PMaderaOficina_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_PMaderaOficina_Normal.png
+
+newmtl Mat_FotoFrame_Intacta_Glass
+Kd 0.7843 0.8392 0.8471
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 767.00
+Pr 0.060
+Pm 0.080
+d 0.160
+illum 2
+
+newmtl Mat_FotoFrame_Intacta_Metal
+Kd 0.2275 0.2510 0.2667
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 495.00
+Pr 0.400
+Pm 0.650
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_FotoFrame_Intacta_Plaque
+Kd 0.6510 0.5647 0.3529
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 543.00
+Pr 0.340
+Pm 0.780
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
+
+newmtl Mat_FotoMercer_Intacta_Photo
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ns 623.00
+Pr 0.240
+Pm 0.020
+d 1.000
+illum 2
+map_Kd ../../Maps/Nivel0/Texturas/T_FotoPersonal_Mercer_Intacta.png

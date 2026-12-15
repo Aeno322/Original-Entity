@@ -71,9 +71,10 @@ namespace OriginalEntity.Interaction
             return isOpen ? "[E] Cerrar" : "[E] Abrir";
         }
 
-        public void Configure(bool locked, float startAngle, float direction)
+        public void Configure(bool locked, float startAngle, float direction, float maxOpenAngle = 92f)
         {
             isLocked = locked;
+            openAngle = maxOpenAngle > 1f ? maxOpenAngle : 92f;
             swingDirection = direction >= 0f ? 1f : -1f;
             initialAngle = startAngle;
             isOpen = Mathf.Abs(startAngle) > 45f;

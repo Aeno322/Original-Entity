@@ -1,37 +1,43 @@
-# Original Entity - Hand-Crafted PBR Material Library
+# Original Entity — PBR Material Library (PCafetera)
 
 newmtl Mat_CafeteraPlastico
-Kd 0.1500 0.1700 0.1900
+Kd 0.1569 0.1804 0.1961
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ns 463.00
-Pr 0.440
+Ns 447.00
+Pr 0.460
 Pm 0.080
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png
 
 newmtl Mat_CafeteraAcero
-Kd 0.6800 0.7100 0.7300
+Kd 0.6980 0.7294 0.7373
 Ka 0.0000 0.0000 0.0000
 Ks 0.6500 0.6500 0.6500
-Ns 591.00
-Pr 0.280
-Pm 0.820
+Ns 607.00
+Pr 0.260
+Pm 0.840
 d 1.000
 illum 2
+map_Kd ../Texturas/Props/T_SanitariosCafeteria_PBR_Albedo.png
+map_Pr ../Texturas/Props/T_SanitariosCafeteria_PBR_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Props/T_SanitariosCafeteria_PBR_Normal.png
 
 newmtl Mat_VidrioCafetera
-Kd 0.7400 0.7800 0.8000
+Kd 0.7373 0.7843 0.8000
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
 Ns 751.00
 Pr 0.080
 Pm 0.050
-d 0.380
+d 0.360
 illum 2
 
 newmtl Mat_CafeOscuro
-Kd 0.1200 0.0700 0.0400
+Kd 0.1176 0.0706 0.0431
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
 Ns 703.00
@@ -41,12 +47,12 @@ d 1.000
 illum 2
 
 newmtl Mat_LedRojoCafe
-Kd 0.8200 0.1800 0.1400
+Kd 0.7059 0.2392 0.1961
 Ka 0.0000 0.0000 0.0000
 Ks 0.2500 0.2500 0.2500
-Ke 0.9840 0.2160 0.1680
-Ns 575.00
-Pr 0.300
+Ke 0.9500 0.2400 0.1800
+Ns 591.00
+Pr 0.280
 Pm 0.000
 d 1.000
 illum 2

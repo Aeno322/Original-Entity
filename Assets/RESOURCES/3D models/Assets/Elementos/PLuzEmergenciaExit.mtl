@@ -1,0 +1,50 @@
+# Original Entity — PBR Material Library for PLuzEmergenciaExit
+
+newmtl Mat_Exit_FaceEmissive
+Kd 1.0000 1.0000 1.0000
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 0.7500 1.1500 0.9200
+Ns 639.00
+Pr 0.220
+Pm 0.050
+d 1.000
+illum 2
+map_Kd ../Texturas/Props/T_LuzEmergenciaExit_Face.png
+
+newmtl Mat_Exit_Housing
+Kd 0.2902 0.3216 0.3373
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 455.00
+Pr 0.450
+Pm 0.680
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_2MuroMetal_Albedo.png
+map_Pr ../Texturas/Materiales/T_2MuroMetal_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_2MuroMetal_Normal.png
+
+newmtl Mat_Exit_SpotLens
+Kd 0.8627 0.8980 0.8902
+Ka 0.0000 0.0000 0.0000
+Ks 0.2500 0.2500 0.2500
+Ke 1.3804 1.4369 1.4243
+Ns 655.00
+Pr 0.200
+Pm 0.050
+d 1.000
+illum 2
+
+newmtl Mat_Exit_Trim
+Kd 0.6588 0.6902 0.6980
+Ka 0.0000 0.0000 0.0000
+Ks 0.6500 0.6500 0.6500
+Ns 543.00
+Pr 0.340
+Pm 0.820
+d 1.000
+illum 2
+map_Kd ../Texturas/Materiales/T_0MarcoMetalico_Albedo.png
+map_Pr ../Texturas/Materiales/T_0MarcoMetalico_Roughness.png
+map_Bump -bm 1.000 ../Texturas/Materiales/T_0MarcoMetalico_Normal.png
