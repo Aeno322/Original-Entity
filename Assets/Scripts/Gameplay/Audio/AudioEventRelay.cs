@@ -21,6 +21,19 @@ public sealed class AudioEventRelay : MonoBehaviour
     [Header("Mix")]
     [SerializeField, Range(0f, 1f)] private float volume = 0.8f;
 
+    public void Configure(AudioClip pickup, AudioClip drop, AudioClip open, AudioClip close,
+        AudioClip denied, AudioClip sensorClip, AudioClip alarmClip, AudioClip objectiveClip)
+    {
+        itemPickup = pickup;
+        itemDrop = drop;
+        doorOpen = open;
+        doorClose = close;
+        accessDenied = denied;
+        sensor = sensorClip;
+        alarm = alarmClip;
+        objectiveCompleted = objectiveClip;
+    }
+
     private void OnEnable()
     {
         GameplayEvents.ItemPickedUp += OnItemPickedUp;

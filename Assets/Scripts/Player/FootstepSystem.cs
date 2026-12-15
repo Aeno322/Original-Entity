@@ -59,6 +59,22 @@ namespace Bodycam.Player
 
         private float _distanceSinceStep;
 
+        public void ConfigureDefaultClips(AudioClip concrete, AudioClip wood, AudioClip metal)
+        {
+            defaultWalkClips = concrete != null ? new[] { concrete } : Array.Empty<AudioClip>();
+            defaultRunClips = defaultWalkClips;
+            defaultCrouchClips = defaultWalkClips;
+            surfaceSets = new[]
+            {
+                new SurfaceFootstepSet { surface = SurfaceType.Concrete, walkClips = Clips(concrete), runClips = Clips(concrete), crouchClips = Clips(concrete) },
+                new SurfaceFootstepSet { surface = SurfaceType.Tiles, walkClips = Clips(concrete), runClips = Clips(concrete), crouchClips = Clips(concrete) },
+                new SurfaceFootstepSet { surface = SurfaceType.Wood, walkClips = Clips(wood), runClips = Clips(wood), crouchClips = Clips(wood) },
+                new SurfaceFootstepSet { surface = SurfaceType.Metal, walkClips = Clips(metal), runClips = Clips(metal), crouchClips = Clips(metal) }
+            };
+        }
+
+        private static AudioClip[] Clips(AudioClip clip) => clip != null ? new[] { clip } : Array.Empty<AudioClip>();
+
         /// <summary>Raised whenever a footstep is played, with the detected surface.</summary>
         public event Action<SurfaceType> FootstepPlayed;
 

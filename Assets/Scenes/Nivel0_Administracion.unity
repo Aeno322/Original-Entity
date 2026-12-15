@@ -14943,6 +14943,15 @@ MonoBehaviour:
   doorCloseClip: {fileID: 8300000, guid: 7d203c6a9bf5b6b9da1ba5cce688f48c, type: 3}
   doorLockedClip: {fileID: 8300000, guid: 8f032c245ff08fa858ef27fdb9f28011, type: 3}
   doorUnlockClip: {fileID: 8300000, guid: 226321440cfb38dc49e54c606ceddb7a, type: 3}
+  pickupClip: {fileID: 8300000, guid: b150d5138024139c3b784614e69996e1, type: 3}
+  concreteFootstep: {fileID: 8300000, guid: b87db96c0aac2c735845d7621aaed5ae, type: 3}
+  woodFootstep: {fileID: 8300000, guid: eef5262f8cc14d3db85a7cf103c4aca1, type: 3}
+  metalFootstep: {fileID: 8300000, guid: 53f4bc273138662a5bb5076839ee27fc, type: 3}
+  jumpClip: {fileID: 8300000, guid: 2b89e1243a0b3d80aa1ed10458a69301, type: 3}
+  alarmClip: {fileID: 8300000, guid: 761deaf83c11308f293aac1f45244035, type: 3}
+  ambientClip: {fileID: 8300000, guid: 9c455dd55550281ebae6fdaed7ebf113, type: 3}
+  sensorClip: {fileID: 8300000, guid: 26595d86582dce8978e1306a1088e2f2, type: 3}
+  objectiveClip: {fileID: 8300000, guid: 226321440cfb38dc49e54c606ceddb7a, type: 3}
 --- !u!114 &1277283548
 MonoBehaviour:
   m_ObjectHideFlags: 0

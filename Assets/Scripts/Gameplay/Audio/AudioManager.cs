@@ -66,6 +66,26 @@ namespace Bodycam.Gameplay
             }
         }
 
+        public void ConfigureAmbient(AudioClip clip, float volume = 0.6f)
+        {
+            ambientClip = clip;
+            ambientVolume = Mathf.Clamp01(volume);
+            if (ambientSource == null)
+            {
+                GameObject ambient = new GameObject("AmbientAudio");
+                ambient.transform.SetParent(transform, false);
+                ambientSource = ambient.AddComponent<AudioSource>();
+                ambientSource.spatialBlend = 0f;
+                ambientSource.playOnAwake = false;
+            }
+
+            ambientSource.clip = ambientClip;
+            ambientSource.loop = true;
+            ambientSource.volume = ambientVolume * masterVolume;
+            if (ambientClip != null && !ambientSource.isPlaying)
+                ambientSource.Play();
+        }
+
         private void OnDestroy()
         {
             if (Instance == this)

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Bodycam.Gameplay;
+using Bodycam.Player;
 using OriginalEntity.Interaction;
 using UnityEngine;
 
@@ -60,6 +61,15 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
     [SerializeField] private AudioClip doorCloseClip;
     [SerializeField] private AudioClip doorLockedClip;
     [SerializeField] private AudioClip doorUnlockClip;
+    [SerializeField] private AudioClip pickupClip;
+    [SerializeField] private AudioClip concreteFootstep;
+    [SerializeField] private AudioClip woodFootstep;
+    [SerializeField] private AudioClip metalFootstep;
+    [SerializeField] private AudioClip jumpClip;
+    [SerializeField] private AudioClip alarmClip;
+    [SerializeField] private AudioClip ambientClip;
+    [SerializeField] private AudioClip sensorClip;
+    [SerializeField] private AudioClip objectiveClip;
 
     // ------------------------------------------------------------------
     // Credential map. Each card is valid on exactly one reader and each key
@@ -153,6 +163,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
 
     private void Awake()
     {
+        SetupAudio();
         EnsurePlayerSystems();
 
         if (GetComponent<PlayerInteractor>() is PlayerInteractor legacyInteractor)
@@ -167,6 +178,27 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         SetupReaders();
         SetupAccessItems();
         SetupComputers();
+    }
+
+    private void SetupAudio()
+    {
+        AudioManager manager = FindFirstObjectByType<AudioManager>();
+        if (manager == null)
+            manager = new GameObject("GameplayAudioManager").AddComponent<AudioManager>();
+        manager.ConfigureAmbient(ambientClip);
+
+        AudioEventRelay relay = manager.GetComponent<AudioEventRelay>();
+        if (relay == null)
+            relay = manager.gameObject.AddComponent<AudioEventRelay>();
+        relay.Configure(pickupClip, pickupClip, doorOpenClip, doorCloseClip,
+            null, sensorClip, alarmClip, objectiveClip);
+
+        FootstepSystem footsteps = GetComponent<FootstepSystem>();
+        if (footsteps != null)
+            footsteps.ConfigureDefaultClips(concreteFootstep, woodFootstep, metalFootstep);
+        PlayerJump jump = GetComponent<PlayerJump>();
+        if (jump != null)
+            jump.ConfigureAudio(jumpClip);
     }
 
     private void OnDestroy()
@@ -397,7 +429,9 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
 
         InteractableDoor[] doors = FindObjectsByType<InteractableDoor>(FindObjectsSortMode.None);
         for (int i = 0; i < doors.Length; i++)
-            doors[i].ConfigureAudio(doorOpenClip, doorCloseClip, doorLockedClip, doorUnlockClip);
+            // AudioEventRelay plays the open/close events so these don't double
+            // with a local AudioSource on every door. Keep lock feedback local.
+            doors[i].ConfigureAudio(null, null, doorLockedClip, doorUnlockClip);
     }
 
     private void SetupReaders()

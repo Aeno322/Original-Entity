@@ -23,6 +23,8 @@ namespace Bodycam.Player
         [Tooltip("Grace period after leaving a ledge during which a jump is still allowed.")]
         [SerializeField, Min(0f)] private float coyoteTime = 0.1f;
         [SerializeField, Min(0f)] private float jumpCooldown = 0.12f;
+        [SerializeField] private AudioClip jumpClip;
+        private AudioSource _audioSource;
 
         private float _jumpBufferedAt = -100f;
         private float _lastGroundedAt = -100f;
@@ -32,6 +34,7 @@ namespace Bodycam.Player
         private void Awake()
         {
             ResolveReferences();
+            _audioSource = GetComponent<AudioSource>();
         }
 
         private void Update()
@@ -72,7 +75,11 @@ namespace Bodycam.Player
             _lastJumpAt = Time.time;
             _jumpBufferedAt = -100f;
             _hasJumpedSinceGrounded = true;
+            if (jumpClip != null && _audioSource != null)
+                _audioSource.PlayOneShot(jumpClip, 0.55f);
         }
+
+        public void ConfigureAudio(AudioClip clip) => jumpClip = clip;
 
         private void ResolveReferences()
         {
