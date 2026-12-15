@@ -481,6 +481,13 @@ namespace Bodycam.Gameplay
         /// <summary>Allows scenes without a PowerManager to use the terminal.</summary>
         public void SetRequiresPower(bool value) => requiresPower = value;
 
+        /// <summary>Sets the circuit id used by section level power change events.</summary>
+        public void SetCircuitId(string value)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+                circuitId = value;
+        }
+
         public void Configure(VirtualFileSystem system, string id, bool startLocked, string pass)
         {
             fileSystem = system ?? new VirtualFileSystem();

@@ -18,6 +18,7 @@ namespace Bodycam.Gameplay
         private readonly List<InteractionAction> _actions = new List<InteractionAction>(3);
         private Collider[] _colliders;
         private Renderer[] _renderers;
+        private Light[] _lights;
         private Rigidbody _rigidbody;
         private UniqueId _uniqueId;
         private bool _collected;
@@ -33,6 +34,7 @@ namespace Bodycam.Gameplay
             _uniqueId = GetComponent<UniqueId>();
             _colliders = GetComponentsInChildren<Collider>(true);
             _renderers = GetComponentsInChildren<Renderer>(true);
+            _lights = GetComponentsInChildren<Light>(true);
             _rigidbody = GetComponent<Rigidbody>();
         }
 
@@ -44,6 +46,7 @@ namespace Bodycam.Gameplay
             definition = itemDefinition;
             quantity = Mathf.Max(1, amount);
             _collected = false;
+            _lights = GetComponentsInChildren<Light>(true);
             SetWorldVisible(true);
         }
 
@@ -140,6 +143,15 @@ namespace Bodycam.Gameplay
                 {
                     if (_renderers[i] != null)
                         _renderers[i].enabled = visible;
+                }
+            }
+
+            if (_lights != null)
+            {
+                for (int i = 0; i < _lights.Length; i++)
+                {
+                    if (_lights[i] != null)
+                        _lights[i].enabled = visible;
                 }
             }
         }

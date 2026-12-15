@@ -278,6 +278,8 @@ namespace Bodycam.Gameplay
             for (int i = 0; i < lights.Length; i++)
             {
                 Light light = lights[i];
+                if (light != null && light.name == "IdentificationGlow")
+                    continue; // Keep tiny access-item markers readable during an outage.
                 if (light == null || !_capturedLights.Add(light))
                     continue;
                 _lightSnapshots.Add(new LightSnapshot

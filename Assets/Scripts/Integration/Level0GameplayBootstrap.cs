@@ -133,18 +133,18 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         new DoorDefinition { Name = "Door_CentralStair", Label = "Escalera central", Mode = AccessMode.CardOnly, Card = CardCentralStair },
         new DoorDefinition { Name = "Door_IT_ServerRoom", Label = "Sala de servidores", Mode = AccessMode.CardOnly, Card = CardItRoom },
 
-        // One unique physical key per door, spread across the accessible zones.
-        // Keys for rooms are always placed outside the room they open, resting cleanly on desks/surfaces.
+        // One unique key per access-controlled door. Two are hidden in corridors;
+        // the rest are hidden in rooms the player can already enter.
         new DoorDefinition { Name = "Door_Lobby_DoubleN", Label = "Puerta doble norte", Mode = AccessMode.Key, KeyPosition = new Vector3(3.20f, 0.02f, 13.40f) },
-        new DoorDefinition { Name = "Door_Storage", Label = "Almacén", Mode = AccessMode.Key, KeyPosition = new Vector3(11.88f, 1.155f, 9.25f), ExistingKeyObject = "Key_Security" },
-        new DoorDefinition { Name = "Door_Restroom_W", Label = "Baño oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(17.40f, 0.02f, 18.40f) },
-        new DoorDefinition { Name = "Door_Restroom_E", Label = "Baño este", Mode = AccessMode.Key, KeyPosition = new Vector3(21.30f, 0.02f, 18.40f) },
-        new DoorDefinition { Name = "Door_Exec1", Label = "Oficina ejecutiva 1", Mode = AccessMode.Key, KeyPosition = new Vector3(24.22f, 0.76f, 15.95f) },
-        new DoorDefinition { Name = "Door_Exec2_Mercer", Label = "Oficina de Mercer", Mode = AccessMode.Key, KeyPosition = new Vector3(30.62f, 0.76f, 15.95f) },
-        new DoorDefinition { Name = "Door_Conference", Label = "Sala de conferencias", Mode = AccessMode.Key, KeyPosition = new Vector3(29.35f, 0.76f, 11.08f) },
-        new DoorDefinition { Name = "Door_BreakRoom", Label = "Sala de descanso", Mode = AccessMode.Key, KeyPosition = new Vector3(31.18f, 0.76f, 12.05f) },
-        new DoorDefinition { Name = "Door_Records_W", Label = "Archivo oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(23.80f, 0.02f, 8.90f) },
-        new DoorDefinition { Name = "Door_Records_E", Label = "Archivo este", Mode = AccessMode.Key, KeyPosition = new Vector3(32.00f, 0.02f, 8.90f) },
+        new DoorDefinition { Name = "Door_Storage", Label = "Almacén", Mode = AccessMode.Key, KeyPosition = new Vector3(12.40f, 1.155f, 9.55f), ExistingKeyObject = "Key_Security" },
+        new DoorDefinition { Name = "Door_Restroom_W", Label = "Baño oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(27.74f, 0.76f, 12.19f) },
+        new DoorDefinition { Name = "Door_Restroom_E", Label = "Baño este", Mode = AccessMode.Key, KeyPosition = new Vector3(26.26f, 0.76f, 14.81f) },
+        new DoorDefinition { Name = "Door_Exec1", Label = "Oficina ejecutiva 1", Mode = AccessMode.Key, KeyPosition = new Vector3(30.94f, 0.76f, 12.19f) },
+        new DoorDefinition { Name = "Door_Exec2_Mercer", Label = "Oficina de Mercer", Mode = AccessMode.Key, KeyPosition = new Vector3(27.74f, 0.76f, 16.09f) },
+        new DoorDefinition { Name = "Door_Conference", Label = "Sala de conferencias", Mode = AccessMode.Key, KeyPosition = new Vector3(29.46f, 0.76f, 14.81f) },
+        new DoorDefinition { Name = "Door_BreakRoom", Label = "Sala de descanso", Mode = AccessMode.Key, KeyPosition = new Vector3(23.06f, 0.76f, 10.91f) },
+        new DoorDefinition { Name = "Door_Records_W", Label = "Archivo oeste", Mode = AccessMode.Key, KeyPosition = new Vector3(24.54f, 0.76f, 16.09f) },
+        new DoorDefinition { Name = "Door_Records_E", Label = "Archivo este", Mode = AccessMode.Key, KeyPosition = new Vector3(21.30f, 0.02f, 18.40f) },
 
         // Bathroom stalls are intentionally excluded from the key system.
         new DoorDefinition { Name = "Door_Stall_Men", Label = "Cubículo de baño", Mode = AccessMode.Free },
@@ -160,6 +160,13 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
     private Sprite _cardIcon;
     private Sprite _keyIcon;
     private Transform _accessItemsRoot;
+    private ComputerTerminal _storyTerminal;
+    private SectionPowerController _sectionPowerController;
+    private float _storyShutdownAt;
+    private bool _storyShutdownQueued;
+    private bool _storyOutageStarted;
+
+    private const float StoryOutageDelay = 12f;
 
     private void Awake()
     {
@@ -178,6 +185,39 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         SetupReaders();
         SetupAccessItems();
         SetupComputers();
+        _sectionPowerController = FindFirstObjectByType<SectionPowerController>();
+    }
+
+    private void Update()
+    {
+        if (_storyOutageStarted)
+            return;
+
+        if (_sectionPowerController != null && !_sectionPowerController.IsPowered)
+        {
+            _storyOutageStarted = true;
+            return;
+        }
+
+        if (_storyTerminal == null)
+            return;
+
+        if (!_storyShutdownQueued && _storyTerminal.IsSessionOpen)
+        {
+            _storyShutdownQueued = true;
+            _storyShutdownAt = Time.time + StoryOutageDelay;
+            GameplayEvents.Message("El registro advierte de una falla inminente en el generador principal.");
+        }
+
+        if (_storyShutdownQueued && Time.time >= _storyShutdownAt)
+        {
+            GameplayEvents.Message("CORTE DE ENERGÍA. Busca el generador de la sala técnica y reinícialo.");
+            bool started = _sectionPowerController != null &&
+                           _sectionPowerController.TriggerControlledShutdown();
+            _storyOutageStarted = true;
+            if (!started)
+                Debug.LogError("Level0GameplayBootstrap: no se pudo iniciar el apagón narrativo; revisa el generador de administración.");
+        }
     }
 
     private void SetupAudio()
@@ -358,7 +398,29 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
         ItemPickup pickup = target.GetComponent<ItemPickup>();
         if (pickup == null)
             pickup = target.AddComponent<ItemPickup>();
+        AddIdentificationGlow(target, definition.Category == ItemCategory.Key);
         pickup.Configure(definition, 1);
+    }
+
+    private static void AddIdentificationGlow(GameObject target, bool isKey)
+    {
+        Transform existing = target.transform.Find("IdentificationGlow");
+        GameObject glow = existing != null ? existing.gameObject : new GameObject("IdentificationGlow");
+        if (existing == null)
+            glow.transform.SetParent(target.transform, false);
+        glow.transform.localPosition = new Vector3(0f, 0.16f, 0f);
+        glow.transform.localRotation = Quaternion.identity;
+        glow.transform.localScale = Vector3.one;
+
+        Light point = glow.GetComponent<Light>();
+        if (point == null)
+            point = glow.AddComponent<Light>();
+        point.type = LightType.Point;
+        point.color = isKey ? new Color(1f, 0.78f, 0.48f) : new Color(0.58f, 0.82f, 1f);
+        point.intensity = 0.28f;
+        point.range = 1.8f;
+        point.shadows = LightShadows.None;
+        point.renderMode = LightRenderMode.Auto;
     }
 
     private GameObject CreateFallbackPickup(bool isKey)
@@ -513,10 +575,13 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             if (terminal == null)
                 terminal = candidate.AddComponent<ComputerTerminal>();
 
-            // The level has no PowerManager wired; each station is self-powered.
+            // Terminals boot independently, then follow the section-level outage.
+            terminal.SetCircuitId("Section0_Administracion");
             terminal.SetRequiresPower(false);
             terminal.ConfigureForLevel(candidate.name, files, false, null,
                 candidate.name.Replace("PC_", "Terminal "));
+            if (candidate.name == "PC_Reception")
+                _storyTerminal = terminal;
         }
     }
 
@@ -532,8 +597,9 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             category = "Administración",
             date = "2026-04-12 09:20",
             path = "/",
-            content = "CONTENIDO PROVISIONAL.\nSe han detectado inconsistencias en los turnos de recepción. " +
-                      "Este texto es un marcador de posición y no forma parte de la narrativa final."
+            content = "AVISO DE MANTENIMIENTO\nSe registraron caídas breves de tensión en el circuito de iluminación. " +
+                      "Si el generador principal se detiene, solicita acceso a la sala técnica y reinícialo manualmente. " +
+                      "La tarjeta autorizada está asignada al puesto de recepción."
         });
         files.Add(new VirtualFile
         {
@@ -543,8 +609,9 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             category = "Seguridad",
             date = "2026-04-12 22:05",
             path = "/",
-            content = "CONTENIDO PROVISIONAL.\nSin incidencias relevantes. Accesos de tarjeta registrados " +
-                      "en los lectores de sala técnica, escalera central y servidores."
+            content = "PARTE DE TURNO\nEl generador de Administración ha emitido dos avisos de sobrecarga. " +
+                      "No se autorizó detenerlo mientras el edificio siguiera ocupado. " +
+                      "Ante un apagón, el reinicio debe hacerse desde el panel local de la sala técnica."
         });
         files.Add(new VirtualFile
         {
@@ -554,7 +621,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             category = "Seguridad",
             date = "2026-04-13 01:44",
             path = "/",
-            content = "CONTENIDO PROVISIONAL.\n01:02  Tarjeta de sala técnica  Lector sala técnica  OK\n" +
+            content = "01:02  Tarjeta de sala técnica  Lector sala técnica  OK\n" +
                       "01:17  Tarjeta de escalera      Lector escalera      OK\n" +
                       "01:40  Tarjeta de servidores    Lector servidores    OK"
         });
@@ -566,7 +633,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             category = "Documentos internos",
             date = "2026-04-10",
             path = "/",
-            content = "CONTENIDO PROVISIONAL.\n1. Mantener la calma.\n2. Usar las salidas señalizadas.\n" +
+            content = "1. Mantener la calma.\n2. Usar las salidas señalizadas.\n" +
                       "3. No bloquear las puertas de esclusa.\nDocumento de prueba sin valor narrativo."
         });
         files.Add(new VirtualFile
@@ -577,7 +644,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             category = "Documentos internos",
             date = "2026-04-11",
             path = "/",
-            content = "CONTENIDO PROVISIONAL.\nEl acceso a la sala de servidores requiere la tarjeta " +
+            content = "El acceso a la sala de servidores requiere la tarjeta " +
                       "de servidores y su lector específico. El lector de nivel 3 está habilitado."
         });
         files.Add(new VirtualFile
@@ -588,7 +655,7 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             category = "Informes",
             date = "2026-04-13",
             path = "/",
-            content = "CONTENIDO PROVISIONAL.\nInforme pendiente de validación. Texto de ejemplo.",
+            content = "Informe pendiente de validación.",
             isAvailable = false
         });
 
