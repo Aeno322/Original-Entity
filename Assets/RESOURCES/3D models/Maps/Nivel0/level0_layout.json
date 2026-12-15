@@ -3010,7 +3010,7 @@
         1.04,
         1.0
       ],
-      "locked": false,
+      "locked": true,
       "openAngle": 0,
       "swingDir": -1,
       "maxOpenAngle": 92.0
@@ -3084,7 +3084,7 @@
         1.0
       ],
       "locked": false,
-      "openAngle": 18,
+      "openAngle": 0,
       "swingDir": 1
     },
     {
@@ -3282,8 +3282,8 @@
         1.0
       ],
       "locked": false,
-      "openAngle": 22,
-      "swingDir": -1,
+      "openAngle": 0,
+      "swingDir": 1,
       "maxOpenAngle": 105.0
     },
     {
@@ -3301,8 +3301,8 @@
         1.0
       ],
       "locked": false,
-      "openAngle": 18,
-      "swingDir": -1,
+      "openAngle": 0,
+      "swingDir": 1,
       "maxOpenAngle": 105.0
     },
     {
@@ -3321,7 +3321,7 @@
       ],
       "locked": false,
       "openAngle": 0,
-      "swingDir": -1,
+      "swingDir": 1,
       "maxOpenAngle": 105.0
     }
   ],
@@ -3559,7 +3559,7 @@
       "pos": [
         15.5,
         2.3,
-        13.7
+        16.1
       ],
       "hex": "#B43D32",
       "intensity": 0.9,
@@ -3703,7 +3703,7 @@
       "pos": [
         15.1,
         1.2,
-        13.7
+        16.1
       ],
       "size": [
         1.8,

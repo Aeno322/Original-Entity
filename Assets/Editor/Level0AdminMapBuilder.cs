@@ -63,8 +63,11 @@ public static class Level0AdminMapBuilder
             // 1. Architecture (9 watertight occlusion zones + surgical C# fixes + restroom/IT material splits)
             var archBounds = BuildArchitecture(root, layout, archMaterials);
 
-            // 2. Exterior Rainy Forest Diorama, RainWindowEffects, Entry Vestibule & Interior Dust
+            // 2. Exterior Enclosed Forest Dioramas & Interior Dust (no visual/audio rain, no entry vestibule)
             BuildExteriorsAndAtmosphere(root, archMaterials);
+
+            // 2b. Single-elevator lobby wall closure & waiting area props (replaces 2 removed elevators)
+            BuildElevatorLobbyReplacement(root, archMaterials, propPrefabs);
 
             // 3. Props (GPU-instanced shared Prefabs + Wayfinding cells + PC screen variants)
             var propsParent = CreateGroup(root, "Props");
@@ -197,7 +200,7 @@ public static class Level0AdminMapBuilder
             // Surgical non-destructive FBX patches & room-specific material remapping
             if (go.name == "Zone_03_ReceptionLobby")
             {
-                // Remove embedded FBX block sofas & cactus prism in Waiting Lounge (so PSofaCorporativo & PPlantaMacetaReal sit cleanly with 0 clipping)
+                // Remove embedded FBX block sofas, cactus prism & floating coffee-table papers in Waiting Lounge
                 var carves = new List<OriginalEntityGfxPipeline.MeshCarveBox>
                 {
                     new OriginalEntityGfxPipeline.MeshCarveBox(
@@ -209,7 +212,12 @@ public static class Level0AdminMapBuilder
                         new Vector3(14.50f, 0.02f, 2.65f),
                         new Vector3(15.95f, 0.85f, 4.20f),
                         OriginalEntityGfxPipeline.NormalFilter.Any,
-                        new[] { "Hormigon", "MetalOscuro", "Ceramica", "Madera" })
+                        new[] { "Hormigon", "MetalOscuro", "Ceramica", "Madera" }),
+                    new OriginalEntityGfxPipeline.MeshCarveBox(
+                        new Vector3(10.05f, 0.25f, 2.65f),
+                        new Vector3(15.95f, 1.50f, 7.55f),
+                        OriginalEntityGfxPipeline.NormalFilter.Any,
+                        new[] { "Papel", "Carpeta" })
                 };
                 OriginalEntityGfxPipeline.ProcessZoneMesh(go, MeshFolder, carves, null);
             }
@@ -226,11 +234,12 @@ public static class Level0AdminMapBuilder
                         new Vector3(19.90f, 0.008f, 17.25f),
                         new Vector3(20.82f, 2.20f, 17.55f),
                         OriginalEntityGfxPipeline.NormalFilter.Any),
-                    // Clear any low stall lintel bar at Y < 2.02 across stall doorways so headroom >= 2.05m
+                    // Remove South & Center elevator doors, frames, call buttons & red LEDs (keep only North elevator Z=15.38..17.02)
                     new OriginalEntityGfxPipeline.MeshCarveBox(
-                        new Vector3(16.65f, 1.75f, 21.88f),
-                        new Vector3(21.55f, 2.08f, 22.22f),
-                        OriginalEntityGfxPipeline.NormalFilter.Any)
+                        new Vector3(15.78f, 0.02f, 10.50f),
+                        new Vector3(15.99f, 2.50f, 14.70f),
+                        OriginalEntityGfxPipeline.NormalFilter.Any,
+                        new[] { "LedRojo", "MetalMarco", "MetalOscuro" })
                 };
 
                 var splits = new List<OriginalEntityGfxPipeline.MeshMaterialSplitRule>();
@@ -247,6 +256,22 @@ public static class Level0AdminMapBuilder
 
                 OriginalEntityGfxPipeline.ProcessZoneMesh(go, MeshFolder, carves, splits);
             }
+            else if (go.name == "Zone_05_Workstations")
+            {
+                // Carve floating FBX desk papers/folders above floor level (Y > 0.25) so only grounded floor papers & PClutterEscritorio remain
+                var carves = new List<OriginalEntityGfxPipeline.MeshCarveBox>
+                {
+                    new OriginalEntityGfxPipeline.MeshCarveBox(
+                        new Vector3(22.0f, 0.25f, 9.5f),
+                        new Vector3(33.8f, 1.50f, 19.0f),
+                        OriginalEntityGfxPipeline.NormalFilter.Any,
+                        new[] { "Papel", "Carpeta" })
+                };
+                OriginalEntityGfxPipeline.ProcessZoneMesh(go, MeshFolder, carves, null);
+
+                // Fix BreakRoom floor z-fighting: Zone_05 dark vinyl floor overlapped into BreakRoom (X=33.6..34.0, Z=7.6..9.8) at Y=0.0
+                ClampZone05BreakRoomFloorOverlap(go);
+            }
             else if (go.name == "Zone_06_ExecutiveAndIT")
             {
                 var carves = new List<OriginalEntityGfxPipeline.MeshCarveBox>
@@ -255,7 +280,13 @@ public static class Level0AdminMapBuilder
                         new Vector3(22.0f, 0.02f, 19.45f),
                         new Vector3(32.0f, 2.20f, 23.60f),
                         OriginalEntityGfxPipeline.NormalFilter.Any,
-                        new[] { "Planta" })
+                        new[] { "Planta" }),
+                    // Remove floating FBX desk papers in Exec1 & Exec2_Mercer (Y > 0.25)
+                    new OriginalEntityGfxPipeline.MeshCarveBox(
+                        new Vector3(22.0f, 0.25f, 19.45f),
+                        new Vector3(32.0f, 1.50f, 23.60f),
+                        OriginalEntityGfxPipeline.NormalFilter.Any,
+                        new[] { "Papel", "Carpeta" })
                 };
                 var splits = new List<OriginalEntityGfxPipeline.MeshMaterialSplitRule>();
                 if (archMats.TryGetValue("Mat_L0_SeguridadOscura", out var secMat))
@@ -301,105 +332,110 @@ public static class Level0AdminMapBuilder
         return totalBounds;
     }
 
-    // ------------------------- EXTERIORS, RAIN WINDOWS & VESTIBULE -------------------------
+    static void ClampZone05BreakRoomFloorOverlap(GameObject zoneGo)
+    {
+        var mf = zoneGo.GetComponent<MeshFilter>();
+        if (mf == null || mf.sharedMesh == null) return;
+
+        var mesh = mf.sharedMesh;
+        var verts = mesh.vertices;
+        bool modified = false;
+        for (int i = 0; i < verts.Length; i++)
+        {
+            Vector3 w = zoneGo.transform.TransformPoint(verts[i]);
+            if (w.x > 33.58f && w.z < 9.95f && Mathf.Abs(w.y) < 0.05f)
+            {
+                w.x = 33.56f;
+                verts[i] = zoneGo.transform.InverseTransformPoint(w);
+                modified = true;
+            }
+        }
+        if (!modified) return;
+
+        mesh.vertices = verts;
+        mesh.RecalculateBounds();
+        EditorUtility.SetDirty(mesh);
+        var mc = zoneGo.GetComponent<MeshCollider>();
+        if (mc != null)
+        {
+            mc.sharedMesh = null;
+            mc.sharedMesh = mesh;
+        }
+    }
+
+    // ------------------------- EXTERIORS (ENCLOSED DIORAMAS, NO RAIN, NO VESTIBULE) -------------------------
     static void BuildExteriorsAndAtmosphere(Transform root, Dictionary<string, Material> archMats)
     {
         var extParent = CreateGroup(root, "Exteriors_And_Atmosphere");
-        var forestObj = AssetDatabase.LoadAssetAtPath<GameObject>($"{Assets3DRoot}/Exteriores/PPlanoVentanaExterior.obj");
         archMats.TryGetValue("Mat_L0_BosqueLluvia", out var forestMat);
+        archMats.TryGetValue("Mat_L0_SueloExteriorMojado", out var wetFloorMat);
+        archMats.TryGetValue("Mat_L0_MetalOscuro", out var darkMat);
 
-        // 8 Exterior Windows (incl. IT East window): (name, backdropPos, backdropRotY, backdropScaleX, rainPos, rainRotY, rainW, rainH)
-        var windows = new (string name, Vector3 bPos, float bRotY, float bScaleX, Vector3 rPos, float rRotY, float rW, float rH)[]
+        var skyMat = OriginalEntityGfxPipeline.CreateOrUpdateUrpMaterial(
+            $"{MatFolder}/Mat_L0_ExteriorNightSky.mat",
+            "Mat_L0_ExteriorNightSky",
+            Hex("#080D11"), 0f, 0.05f, 1f, Hex("#05090C"), null, null, MaskFolder);
+
+        var staticFlags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic |
+                          StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic;
+
+        // Watertight 5-sided exterior diorama box outside each window so the void is never visible from any angle.
+        // Local frame: +Z points outward away from the building window, width along local X, height along Y.
+        void BuildWindowEnclosure(string name, Vector3 windowCenter, float outwardRotY, float totalWidth, float depth)
         {
-            ("ExtWin_Reception_N",   new Vector3(13.0f, 1.75f, 23.8f), 180f, 1.15f, new Vector3(13.0f, 1.6f, 21.9f), 0f,   5.2f, 2.6f),
-            ("ExtWin_Lounge_S",      new Vector3(13.0f, 1.75f, 0.2f),  0f,   1.15f, new Vector3(13.0f, 1.6f, 1.85f), 0f,   5.2f, 2.6f),
-            ("ExtWin_Exec1_N",       new Vector3(24.5f, 1.75f, 25.4f), 180f, 0.90f, new Vector3(24.5f, 1.6f, 24.05f), 0f,  4.2f, 2.5f),
-            ("ExtWin_Exec2_Mercer",  new Vector3(29.5f, 1.75f, 25.4f), 180f, 0.90f, new Vector3(29.5f, 1.6f, 24.05f), 0f,  4.2f, 2.5f),
-            ("ExtWin_IT_N",          new Vector3(35.6f, 1.75f, 25.4f), 180f, 1.15f, new Vector3(35.6f, 1.6f, 24.05f), 0f,  5.6f, 2.5f),
-            ("ExtWin_IT_E",          new Vector3(41.1f, 1.75f, 21.6f), 270f, 1.05f, new Vector3(39.75f, 1.6f, 21.6f), 90f, 4.8f, 2.5f),
-            ("ExtWin_Conference_E",  new Vector3(41.1f, 1.75f, 13.7f), 270f, 1.25f, new Vector3(39.75f, 1.6f, 13.7f), 90f, 6.4f, 2.5f),
-            ("ExtWin_BreakRoom_E",   new Vector3(41.1f, 1.75f, 6.2f),  270f, 1.25f, new Vector3(39.75f, 1.6f, 6.2f),  90f, 6.4f, 2.5f),
+            var boxRoot = new GameObject(name + "_Enclosure");
+            boxRoot.transform.SetParent(extParent, false);
+            boxRoot.transform.SetPositionAndRotation(windowCenter, Quaternion.Euler(0f, outwardRotY, 0f));
+
+            float wallH = 7.6f; // spans Y = -1.8..+5.8 relative to floor Y=0
+            float centerY = 2.0f - windowCenter.y;
+            float thickness = 0.14f;
+            float halfDepth = depth * 0.5f + 0.02f;
+
+            void AddPanel(string panelName, Vector3 localPos, Vector3 localScale, Material mat)
+            {
+                var c = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                c.name = panelName;
+                c.transform.SetParent(boxRoot.transform, false);
+                c.transform.localPosition = localPos;
+                c.transform.localScale = localScale;
+                var mr = c.GetComponent<MeshRenderer>();
+                if (mat != null) mr.sharedMaterial = mat;
+                mr.shadowCastingMode = ShadowCastingMode.Off;
+                var col = c.GetComponent<Collider>();
+                if (col != null) UnityEngine.Object.DestroyImmediate(col);
+                GameObjectUtility.SetStaticEditorFlags(c, staticFlags);
+            }
+
+            // Back forest wall
+            AddPanel("BackForest",  new Vector3(0f, centerY, depth + 0.02f),              new Vector3(totalWidth, wallH, thickness), forestMat ?? skyMat);
+            // Left & right wrap-around forest walls (strictly outside localZ >= 0.02 so they never enter interior rooms)
+            AddPanel("SideLeft",    new Vector3(-totalWidth * 0.5f, centerY, halfDepth),  new Vector3(thickness, wallH, depth), forestMat ?? skyMat);
+            AddPanel("SideRight",   new Vector3(totalWidth * 0.5f, centerY, halfDepth),   new Vector3(thickness, wallH, depth), forestMat ?? skyMat);
+            // Dark overcast night ceiling & wet exterior ground
+            AddPanel("SkyCeiling",  new Vector3(0f, centerY + wallH * 0.5f, halfDepth),   new Vector3(totalWidth + 0.2f, thickness, depth + 0.2f), skyMat);
+            AddPanel("GroundPlane", new Vector3(0f, -0.20f - windowCenter.y, halfDepth),  new Vector3(totalWidth + 0.2f, thickness, depth + 0.2f), wetFloorMat ?? darkMat ?? skyMat);
+        }
+
+        // 8 Exterior Windows (outwardRotY: 0 = +Z North, 180 = -Z South, 90 = +X East)
+        // Reception_N & Lounge_S fit cleanly between flanking Zone_02 (X<=10.14) and Zone_04 (X>=15.82)
+        var windows = new (string name, Vector3 winPos, float outRotY, float totalWidth, float depth)[]
+        {
+            ("ExtWin_Reception_N",  new Vector3(13.0f, 1.6f, 21.60f), 0f,   5.60f, 3.2f),
+            ("ExtWin_Lounge_S",     new Vector3(13.0f, 1.6f, 2.40f),  180f, 5.60f, 3.2f),
+            ("ExtWin_Exec1_N",      new Vector3(24.5f, 1.6f, 23.80f), 0f,   6.20f, 3.2f),
+            ("ExtWin_Exec2_Mercer", new Vector3(29.5f, 1.6f, 23.80f), 0f,   6.20f, 3.2f),
+            ("ExtWin_IT_N",         new Vector3(35.6f, 1.6f, 23.80f), 0f,   7.40f, 3.2f),
+            ("ExtWin_IT_E",         new Vector3(39.40f, 1.6f, 21.6f), 90f,  6.20f, 3.2f),
+            ("ExtWin_Conference_E", new Vector3(39.40f, 1.6f, 13.7f), 90f,  8.20f, 3.2f),
+            ("ExtWin_BreakRoom_E",  new Vector3(39.40f, 1.6f, 6.2f),  90f,  8.20f, 3.2f),
         };
 
         foreach (var w in windows)
-        {
-            if (forestObj != null)
-            {
-                var bd = (GameObject)PrefabUtility.InstantiatePrefab(forestObj, extParent);
-                bd.name = w.name + "_ForestDiorama";
-                bd.transform.SetPositionAndRotation(w.bPos, Quaternion.Euler(0f, w.bRotY, 0f));
-                bd.transform.localScale = new Vector3(w.bScaleX, 1.05f, 1.0f);
-                foreach (var mr in bd.GetComponentsInChildren<MeshRenderer>(true))
-                {
-                    if (forestMat != null) mr.sharedMaterial = forestMat;
-                    mr.shadowCastingMode = ShadowCastingMode.Off;
-                }
-            }
+            BuildWindowEnclosure(w.name, w.winPos, w.outRotY, w.totalWidth, w.depth);
 
-            var rainGo = new GameObject(w.name + "_Rain");
-            rainGo.transform.SetParent(extParent, false);
-            rainGo.transform.SetPositionAndRotation(w.rPos, Quaternion.Euler(0f, w.rRotY, 0f));
-            var rain = rainGo.AddComponent<RainWindowEffects>();
-            rain.Configure(w.rW, w.rH);
-        }
-
-        // Exterior Entry Vestibule outside Door_Airlock_Entry (X = -3.4..0.0, Z = 10.0..15.6) -> prevents void fall!
-        var vest = CreateGroup(extParent, "Exterior_Entry_Vestibule");
-        archMats.TryGetValue("Mat_L0_SueloExteriorMojado", out var wetFloorMat);
-        archMats.TryGetValue("Mat_L0_Hormigon", out var concMat);
-        archMats.TryGetValue("Mat_L0_MetalOscuro", out var darkMetalMat);
-
-        var flags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic |
-                    StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic;
-
-        GameObject MakeBox(string name, Vector3 pos, Vector3 size, Material mat, SurfaceType surface)
-        {
-            var c = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            c.name = name;
-            c.transform.SetParent(vest, false);
-            c.transform.position = pos;
-            c.transform.localScale = size;
-            if (mat != null) c.GetComponent<MeshRenderer>().sharedMaterial = mat;
-            GameObjectUtility.SetStaticEditorFlags(c, flags);
-            var fs = c.AddComponent<FootstepSurface>();
-            var so = new SerializedObject(fs);
-            var p = so.FindProperty("surfaceType");
-            if (p != null) { p.enumValueIndex = (int)surface; so.ApplyModifiedPropertiesWithoutUndo(); }
-            return c;
-        }
-
-        MakeBox("Vestibule_Floor",     new Vector3(-1.7f, -0.1f, 12.8f), new Vector3(3.6f, 0.2f, 5.8f), wetFloorMat ?? concMat, SurfaceType.Concrete);
-        MakeBox("Vestibule_Canopy",    new Vector3(-1.7f, 3.25f, 12.8f), new Vector3(3.6f, 0.2f, 5.8f), darkMetalMat ?? concMat, SurfaceType.Metal);
-        MakeBox("Vestibule_Wall_S",    new Vector3(-1.7f, 1.6f, 9.95f),  new Vector3(3.6f, 3.3f, 0.25f), concMat, SurfaceType.Concrete);
-        MakeBox("Vestibule_Wall_N",    new Vector3(-1.7f, 1.6f, 15.65f), new Vector3(3.6f, 3.3f, 0.25f), concMat, SurfaceType.Concrete);
-        MakeBox("Vestibule_Gate_W",    new Vector3(-3.45f, 1.6f, 12.8f), new Vector3(0.25f, 3.3f, 5.8f), darkMetalMat ?? concMat, SurfaceType.Metal);
-
-        var entryRain = new GameObject("Vestibule_Rain");
-        entryRain.transform.SetParent(vest, false);
-        entryRain.transform.SetPositionAndRotation(new Vector3(-1.8f, 1.6f, 12.8f), Quaternion.Euler(0f, 90f, 0f));
-        entryRain.AddComponent<RainWindowEffects>().Configure(4.8f, 2.8f);
-
-        var entryLightGo = new GameObject("L_Exterior_EntryCanopy");
-        entryLightGo.transform.SetParent(vest, false);
-        entryLightGo.transform.SetPositionAndRotation(new Vector3(-1.5f, 3.05f, 12.8f), Quaternion.Euler(90f, 0f, 0f));
-        var entryLight = entryLightGo.AddComponent<Light>();
-        entryLight.type = LightType.Spot;
-        entryLight.spotAngle = 148f;
-        entryLight.innerSpotAngle = 82f;
-        entryLight.color = Hex("#B8CCD4");
-        entryLight.intensity = 7.5f;
-        entryLight.range = 9.5f;
-        entryLight.shadows = LightShadows.None;
-
-        var entryFillGo = new GameObject("L_Exterior_EntryFill");
-        entryFillGo.transform.SetParent(vest, false);
-        entryFillGo.transform.position = new Vector3(-1.6f, 2.15f, 12.8f);
-        var entryFill = entryFillGo.AddComponent<Light>();
-        entryFill.type = LightType.Point;
-        entryFill.color = Hex("#9BAFB7");
-        entryFill.intensity = 2.4f;
-        entryFill.range = 6.5f;
-        entryFill.shadows = LightShadows.None;
+        // Sealed exterior backing outside Door_Airlock_Entry (vestibule removed; prevents void through door glass slit)
+        BuildWindowEnclosure("ExtBack_AirlockEntry_W", new Vector3(-0.20f, 1.6f, 12.8f), 270f, 3.60f, 1.6f);
 
         // 3 subtle interior dust motes emitters (Art Direction §3.2: no fog in Level 0, only fine dust)
         var dustSpecs = new (string name, Vector3 pos, Vector3 size)[]
@@ -415,6 +451,53 @@ public static class Level0AdminMapBuilder
             go.transform.position = d.pos;
             go.AddComponent<AmbientAtmosphericParticles>().Configure(AmbientAtmosphericParticles.EffectKind.Dust, d.size, 9f);
         }
+    }
+
+    static void BuildElevatorLobbyReplacement(Transform root, Dictionary<string, Material> archMats, Dictionary<string, GameObject> propPrefabs)
+    {
+        var group = CreateGroup(root, "ElevatorLobby_Replacement");
+        archMats.TryGetValue("Mat_L0_MaderaCorp", out var woodMat);
+        archMats.TryGetValue("Mat_L0_MetalOscuro", out var darkMetalMat);
+
+        var flags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic |
+                    StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ContributeGI |
+                    StaticEditorFlags.ReflectionProbeStatic;
+
+        // Solid corporate wood-slat wall covering the 2 removed elevator bays (Z=10.05..15.25, keeping only North elevator Z=15.38..17.02)
+        var wallPanel = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        wallPanel.name = "ElevatorWall_WoodClosure";
+        wallPanel.transform.SetParent(group, false);
+        wallPanel.transform.position = new Vector3(15.89f, 1.60f, 12.65f);
+        wallPanel.transform.localScale = new Vector3(0.14f, 3.20f, 5.20f);
+        if (woodMat != null) wallPanel.GetComponent<MeshRenderer>().sharedMaterial = woodMat;
+        GameObjectUtility.SetStaticEditorFlags(wallPanel, flags);
+
+        // Matching dark baseboard trim along the closed wall
+        var baseboard = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        baseboard.name = "ElevatorWall_Baseboard";
+        baseboard.transform.SetParent(group, false);
+        baseboard.transform.position = new Vector3(15.81f, 0.06f, 12.65f);
+        baseboard.transform.localScale = new Vector3(0.03f, 0.12f, 5.20f);
+        if (darkMetalMat != null) baseboard.GetComponent<MeshRenderer>().sharedMaterial = darkMetalMat;
+        GameObjectUtility.SetStaticEditorFlags(baseboard, flags);
+
+        void PlaceProp(string id, string relAsset, Vector3 pos, float rotY, string wayfindingCell = null)
+        {
+            var prefab = GetOrCreatePropPrefab(relAsset, propPrefabs);
+            if (prefab == null) return;
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab, group);
+            inst.name = id;
+            inst.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, rotY, 0f));
+            if (!string.IsNullOrEmpty(wayfindingCell))
+                OriginalEntityGfxPipeline.ApplyWayfindingCell(inst, wayfindingCell, false, MatFolder, MaskFolder);
+            SetStaticRecursive(inst, flags);
+        }
+
+        // Waiting area & directory signage filling the freed lobby wall space
+        PlaceProp("Sofa_ElevatorLobby",      "Muebles/PSofaCorporativo.obj",   new Vector3(15.30f, 0.0f,  12.60f), 270f);
+        PlaceProp("Plant_ElevatorLobby",     "Elementos/PPlantaMacetaReal.obj", new Vector3(15.35f, 0.0f,  10.65f), 30f);
+        PlaceProp("TrashBin_ElevatorLobby",  "Elementos/PPapeleraOficina.obj",  new Vector3(15.42f, 0.0f,  14.45f), 270f);
+        PlaceProp("Sign_ElevatorDirectory",  "Elementos/PSenalWayfinding.obj",  new Vector3(15.79f, 1.85f, 12.60f), 270f, "A-03");
     }
 
     // ------------------------- PROP PREFABS & MATERIALS -------------------------

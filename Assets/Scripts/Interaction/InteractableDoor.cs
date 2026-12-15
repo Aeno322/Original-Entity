@@ -19,9 +19,12 @@ namespace OriginalEntity.Interaction
 
         [Header("Door State")]
         [SerializeField] private bool isLocked;
+        [SerializeField] private bool permanentlyLocked;
+        [SerializeField] private string permanentlyLockedMessage = "Puerta sellada";
         [SerializeField] private bool isOpen;
         [SerializeField] private float openAngle = 92f;
         [SerializeField] private float swingDirection = 1f;
+        [SerializeField] private bool openAwayFromPlayer = true;
         [SerializeField] private float swingSpeed = 4.5f;
         [SerializeField] private float initialAngle;
 
@@ -37,18 +40,25 @@ namespace OriginalEntity.Interaction
 
         private readonly List<InteractionAction> _actions = new List<InteractionAction>(2);
         private Quaternion _closedRotation;
+        private Vector3 _localLeafCenter = new Vector3(0.45f, 1.0f, 0f);
+        private Collider[] _doorColliders;
+        private bool _ignoringPlayerCollision;
         private float _currentAngle;
         private float _targetAngle;
         private float _rattleTimer;
         private AudioSource _audio;
 
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
-        public bool IsLocked => accessLock != null ? accessLock.IsLocked : isLocked;
+        public bool IsLocked => permanentlyLocked || (accessLock != null ? accessLock.IsLocked : isLocked);
+        public bool IsPermanentlyLocked => permanentlyLocked;
         public bool IsOpen => isOpen;
         public AccessLock Lock => accessLock;
 
         public string GetPromptText()
         {
+            if (permanentlyLocked)
+                return "[E] " + (string.IsNullOrWhiteSpace(permanentlyLockedMessage) ? "Puerta sellada" : permanentlyLockedMessage);
+
             if (IsLocked)
             {
                 if (accessLock != null && accessLock.RequiresReader)
@@ -93,6 +103,8 @@ namespace OriginalEntity.Interaction
             isOpen = Mathf.Abs(initialAngle) > 45f;
             _audio = GetComponent<AudioSource>();
             accessLock ??= GetComponent<AccessLock>();
+            _doorColliders = GetComponentsInChildren<Collider>(true);
+            _localLeafCenter = ComputeLocalLeafCenter();
         }
 
         private void Update()
@@ -105,10 +117,17 @@ namespace OriginalEntity.Interaction
                 return;
             }
 
-            if (Mathf.Abs(_currentAngle - _targetAngle) > 0.05f)
+            float delta = Mathf.Abs(_currentAngle - _targetAngle);
+            if (delta > 0.05f)
             {
+                if (delta > 1.5f && !_ignoringPlayerCollision)
+                    SetIgnorePlayerCollision(true);
                 _currentAngle = Mathf.Lerp(_currentAngle, _targetAngle, 1f - Mathf.Exp(-swingSpeed * Time.deltaTime));
                 transform.localRotation = _closedRotation * Quaternion.Euler(0f, _currentAngle, 0f);
+            }
+            else if (_ignoringPlayerCollision)
+            {
+                SetIgnorePlayerCollision(false);
             }
         }
 
@@ -174,6 +193,12 @@ namespace OriginalEntity.Interaction
             if (isOpen)
                 return true;
 
+            if (permanentlyLocked)
+            {
+                Deny(string.IsNullOrWhiteSpace(permanentlyLockedMessage) ? "Puerta sellada" : permanentlyLockedMessage);
+                return false;
+            }
+
             if (IsLocked)
             {
                 if (accessLock != null)
@@ -208,7 +233,9 @@ namespace OriginalEntity.Interaction
             }
 
             isOpen = true;
-            _targetAngle = openAngle * swingDirection;
+            float dir = ResolveSwingDirectionAwayFromPlayer();
+            _targetAngle = openAngle * dir;
+            SetIgnorePlayerCollision(true);
             PlayClip(openClip);
             GameplayEvents.RaiseDoorState(name, true, IsLocked);
             GameplayEvents.RaiseNoise(transform.position, 0.8f, gameObject);
@@ -230,6 +257,12 @@ namespace OriginalEntity.Interaction
         private bool CanOpen(Inventory inventory, out string reason)
         {
             reason = null;
+            if (permanentlyLocked)
+            {
+                reason = string.IsNullOrWhiteSpace(permanentlyLockedMessage) ? "Puerta sellada" : permanentlyLockedMessage;
+                return false;
+            }
+
             if (!IsLocked)
                 return true;
 
@@ -303,15 +336,95 @@ namespace OriginalEntity.Interaction
             isLocked = true;
         }
 
+        /// <summary>Configures a permanently sealed door that can never be opened.</summary>
+        public void ConfigurePermanentlyLocked(string label, string message = "Puerta sellada")
+        {
+            displayName = label;
+            permanentlyLocked = true;
+            permanentlyLockedMessage = string.IsNullOrWhiteSpace(message) ? "Puerta sellada" : message;
+            isLocked = true;
+            isOpen = false;
+            _currentAngle = 0f;
+            _targetAngle = 0f;
+            transform.localRotation = _closedRotation;
+            if (accessLock != null)
+            {
+                accessLock.SetLocked(true);
+                accessLock.enabled = false;
+            }
+        }
+
         /// <summary>Configures free access. No access lock is kept on the door.</summary>
         public void ConfigureFree(string label)
         {
             displayName = label;
+            permanentlyLocked = false;
             isLocked = false;
             if (accessLock != null)
             {
                 accessLock.SetLocked(false);
                 accessLock.enabled = false;
+            }
+        }
+
+        private Vector3 ComputeLocalLeafCenter()
+        {
+            Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+            if (renderers == null || renderers.Length == 0)
+                return new Vector3(0.45f, 1.0f, 0f);
+
+            Bounds worldBounds = renderers[0].bounds;
+            for (int i = 1; i < renderers.Length; i++)
+                worldBounds.Encapsulate(renderers[i].bounds);
+
+            Vector3 localCenter = transform.InverseTransformPoint(worldBounds.center);
+            if (new Vector2(localCenter.x, localCenter.z).sqrMagnitude < 0.01f)
+                localCenter = new Vector3(0.45f, 1.0f, 0f);
+            return localCenter;
+        }
+
+        private float ResolveSwingDirectionAwayFromPlayer()
+        {
+            if (!openAwayFromPlayer)
+                return swingDirection;
+
+            Transform playerTf = PlayerContext.Instance != null ? PlayerContext.Instance.transform : null;
+            if (playerTf == null && Camera.main != null)
+                playerTf = Camera.main.transform;
+            if (playerTf == null)
+                return swingDirection;
+
+            Transform parent = transform.parent;
+            Quaternion closedWorldRot = parent != null ? parent.rotation * _closedRotation : _closedRotation;
+            Vector3 pivotPos = transform.position;
+            Vector3 playerPos = playerTf.position;
+            playerPos.y = pivotPos.y;
+
+            Vector3 scaledCenter = Vector3.Scale(_localLeafCenter, transform.localScale);
+            Vector3 offsetPlus = closedWorldRot * Quaternion.Euler(0f, openAngle, 0f) * scaledCenter;
+            Vector3 offsetMinus = closedWorldRot * Quaternion.Euler(0f, -openAngle, 0f) * scaledCenter;
+
+            Vector3 worldPlus = pivotPos + new Vector3(offsetPlus.x, 0f, offsetPlus.z);
+            Vector3 worldMinus = pivotPos + new Vector3(offsetMinus.x, 0f, offsetMinus.z);
+
+            return (playerPos - worldPlus).sqrMagnitude >= (playerPos - worldMinus).sqrMagnitude ? 1f : -1f;
+        }
+
+        private void SetIgnorePlayerCollision(bool ignore)
+        {
+            _ignoringPlayerCollision = ignore;
+            if (_doorColliders == null || _doorColliders.Length == 0)
+                return;
+
+            PlayerContext ctx = PlayerContext.Instance;
+            Collider playerCol = ctx != null ? ctx.GetComponent<CharacterController>() : null;
+            if (playerCol == null)
+                return;
+
+            for (int i = 0; i < _doorColliders.Length; i++)
+            {
+                if (_doorColliders[i] != null)
+                    Physics.IgnoreCollision(_doorColliders[i], playerCol, ignore);
             }
         }
 

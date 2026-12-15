@@ -16,7 +16,8 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
     {
         Free,
         Key,
-        CardOnly
+        CardOnly,
+        PermanentlyLocked
     }
 
     private sealed class CardDefinition
@@ -124,8 +125,8 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
 
     private static readonly DoorDefinition[] Doors =
     {
-        // The two keyless doors requested: main entrance and south lobby door.
-        new DoorDefinition { Name = "Door_Airlock_Entry", Label = "Puerta principal", Mode = AccessMode.Free },
+        // Main entrance is permanently sealed (exterior vestibule removed); south lobby door is free.
+        new DoorDefinition { Name = "Door_Airlock_Entry", Label = "Puerta principal", Mode = AccessMode.PermanentlyLocked },
         new DoorDefinition { Name = "Door_Lobby_DoubleS", Label = "Puerta doble sur", Mode = AccessMode.Free },
 
         // Card-only doors. Must be opened from the reader, never directly.
@@ -465,6 +466,12 @@ public sealed class Level0GameplayBootstrap : MonoBehaviour
             InteractableDoor door = FindDoor(definition.Name);
             if (door == null)
                 continue;
+
+            if (definition.Mode == AccessMode.PermanentlyLocked)
+            {
+                door.ConfigurePermanentlyLocked(definition.Label, "Puerta sellada");
+                continue;
+            }
 
             if (unlockAllDoors)
             {
