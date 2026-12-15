@@ -60,6 +60,28 @@ namespace Bodycam.Gameplay
         }
     }
 
+    /// <summary>
+    /// Technical fact published when a section loses/restores power or when a
+    /// specific generator shuts down/restarts. AI or narrative systems can
+    /// subscribe without creating hard references to power components.
+    /// </summary>
+    public readonly struct PowerSectionEvent
+    {
+        public readonly string SectionId;
+        public readonly string GeneratorId;
+        public readonly Vector3 Position;
+        public readonly GeneratorShutdownReason Reason;
+
+        public PowerSectionEvent(string sectionId, string generatorId, Vector3 position,
+            GeneratorShutdownReason reason = GeneratorShutdownReason.External)
+        {
+            SectionId = sectionId;
+            GeneratorId = generatorId;
+            Position = position;
+            Reason = reason;
+        }
+    }
+
     public readonly struct UiRequest
     {        public readonly GameplayPanel Panel;
         public readonly string Title;
@@ -140,6 +162,10 @@ namespace Bodycam.Gameplay
         public static event Action GameLoaded;
         public static event Action<string> PuzzleSolved;
         public static event Action<string, Vector3> EntityDetectedPlayer;
+        public static event Action<PowerSectionEvent> OnPowerLost;
+        public static event Action<PowerSectionEvent> OnPowerRestored;
+        public static event Action<PowerSectionEvent> OnGeneratorShutdown;
+        public static event Action<PowerSectionEvent> OnGeneratorRestarted;
 
         public static void RaiseItemPickedUp(string itemId, string displayName, int quantity, GameObject worldObject) =>
             ItemPickedUp?.Invoke(new ItemEvent(itemId, displayName, quantity, worldObject));
@@ -213,5 +239,9 @@ namespace Bodycam.Gameplay
         public static void RaisePuzzleSolved(string puzzleId) => PuzzleSolved?.Invoke(puzzleId);
         public static void RaiseEntityDetected(string entityId, Vector3 position) =>
             EntityDetectedPlayer?.Invoke(entityId, position);
+        public static void RaiseOnPowerLost(PowerSectionEvent evt) => OnPowerLost?.Invoke(evt);
+        public static void RaiseOnPowerRestored(PowerSectionEvent evt) => OnPowerRestored?.Invoke(evt);
+        public static void RaiseOnGeneratorShutdown(PowerSectionEvent evt) => OnGeneratorShutdown?.Invoke(evt);
+        public static void RaiseOnGeneratorRestarted(PowerSectionEvent evt) => OnGeneratorRestarted?.Invoke(evt);
     }
 }
