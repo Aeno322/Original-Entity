@@ -53,25 +53,47 @@ MonoBehaviour:
   navMeshSampleRadius: 2
   repositionAttempts: 8
   brightEnvironmentThreshold: 0.35
-  lightVisibilityMultiplier: 1.2
-  darknessVisibilityMultiplier: 0.8
+  lightVisibilityMultiplier: 1.3
+  darknessVisibilityMultiplier: 0.6
   noiseInvestigationRadius: 12
   minimumObservationDistance: 1.25
   maximumObservationDistance: 24
-  attentionIncreaseRate: 0.12
+  directStareHalfAngle: 18
+  peripheralHalfAngle: 55
+  attentionIncreaseRate: 0.22
+  peripheralAttentionRate: 0.035
+  peripheralAttentionCap: 0.38
+  peripheralAttentionDecayRate: 0.02
   attentionDecreaseRate: 0.055
   attentionLowThreshold: 0.15
   attentionMediumThreshold: 0.4
   attentionHighThreshold: 0.7
   attentionCriticalThreshold: 0.9
+  backTurnedSpeedMultiplier: 1.5
+  peripheralSpeedMultiplier: 0.65
+  flashlightBeamAttentionMultiplier: 1.25
+  flashlightBeamAggressionPerSecond: 2.5
+  flashlightConeHalfAngle: 27.5
+  flashlightBeamRange: 14
+  closetFlashlightDetectRange: 8
+  inspectClosetDuration: 5.5
+  inspectClosetSearchRange: 10
+  inspectClosetTriggerDistance: 4.5
+  inspectClosetNoiseExposeThreshold: 0.3
   acceleration: 8
   stoppingDistance: 0.5
   captureCooldown: 2
-  activationRange: 20
+  activationRange: 15
   minimumNoiseLoudness: 0.15
   animatorMovingParameter: IsMoving
   animatorSpeedParameter: MovementSpeed
   animatorChasingParameter: IsChasing
   animatorAggressiveParameter: IsAggressive
   animatorObservingParameter: IsObserving
+  animatorExposedParameter: IsExposed
+  animatorSearchingParameter: IsSearching
+  animatorInspectingClosetParameter: IsInspectingCloset
+  animatorRetreatingParameter: IsRetreating
+  animatorAttackTriggerParameter: AttackTrigger
+  animatorTwitchTriggerParameter: TwitchTrigger
   debug: 0

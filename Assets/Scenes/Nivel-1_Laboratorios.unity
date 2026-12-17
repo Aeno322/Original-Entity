@@ -256,9 +256,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}
@@ -1644,6 +1647,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4036258584796813183, guid: 1681f777199374e6c92baa08c1be0a8d, type: 3}
   m_PrefabInstance: {fileID: 126580361}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &144186578
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1691607951}
+    m_Modifications:
+    - target: {fileID: 2721338708592470731, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_Name
+      value: Watcher_Entity01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 17.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+--- !u!4 &144186579 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+  m_PrefabInstance: {fileID: 144186578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &144186580 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4641078343950189981, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
+  m_PrefabInstance: {fileID: 144186578}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ad508067fc34d5383753e47376fc769, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Bodycam.Gameplay::Bodycam.Gameplay.WatcherController
 --- !u!1 &151030875
 GameObject:
   m_ObjectHideFlags: 0
@@ -1919,9 +1995,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -0
   accessLock: {fileID: 0}
@@ -3309,9 +3388,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -20
   accessLock: {fileID: 0}
@@ -3838,7 +3920,7 @@ Light:
   m_InnerSpotAngle: 86
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 0.8
@@ -4139,9 +4221,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}
@@ -5612,9 +5697,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -18
   accessLock: {fileID: 0}
@@ -7594,6 +7682,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8329595462343159422, guid: 64f0ca29561fc4aa6bd6a98ab41d612c, type: 3}
   m_PrefabInstance: {fileID: 600578104}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &610258757
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 610258758}
+  m_Layer: 0
+  m_Name: InspectStandPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &610258758
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610258757}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 1.1904763}
+  m_LocalScale: {x: 0.952381, y: 0.98039216, z: 0.952381}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 872629706}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &613303134
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7917,9 +8036,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -25
   accessLock: {fileID: 0}
@@ -10417,9 +10539,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}
@@ -10545,9 +10670,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -20
   accessLock: {fileID: 0}
@@ -10673,9 +10801,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -0
   accessLock: {fileID: 0}
@@ -10760,6 +10891,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5292940021077881556, guid: dd208fc73094b422896aa5c1b4291910, type: 3}
       insertIndex: -1
       addedObject: {fileID: 156385780}
+    - targetCorrespondingSourceObject: {fileID: 5292940021077881556, guid: dd208fc73094b422896aa5c1b4291910, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 610258758}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5667819958834572369, guid: dd208fc73094b422896aa5c1b4291910, type: 3}
       insertIndex: -1
@@ -11001,9 +11135,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}
@@ -11118,9 +11255,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}
@@ -11456,9 +11596,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}
@@ -12272,9 +12415,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 18
   accessLock: {fileID: 0}
@@ -12938,9 +13084,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}
@@ -13152,9 +13301,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -0
   accessLock: {fileID: 0}
@@ -14205,9 +14357,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 22
   accessLock: {fileID: 0}
@@ -14250,8 +14405,8 @@ MonoBehaviour:
   geometryMask:
     serializedVersion: 2
     m_Bits: 4294967039
-  agentRadius: 0.3
-  agentHeight: 1.16
+  agentRadius: 0.35
+  agentHeight: 1.85
   agentClimb: 0.3
   agentSlope: 45
   enableAgentsAfterBuild: 1
@@ -14480,9 +14635,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 28
   accessLock: {fileID: 0}
@@ -15409,9 +15567,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -0
   accessLock: {fileID: 0}
@@ -16135,9 +16296,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -25
   accessLock: {fileID: 0}
@@ -16938,9 +17102,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -0
   accessLock: {fileID: 0}
@@ -17687,7 +17854,7 @@ Light:
   m_InnerSpotAngle: 86
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 0.8
@@ -17735,76 +17902,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1001 &1484293052
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1691607951}
-    m_Modifications:
-    - target: {fileID: 601743075527056311, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2721338708592470731, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_Name
-      value: Watcher_Entity01
-      objectReference: {fileID: 0}
-    - target: {fileID: 2721338708592470731, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 21
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 21
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
---- !u!4 &1484293053 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6715462407324741783, guid: 484bee949c8c236fb9fbbdefa6b936c0, type: 3}
-  m_PrefabInstance: {fileID: 1484293052}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1507879324
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18379,7 +18476,7 @@ Light:
   m_InnerSpotAngle: 86
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 0.8
@@ -18474,9 +18571,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -0
   accessLock: {fileID: 0}
@@ -18532,9 +18632,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 20
   accessLock: {fileID: 0}
@@ -18590,9 +18693,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 15
   accessLock: {fileID: 0}
@@ -18648,9 +18754,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 22
   accessLock: {fileID: 0}
@@ -18809,9 +18918,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}
@@ -19286,9 +19398,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}
@@ -19618,7 +19733,7 @@ Transform:
   - {fileID: 1618801943}
   - {fileID: 794968699}
   - {fileID: 1356550893}
-  - {fileID: 1484293053}
+  - {fileID: 144186579}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1693290543
@@ -19977,9 +20092,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e4b94aa4e344660a6a3de19d957a361, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Bodycam.Gameplay::Bodycam.Gameplay.WatcherActivationTrigger
-  watcher: {fileID: 0}
+  watcher: {fileID: 144186580}
   watcherObjectName: Watcher_Entity01
 --- !u!1 &1728842817
 GameObject:
@@ -20314,7 +20429,7 @@ Light:
   m_InnerSpotAngle: 86
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 0.8
@@ -20409,9 +20524,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: -1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: -14
   accessLock: {fileID: 0}
@@ -23712,9 +23830,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Bodycam.Interaction::OriginalEntity.Interaction.InteractableDoor
   displayName: Puerta
   isLocked: 0
+  permanentlyLocked: 0
+  permanentlyLockedMessage: Puerta sellada
   isOpen: 0
   openAngle: 92
   swingDirection: 1
+  openAwayFromPlayer: 1
   swingSpeed: 4.5
   initialAngle: 0
   accessLock: {fileID: 0}

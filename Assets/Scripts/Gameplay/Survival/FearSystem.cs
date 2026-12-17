@@ -36,6 +36,8 @@ namespace Bodycam.Gameplay
         private float _nextShake;
         private float _nextEntityScan;
         private bool _entityNear;
+        private float _entityFearMultiplier = 1f;
+        private float _watcherExtraFearPerSecond;
         private AIController _nearestEntity;
 
         public float Fear => _fear;
@@ -81,7 +83,7 @@ namespace Bodycam.Gameplay
             if (_alarmActive)
                 increase += alarmFearPerSecond;
             if (_entityNear)
-                increase += entityFearPerSecond;
+                increase += entityFearPerSecond * _entityFearMultiplier + _watcherExtraFearPerSecond;
             if (dark)
                 increase += darknessFearPerSecond;
 
@@ -96,6 +98,8 @@ namespace Bodycam.Gameplay
         private void ScanEntities()
         {
             _entityNear = false;
+            _entityFearMultiplier = 1f;
+            _watcherExtraFearPerSecond = 0f;
             _nearestEntity = null;
             float closest = entityFearDistance;
 
@@ -112,6 +116,34 @@ namespace Bodycam.Gameplay
                 _nearestEntity = entity;
                 _entityNear = entity.StateId == AIStateId.Chase || entity.StateId == AIStateId.Attack ||
                               entity.StateId == AIStateId.Search;
+            }
+
+            WatcherController[] watchers = FindObjectsByType<WatcherController>(FindObjectsSortMode.None);
+            for (int i = 0; i < watchers.Length; i++)
+            {
+                WatcherController watcher = watchers[i];
+                if (watcher == null || !watcher.isActiveAndEnabled)
+                    continue;
+                WatcherState state = watcher.CurrentState;
+                if (state == WatcherState.Dormant || state == WatcherState.Cooldown)
+                    continue;
+
+                float distance = Vector3.Distance(transform.position, watcher.transform.position);
+                bool highThreat = state == WatcherState.Exposed || state == WatcherState.Aggressive ||
+                                  state == WatcherState.Chasing || state == WatcherState.InspectingCloset;
+                float threshold = highThreat ? Mathf.Max(14f, entityFearDistance) : entityFearDistance;
+                if (distance > threshold)
+                    continue;
+
+                _entityNear = true;
+                if (highThreat)
+                {
+                    _entityFearMultiplier = Mathf.Max(_entityFearMultiplier, 1.5f);
+                }
+                else if (watcher.PlayerLookingAtWatcher)
+                {
+                    _watcherExtraFearPerSecond = Mathf.Max(_watcherExtraFearPerSecond, 4f);
+                }
             }
         }
 

@@ -68,8 +68,8 @@ namespace Bodycam.Gameplay
 
         [Header("Lighting influence")]
         [SerializeField, Range(0f, 2f)] private float brightEnvironmentThreshold = 0.35f;
-        [SerializeField, Range(0f, 2f)] private float lightVisibilityMultiplier = 1.2f;
-        [SerializeField, Range(0f, 2f)] private float darknessVisibilityMultiplier = 0.8f;
+        [SerializeField, Range(0f, 2f)] private float lightVisibilityMultiplier = 1.3f;
+        [SerializeField, Range(0f, 2f)] private float darknessVisibilityMultiplier = 0.6f;
 
         [Header("Sounds")]
         [SerializeField, Min(0f)] private float noiseInvestigationRadius = 12f;
@@ -77,22 +77,51 @@ namespace Bodycam.Gameplay
         [Header("Player attention (normalized 0..1)")]
         [SerializeField, Min(0.1f)] private float minimumObservationDistance = 1.25f;
         [SerializeField, Min(0.1f)] private float maximumObservationDistance = 24f;
-        [SerializeField, Range(0f, 1f)] private float attentionIncreaseRate = 0.12f;
+        [SerializeField, Range(1f, 89f)] private float directStareHalfAngle = 18f;
+        [SerializeField, Range(10f, 89f)] private float peripheralHalfAngle = 55f;
+        [SerializeField, Range(0f, 1f)] private float attentionIncreaseRate = 0.22f;
+        [SerializeField, Range(0f, 1f)] private float peripheralAttentionRate = 0.035f;
+        [SerializeField, Range(0f, 1f)] private float peripheralAttentionCap = 0.38f;
+        [SerializeField, Range(0f, 1f)] private float peripheralAttentionDecayRate = 0.02f;
         [SerializeField, Range(0f, 1f)] private float attentionDecreaseRate = 0.055f;
         [SerializeField, Range(0f, 1f)] private float attentionLowThreshold = 0.15f;
         [SerializeField, Range(0f, 1f)] private float attentionMediumThreshold = 0.4f;
         [SerializeField, Range(0f, 1f)] private float attentionHighThreshold = 0.7f;
         [SerializeField, Range(0f, 1f)] private float attentionCriticalThreshold = 0.9f;
+
+        [Header("Gaze movement & flashlight modifiers")]
+        [SerializeField, Min(0.1f)] private float backTurnedSpeedMultiplier = 1.5f;
+        [SerializeField, Min(0.1f)] private float peripheralSpeedMultiplier = 0.65f;
+        [SerializeField, Min(1f)] private float flashlightBeamAttentionMultiplier = 1.25f;
+        [SerializeField, Min(0f)] private float flashlightBeamAggressionPerSecond = 2.5f;
+        [SerializeField, Range(5f, 89f)] private float flashlightConeHalfAngle = 27.5f;
+        [SerializeField, Min(1f)] private float flashlightBeamRange = 14f;
+        [SerializeField, Min(1f)] private float closetFlashlightDetectRange = 8f;
+
+        [Header("Closet inspection climax")]
+        [SerializeField, Min(0.5f)] private float inspectClosetDuration = 5.5f;
+        [SerializeField, Min(1f)] private float inspectClosetSearchRange = 10f;
+        [SerializeField, Min(0.5f)] private float inspectClosetTriggerDistance = 4.5f;
+        [SerializeField, Range(0f, 1f)] private float inspectClosetNoiseExposeThreshold = 0.30f;
+
         [SerializeField, Min(0.1f)] private float acceleration = 8f;
         [SerializeField, Min(0.1f)] private float stoppingDistance = 0.5f;
         [SerializeField, Min(0.1f)] private float captureCooldown = 2f;
         [SerializeField, Min(0.1f)] private float activationRange = 20f;
         [SerializeField, Min(0.1f)] private float minimumNoiseLoudness = 0.15f;
+
+        [Header("Animator parameters")]
         [SerializeField] private string animatorMovingParameter = "IsMoving";
         [SerializeField] private string animatorSpeedParameter = "MovementSpeed";
         [SerializeField] private string animatorChasingParameter = "IsChasing";
         [SerializeField] private string animatorAggressiveParameter = "IsAggressive";
         [SerializeField] private string animatorObservingParameter = "IsObserving";
+        [SerializeField] private string animatorExposedParameter = "IsExposed";
+        [SerializeField] private string animatorSearchingParameter = "IsSearching";
+        [SerializeField] private string animatorInspectingClosetParameter = "IsInspectingCloset";
+        [SerializeField] private string animatorRetreatingParameter = "IsRetreating";
+        [SerializeField] private string animatorAttackTriggerParameter = "AttackTrigger";
+        [SerializeField] private string animatorTwitchTriggerParameter = "TwitchTrigger";
         [SerializeField] private bool debug;
 
         public float ObservationSpeed => observationSpeed;
@@ -138,12 +167,28 @@ namespace Bodycam.Gameplay
         public float NoiseInvestigationRadius => noiseInvestigationRadius;
         public float MinimumObservationDistance => minimumObservationDistance;
         public float MaximumObservationDistance => maximumObservationDistance;
+        public float DirectStareHalfAngle => directStareHalfAngle;
+        public float PeripheralHalfAngle => peripheralHalfAngle;
         public float AttentionIncreaseRate => attentionIncreaseRate;
+        public float PeripheralAttentionRate => peripheralAttentionRate;
+        public float PeripheralAttentionCap => peripheralAttentionCap;
+        public float PeripheralAttentionDecayRate => peripheralAttentionDecayRate;
         public float AttentionDecreaseRate => attentionDecreaseRate;
         public float AttentionLowThreshold => attentionLowThreshold;
         public float AttentionMediumThreshold => attentionMediumThreshold;
         public float AttentionHighThreshold => attentionHighThreshold;
         public float AttentionCriticalThreshold => attentionCriticalThreshold;
+        public float BackTurnedSpeedMultiplier => backTurnedSpeedMultiplier;
+        public float PeripheralSpeedMultiplier => peripheralSpeedMultiplier;
+        public float FlashlightBeamAttentionMultiplier => flashlightBeamAttentionMultiplier;
+        public float FlashlightBeamAggressionPerSecond => flashlightBeamAggressionPerSecond;
+        public float FlashlightConeHalfAngle => flashlightConeHalfAngle;
+        public float FlashlightBeamRange => flashlightBeamRange;
+        public float ClosetFlashlightDetectRange => closetFlashlightDetectRange;
+        public float InspectClosetDuration => inspectClosetDuration;
+        public float InspectClosetSearchRange => inspectClosetSearchRange;
+        public float InspectClosetTriggerDistance => inspectClosetTriggerDistance;
+        public float InspectClosetNoiseExposeThreshold => inspectClosetNoiseExposeThreshold;
         public float Acceleration => acceleration;
         public float StoppingDistance => stoppingDistance;
         public float CaptureCooldown => captureCooldown;
@@ -154,6 +199,12 @@ namespace Bodycam.Gameplay
         public string AnimatorChasingParameter => animatorChasingParameter;
         public string AnimatorAggressiveParameter => animatorAggressiveParameter;
         public string AnimatorObservingParameter => animatorObservingParameter;
+        public string AnimatorExposedParameter => animatorExposedParameter;
+        public string AnimatorSearchingParameter => animatorSearchingParameter;
+        public string AnimatorInspectingClosetParameter => animatorInspectingClosetParameter;
+        public string AnimatorRetreatingParameter => animatorRetreatingParameter;
+        public string AnimatorAttackTriggerParameter => animatorAttackTriggerParameter;
+        public string AnimatorTwitchTriggerParameter => animatorTwitchTriggerParameter;
         public bool DebugEnabled => debug;
     }
 }

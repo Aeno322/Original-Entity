@@ -139,4 +139,13 @@ namespace Bodycam.Gameplay
     {
         Inventory Inventory { get; }
     }
+
+    public interface IWatcherDoor
+    {
+        bool IsOpen { get; }
+        bool IsLocked { get; }
+        Vector3 DoorWorldPosition { get; }
+        bool TryOpenByEntity(Vector3 entityPosition);
+        void PlayEntityBang();
+    }
 }

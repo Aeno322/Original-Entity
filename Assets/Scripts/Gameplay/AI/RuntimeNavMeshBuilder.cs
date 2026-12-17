@@ -5,6 +5,15 @@ using UnityEngine.AI;
 namespace Bodycam.Gameplay
 {
     /// <summary>
+    /// Implemented by dynamic obstacles (such as InteractableDoor) that must be excluded
+    /// from static RuntimeNavMeshBuilder baking and instead carve dynamically via NavMeshObstacle.
+    /// </summary>
+    public interface INavMeshBuildIgnored
+    {
+        Transform NavMeshIgnoredRoot { get; }
+    }
+
+    /// <summary>
     /// Builds a NavMesh at runtime from the scene's physics colliders. The project
     /// does not depend on the AI Navigation package, so this keeps the validation
     /// lab self-contained. It runs before any AIController Start and enables agents
@@ -21,7 +30,7 @@ namespace Bodycam.Gameplay
 
         [Header("Agent")]
         [SerializeField, Min(0.05f)] private float agentRadius = 0.35f;
-        [SerializeField, Min(0.5f)] private float agentHeight = 1.8f;
+        [SerializeField, Min(0.5f)] private float agentHeight = 1.85f;
         [SerializeField, Min(0.05f)] private float agentClimb = 0.4f;
         [SerializeField, Range(1f, 89f)] private float agentSlope = 45f;
 
@@ -52,6 +61,18 @@ namespace Bodycam.Gameplay
         {
             List<NavMeshBuildSource> sources = new List<NavMeshBuildSource>(256);
             List<NavMeshBuildMarkup> markups = new List<NavMeshBuildMarkup>();
+            MonoBehaviour[] behaviours = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < behaviours.Length; i++)
+            {
+                if (behaviours[i] is INavMeshBuildIgnored ignored && ignored.NavMeshIgnoredRoot != null)
+                {
+                    markups.Add(new NavMeshBuildMarkup
+                    {
+                        root = ignored.NavMeshIgnoredRoot,
+                        ignoreFromBuild = true
+                    });
+                }
+            }
             Bounds bounds = new Bounds(transform.position + boundsCenter, boundsSize);
 
             NavMeshBuilder.CollectSources(bounds, geometryMask, NavMeshCollectGeometry.PhysicsColliders,

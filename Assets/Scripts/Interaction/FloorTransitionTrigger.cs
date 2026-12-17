@@ -1,3 +1,4 @@
+using Bodycam.Gameplay;
 using UnityEngine;
 
 namespace OriginalEntity.Interaction
@@ -7,10 +8,17 @@ namespace OriginalEntity.Interaction
     /// </summary>
     [RequireComponent(typeof(BoxCollider))]
     [DisallowMultipleComponent]
-    public sealed class FloorTransitionTrigger : MonoBehaviour
+    public sealed class FloorTransitionTrigger : MonoBehaviour, IWatcherTerritoryExclusion
     {
         [SerializeField] private string targetSceneName;
         [SerializeField] private string targetSpawnId;
+
+        public Bounds GetTerritoryExclusionBounds()
+        {
+            BoxCollider col = GetComponent<BoxCollider>();
+            if (col != null) return col.bounds;
+            return new Bounds(transform.position, Vector3.one);
+        }
 
         public void Configure(string sceneName, string spawnId)
         {

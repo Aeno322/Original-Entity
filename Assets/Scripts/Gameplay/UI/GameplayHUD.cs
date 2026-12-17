@@ -31,10 +31,12 @@ namespace Bodycam.Gameplay
         [Header("Build")]
         [SerializeField] private bool buildRuntimeUi = true;
         [SerializeField] private int fontSize = 18;
+        [SerializeField] private bool showVitalsPanel = false;
 
         private Font _font;
         private Canvas _canvas;
         private GameObject _hudRoot;
+        private GameObject _vitalsRoot;
         private GameObject _inventoryPanel;
         private GameObject _examinePanel;
         private GameObject _computerPanel;
@@ -861,6 +863,7 @@ namespace Bodycam.Gameplay
         {
             GameObject vitals = CreatePanel(_hudRoot.transform, "Vitals", new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(24f, -178f), new Vector2(360f, -24f), new Color(0f, 0f, 0f, 0.45f));
+            _vitalsRoot = vitals;
             _healthText = CreateText(vitals.transform, "HealthText", "SALUD", fontSize - 2, TextAnchor.UpperLeft,
                 new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(12f, -30f), new Vector2(-12f, -6f));
             _myBar(vitals.transform, out _healthFill, -36f, new Color(0.85f, 0.25f, 0.22f));
@@ -871,6 +874,14 @@ namespace Bodycam.Gameplay
                 new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(12f, -118f), new Vector2(-12f, -94f));
             _fearText = CreateText(vitals.transform, "FearText", "TENSIÓN 0%", fontSize - 4, TextAnchor.UpperLeft,
                 new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(12f, -146f), new Vector2(-12f, -122f));
+            _vitalsRoot.SetActive(showVitalsPanel);
+        }
+
+        public void SetVitalsVisible(bool visible)
+        {
+            showVitalsPanel = visible;
+            if (_vitalsRoot != null)
+                _vitalsRoot.SetActive(visible);
         }
 
         private void _myBar(Transform parent, out Image fill, float topOffset, Color color)

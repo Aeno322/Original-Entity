@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Bodycam.Gameplay;
+using Bodycam.Player;
 using OriginalEntity.Interaction;
 using UnityEngine;
 
@@ -40,8 +41,10 @@ public sealed class LevelMinus1GameplayBootstrap : MonoBehaviour
         if (GetComponent<PlayerInteractor>() is PlayerInteractor legacyInteractor)
             legacyInteractor.enabled = false; // InteractionScanner ('E') owns interaction.
 
-        if (FindFirstObjectByType<GameplayHUD>() == null)
-            new GameObject("LevelMinus1_GameplayHUD").AddComponent<GameplayHUD>();
+        GameplayHUD hud = FindFirstObjectByType<GameplayHUD>();
+        if (hud == null)
+            hud = new GameObject("LevelMinus1_GameplayHUD").AddComponent<GameplayHUD>();
+        hud.SetVitalsVisible(false);
 
         ConfigureIconsAndFlashlight();
         SetupDoorsAndReaders();
@@ -67,6 +70,12 @@ public sealed class LevelMinus1GameplayBootstrap : MonoBehaviour
             gameObject.AddComponent<Inventory>();
         if (GetComponent<PlayerContext>() == null)
             gameObject.AddComponent<PlayerContext>();
+        if (GetComponent<PlayerHealth>() == null)
+            gameObject.AddComponent<PlayerHealth>();
+        if (GetComponent<PlayerStamina>() == null)
+            gameObject.AddComponent<PlayerStamina>();
+        if (GetComponent<FearSystem>() == null)
+            gameObject.AddComponent<FearSystem>();
         if (GetComponent<EquipmentController>() == null)
             gameObject.AddComponent<EquipmentController>();
         if (GetComponent<PlayerHiding>() == null)

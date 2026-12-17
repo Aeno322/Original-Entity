@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using Bodycam.Gameplay;
 
 namespace OriginalEntity.Interaction
@@ -12,7 +13,7 @@ namespace OriginalEntity.Interaction
     /// query and persist the same authorization state.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class InteractableDoor : MonoBehaviour, IInteractable
+    public sealed class InteractableDoor : MonoBehaviour, IInteractable, INavMeshBuildIgnored, IWatcherDoor
     {
         [Header("Identity")]
         [SerializeField] private string displayName = "Puerta";
@@ -47,12 +48,38 @@ namespace OriginalEntity.Interaction
         private float _targetAngle;
         private float _rattleTimer;
         private AudioSource _audio;
+        private NavMeshObstacle _navObstacle;
 
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
         public bool IsLocked => permanentlyLocked || (accessLock != null ? accessLock.IsLocked : isLocked);
         public bool IsPermanentlyLocked => permanentlyLocked;
         public bool IsOpen => isOpen;
         public AccessLock Lock => accessLock;
+        public NavMeshObstacle Obstacle => _navObstacle;
+        public Transform NavMeshIgnoredRoot => transform;
+        public Vector3 DoorWorldPosition => transform.TransformPoint(_localLeafCenter);
+
+        public bool TryOpenByEntity(Vector3 entityPosition)
+        {
+            if (permanentlyLocked || IsLocked)
+                return false;
+            if (isOpen)
+                return true;
+
+            isOpen = true;
+            float dir = ResolveSwingDirectionAwayFrom(entityPosition);
+            _targetAngle = openAngle * dir;
+            SyncNavMeshObstacle();
+            PlayClip(openClip);
+            GameplayEvents.RaiseDoorState(name, true, IsLocked);
+            return true;
+        }
+
+        public void PlayEntityBang()
+        {
+            _rattleTimer = 0.35f;
+            PlayClip(lockedClip);
+        }
 
         public string GetPromptText()
         {
@@ -92,6 +119,8 @@ namespace OriginalEntity.Interaction
             _currentAngle = startAngle;
             _targetAngle = startAngle;
             transform.localRotation = _closedRotation * Quaternion.Euler(0f, _currentAngle, 0f);
+            EnsureNavMeshObstacle();
+            SyncNavMeshObstacle();
         }
 
         private void Awake()
@@ -105,6 +134,8 @@ namespace OriginalEntity.Interaction
             accessLock ??= GetComponent<AccessLock>();
             _doorColliders = GetComponentsInChildren<Collider>(true);
             _localLeafCenter = ComputeLocalLeafCenter();
+            EnsureNavMeshObstacle();
+            SyncNavMeshObstacle();
         }
 
         private void Update()
@@ -124,10 +155,12 @@ namespace OriginalEntity.Interaction
                     SetIgnorePlayerCollision(true);
                 _currentAngle = Mathf.Lerp(_currentAngle, _targetAngle, 1f - Mathf.Exp(-swingSpeed * Time.deltaTime));
                 transform.localRotation = _closedRotation * Quaternion.Euler(0f, _currentAngle, 0f);
+                SyncNavMeshObstacle();
             }
             else if (_ignoringPlayerCollision)
             {
                 SetIgnorePlayerCollision(false);
+                SyncNavMeshObstacle();
             }
         }
 
@@ -236,6 +269,7 @@ namespace OriginalEntity.Interaction
             float dir = ResolveSwingDirectionAwayFromPlayer();
             _targetAngle = openAngle * dir;
             SetIgnorePlayerCollision(true);
+            SyncNavMeshObstacle();
             PlayClip(openClip);
             GameplayEvents.RaiseDoorState(name, true, IsLocked);
             GameplayEvents.RaiseNoise(transform.position, 0.8f, gameObject);
@@ -248,6 +282,7 @@ namespace OriginalEntity.Interaction
                 return false;
             isOpen = false;
             _targetAngle = 0f;
+            SyncNavMeshObstacle();
             PlayClip(closeClip);
             GameplayEvents.RaiseDoorState(name, false, IsLocked);
             GameplayEvents.RaiseNoise(transform.position, 0.6f, gameObject);
@@ -352,6 +387,7 @@ namespace OriginalEntity.Interaction
                 accessLock.SetLocked(true);
                 accessLock.enabled = false;
             }
+            SyncNavMeshObstacle();
         }
 
         /// <summary>Configures free access. No access lock is kept on the door.</summary>
@@ -394,11 +430,18 @@ namespace OriginalEntity.Interaction
             if (playerTf == null)
                 return swingDirection;
 
+            return ResolveSwingDirectionAwayFrom(playerTf.position);
+        }
+
+        private float ResolveSwingDirectionAwayFrom(Vector3 actorWorldPos)
+        {
+            if (!openAwayFromPlayer)
+                return swingDirection;
+
             Transform parent = transform.parent;
             Quaternion closedWorldRot = parent != null ? parent.rotation * _closedRotation : _closedRotation;
             Vector3 pivotPos = transform.position;
-            Vector3 playerPos = playerTf.position;
-            playerPos.y = pivotPos.y;
+            actorWorldPos.y = pivotPos.y;
 
             Vector3 scaledCenter = Vector3.Scale(_localLeafCenter, transform.localScale);
             Vector3 offsetPlus = closedWorldRot * Quaternion.Euler(0f, openAngle, 0f) * scaledCenter;
@@ -407,7 +450,7 @@ namespace OriginalEntity.Interaction
             Vector3 worldPlus = pivotPos + new Vector3(offsetPlus.x, 0f, offsetPlus.z);
             Vector3 worldMinus = pivotPos + new Vector3(offsetMinus.x, 0f, offsetMinus.z);
 
-            return (playerPos - worldPlus).sqrMagnitude >= (playerPos - worldMinus).sqrMagnitude ? 1f : -1f;
+            return (actorWorldPos - worldPlus).sqrMagnitude >= (actorWorldPos - worldMinus).sqrMagnitude ? 1f : -1f;
         }
 
         private void SetIgnorePlayerCollision(bool ignore)
@@ -459,6 +502,49 @@ namespace OriginalEntity.Interaction
             PlayClip(lockedClip);
             GameplayEvents.Message(message);
             GameplayEvents.RaiseAccessDenied(name, message);
+        }
+
+        private void EnsureNavMeshObstacle()
+        {
+            if (_navObstacle == null)
+                _navObstacle = GetComponentInChildren<NavMeshObstacle>(true);
+
+            BoxCollider leafBox = GetComponentInChildren<BoxCollider>(true);
+            GameObject host = leafBox != null ? leafBox.gameObject : gameObject;
+
+            if (_navObstacle == null)
+                _navObstacle = host.AddComponent<NavMeshObstacle>();
+
+            _navObstacle.shape = NavMeshObstacleShape.Box;
+            _navObstacle.carving = true;
+            _navObstacle.carveOnlyStationary = true;
+            _navObstacle.carvingMoveThreshold = 0.1f;
+            _navObstacle.carvingTimeToStationary = 0.15f;
+
+            if (leafBox != null && _navObstacle.gameObject == leafBox.gameObject)
+            {
+                _navObstacle.center = leafBox.center;
+                _navObstacle.size = new Vector3(
+                    Mathf.Max(0.12f, leafBox.size.x),
+                    Mathf.Max(1.8f, leafBox.size.y),
+                    Mathf.Max(0.12f, leafBox.size.z));
+            }
+            else
+            {
+                _navObstacle.center = _localLeafCenter;
+                _navObstacle.size = new Vector3(1.0f, 2.2f, 0.18f);
+            }
+        }
+
+        private void SyncNavMeshObstacle()
+        {
+            if (_navObstacle == null)
+                EnsureNavMeshObstacle();
+            if (_navObstacle == null)
+                return;
+
+            bool shouldCarve = !isOpen && Mathf.Abs(_currentAngle) < 35f;
+            _navObstacle.enabled = shouldCarve;
         }
 
         private void PlayClip(AudioClip clip)
